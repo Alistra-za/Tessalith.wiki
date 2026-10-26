@@ -34,7 +34,7 @@ NVTT: 3.2.5 at C:/Program Files/NVIDIA Corporation/NVIDIA Texture Tools/nvcompre
 
 The path is printed with forward slashes.
 
-In the GUI, the NVTT section of the Advanced drawer shows the same status. **Choose nvcompress.exe…** sets a path, **Automatic** goes back to `PATH` and the default folder. The status is re-checked when the window regains focus.
+In the GUI, the NVTT section of the Advanced drawer shows the same status. **Choose nvcompress.exeâ€¦** sets a path, **Automatic** goes back to `PATH` and the default folder. The status is re-checked when the window regains focus.
 
 ## Using it
 

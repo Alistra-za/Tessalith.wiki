@@ -10,7 +10,15 @@ No. Tessalith is Windows-only (x86-64, built with MSVC). The GUI also uses Direc
 
 ### Is there an installer or a prebuilt download?
 
-Not yet. Build from source; see [Installation](Installation).
+There is a prebuilt zip, but no installer. Download `Tessalith-<version>-win-x64.zip` from the Releases page, unzip it anywhere and run `tessalith.exe`. See [Installation](Installation).
+
+### Can I save DDS straight from Photoshop, GIMP, Paint.NET or chaiNNer?
+
+Yes, with the optional plugins. They use Tessalith's encoders and rules, so a file saves the same way it would from Tessalith. See [Host plugins](Host-Plugins).
+
+### Can I edit a mesh (NIF)?
+
+Yes, in the GUI's Meshes view: shader fields and flags, alpha, extra data, controllers and animation clips. **Export NIF** writes an edited copy; the source file never changes. See [NIF editing](NIF-Editing).
 
 ### Which target should I pick?
 
@@ -30,7 +38,7 @@ No, not by default. DDS inputs are skipped (`IN-DDS-SKIPPED`) because re-encodin
 
 ### Does it change my source files?
 
-No. Tessalith only writes to the output folder, `sdc.toml`, `sdc-project.toml` (GUI), the manifest under `<output>\_sdc\`, the scan database with its `scan.lock`, the 3D preview's shader cache under `%LOCALAPPDATA%\sdc\shader-cache`, temporary NVTT folders under `%TEMP%`, and its own settings (plus `gui.toml.bad`, a copy of a settings file it could not read). Renaming in the GUI writes aliases; files on disk are never renamed. The one exception: when you click **Generate** in the GUI's **Generate from normal map…** dialog, it writes new `*_generated.png` files next to the set's normal. It never overwrites a file Tessalith did not write, and **Delete generated file…** removes one only after you confirm.
+No. Tessalith only writes to the output folder, `sdc.toml`, `sdc-project.toml` (GUI), the manifest under `<output>\_sdc\`, the scan database with its `scan.lock`, the 3D preview's shader cache under `%LOCALAPPDATA%\sdc\shader-cache`, temporary NVTT folders under `%TEMP%`, and its own settings (plus `gui.toml.bad`, a copy of a settings file it could not read). Renaming in the GUI writes aliases; files on disk are never renamed. The one exception: when you click **Generate** in the GUI's **Generate from normal mapâ€¦** dialog, it writes new `*_generated.png` files next to the set's normal. It never overwrites a file Tessalith did not write, and **Delete generated fileâ€¦** removes one only after you confirm.
 
 ### Why BC7 for almost everything?
 
@@ -44,7 +52,7 @@ Use the `cs-compact` or `vanilla-compact` preset: BC1 for opaque colour, half si
 sdc convert src --recursive --accept-suggestions high --preset cs-compact
 ```
 
-In the GUI, set `preset = "cs-compact"` in `sdc.toml`; there is no preset picker yet.
+In the GUI, pick it in the header's **Preset** list. It is saved in `sdc.toml` as `preset`.
 
 ### How do I make a quick test conversion?
 
@@ -76,7 +84,7 @@ No. NVTT is an optional encoder for BC7 and BC6H. See [NVTT backend](NVTT-Backen
 
 ### Which source formats work?
 
-PNG, TGA, TIFF, EXR, HDR, BMP, JPEG, WebP, PSD/PSB (merged image, saved with Maximize Compatibility), and Krita/OpenRaster (merged image). GIMP `.xcf` and Paint.NET `.pdn` are not read; export to PNG or TGA first.
+PNG, TGA, TIFF, EXR, HDR, BMP, JPEG, WebP, PSD/PSB (merged image, saved with Maximize Compatibility), and Krita/OpenRaster (merged image). GIMP `.xcf` and Paint.NET `.pdn` are not read; export to PNG or TGA first, or save the DDS straight from GIMP or Paint.NET with the [plugin](Host-Plugins).
 
 ### Can I run conversions from a script or another tool?
 
@@ -96,4 +104,4 @@ See the table in [GUI guide](GUI-Guide#where-settings-live).
 
 ### What licence is it under?
 
-GPL-3.0-or-later. The vendored encoder libraries keep their own licences; see `crates/encoders-sys/vendor/README-VENDOR.md`.
+Tessalith is GPL-3.0-or-later. Its conversion engine (the `engine` and `encoders-sys` crates) is MPL-2.0. The vendored encoder libraries keep their own licences; see `crates/encoders-sys/vendor/README-VENDOR.md`. The plugins have their own split; see [Host plugins](Host-Plugins#licences).

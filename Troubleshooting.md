@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Not listed here? See [Known issues](Known-Issues) for open problems in this alpha.
+Not listed here? See [Known issues](Known-Issues) for open problems in this version.
 
 ## Common problems
 
@@ -29,7 +29,7 @@ Or rename the file `_normalgl`, `_normaldx` or `_n` (`_n` means DirectX). Nothin
 
 ### A texture is black under torchlight
 
-Look for `CHK-GREEN-GUESS` on its normal map (the ⓘ badge on the set card, or the texture's settings panel). A normal map whose green channel points the wrong way lights from the wrong side, and a face that should catch the torch looks black. The check reads the map's slopes and says it "looks OpenGL"; it is a hint, not a fix, and it is weak on straight ridges. If it is right, press **Treat as OpenGL (flip green)**, or set `channels.green_convention = "opengl"` on the file. A `CHK-Z-SIGN` row on the same map means its blue channel points the wrong way too.
+Look for `CHK-GREEN-GUESS` on its normal map (the â“˜ badge on the set card, or the texture's settings panel). A normal map whose green channel points the wrong way lights from the wrong side, and a face that should catch the torch looks black. The check reads the map's slopes and says it "looks OpenGL"; it is a hint, not a fix, and it is weak on straight ridges. If it is right, press **Treat as OpenGL (flip green)**, or set `channels.green_convention = "opengl"` on the file. A `CHK-Z-SIGN` row on the same map means its blue channel points the wrong way too.
 
 ### A surface looks too shiny or plastic
 
@@ -90,7 +90,7 @@ It needs the Windows system font Segoe UI (`segoeui.ttf`) and says so if it is m
 
 ### The 3D preview shows plain textures
 
-The PGPatcher simulation needs the `cs` target and a PBR set, and a scanned mesh that uses the diffuse. Built-in shapes cannot match an entry's match keys. Meshes from Skyrim LE are not drawn. If "Community Shaders not found" shows, use **Shader folder…** to point at your Community Shaders mod folder.
+The PGPatcher simulation needs the `cs` target and a PBR set, and a scanned mesh that uses the diffuse. Built-in shapes cannot match an entry's match keys. Meshes from Skyrim LE are not drawn. If "Community Shaders not found" shows, use **Shader folderâ€¦** to point at your Community Shaders mod folder.
 
 ### NVTT problems
 
@@ -109,18 +109,18 @@ A hard abort (a second Ctrl-C, a crash) can leave temporary files in the output 
 | `--mem-budget '<s>': must be greater than 0 (omit the flag for the default, 50% of RAM)` | `--mem-budget 0`. |
 | `--mem-budget '<s>': use bytes or a G/M suffix` | A size ending in something other than a digit, `G` or `M`, such as `8Q`. |
 | `--mem-budget '<s>': not a valid size` | A number that is not a whole number, such as `1.5G`. |
-| `--fill '<s>': unknown role '<role>' (one of …)` | A misspelt fill role. |
+| `--fill '<s>': unknown role '<role>' (one of â€¦)` | A misspelt fill role. |
 | `--fill '<s>': the value must be a whole number 0..255` | A fill outside 0 to 255. |
 | `--allow <X>: unknown code` | A misspelt code. |
 | `--set '<s>': unknown field '<f>'` | A misspelt field name. |
 | `--set '<s>': unknown sub-type '<id>'` | A misspelt sub-type. |
-| `--set '<s>': a sub-type scope cannot set the sub-type` | `subtype:<id>.subtype=…`. |
+| `--set '<s>': a sub-type scope cannot set the sub-type` | `subtype:<id>.subtype=â€¦`. |
 | `--set '<s>': reencode takes true or false` | |
 | `--set '<s>': a set scope sets only `shader`` | `set:<id>.<anything but shader>`. |
 | `--subtype <id> is unavailable under <Target> (CFG-UNAVAILABLE)` | `validate` or `patch-header` with a sub-type the target lacks. |
 | `unknown preset '<id>'` | A preset id that is not loaded. |
 | `preset inheritance cycle at '<id>'` | Presets whose `base` chain loops. |
-| `<file>: config schema_version N is newer than this sdc supports (1)` | A config written by a newer version. A preset gives `preset schema_version N is newer …`. |
+| `<file>: config schema_version N is newer than this sdc supports (1)` | A config written by a newer version. A preset gives `preset schema_version N is newer â€¦`. |
 | `[files] is only valid in a project sdc.toml, not in <path>` | `[files]` or `[inputs]` in the user config. |
 | `schema all needs --out <dir>` | |
 | `source changed since planning; re-run` | A source file changed between planning and encoding. Run again. |
@@ -293,7 +293,7 @@ Every warning has a code and a severity:
 
 ### Artist checks
 
-These come from the GUI's artist checks, plus `CHK-LOW-DETAIL`, which convert measures only when the GUI asks. They only warn: they never block an export or change "ready", and each has a switch in Advanced → Checks. The CLI raises none of them, but it honours a saved `drop_top_mip`.
+These come from the GUI's artist checks, plus `CHK-LOW-DETAIL`, which convert measures only when the GUI asks. They only warn: they never block an export or change "ready", and each has a switch in Advanced â†’ Checks. The CLI raises none of them, but it honours a saved `drop_top_mip`.
 
 | Code | Severity | Meaning | Fix |
 |---|---|---|---|
@@ -308,12 +308,12 @@ These come from the GUI's artist checks, plus `CHK-LOW-DETAIL`, which convert me
 
 ### Generated maps
 
-These concern the `*_generated.png` files the GUI's **Generate from normal map…** writes.
+These concern the `*_generated.png` files the GUI's **Generate from normal mapâ€¦** writes.
 
 | Code | Severity | Meaning | Fix |
 |---|---|---|---|
 | `GEN-REPLACED` | info | A generated file was skipped because a real map for the same slot is in the set. It counts as skipped on purpose. | Nothing; the real map wins. Delete the generated file if you no longer want it. |
-| `GEN-STALE` | info | GUI only: the generated file's normal, height neutral or shader changed since it was made. | **Regenerate…**, or ignore. |
+| `GEN-STALE` | info | GUI only: the generated file's normal, height neutral or shader changed since it was made. | **Regenerateâ€¦**, or ignore. |
 | `GEN-AO` | info | A packed `_rmaos` takes its blue channel from a generated AO (in place of `PACK-DEFAULTED`). | Nothing; a baked AO is better if you have one. |
 
 ## In-game checklist

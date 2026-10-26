@@ -10,6 +10,8 @@ Using it
 - [GUI guide](GUI-Guide)
 - [Project config](Project-Config)
 - [Presets and targets](Presets-and-Targets)
+- [NIF editing](NIF-Editing)
+- [Host plugins](Host-Plugins)
 
 Concepts
 

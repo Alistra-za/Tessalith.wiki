@@ -203,7 +203,7 @@ vanilla = "Iron Armour SE"
 brightness = 0.9
 ```
 
-"Also export as" Vanilla and Complex material (CM): besides the PBR (cs) export, write a vanilla folder and a CM folder converted from the PBR sets. Project `sdc.toml` only: a user config with `[export]` is rejected. Needs the `cs` target. The GUI writes this table (Review's *Also export as* column and Advanced → *Also export recipe*); `sdc convert` reads it (see [CLI Reference](CLI-Reference#sdc-convert)). Unknown keys are an error. A value out of range is an error when an Also export runs, naming the key (for example `export.legacy.brightness = 2: must be between 0 and 1.5`).
+"Also export as" Vanilla and Complex material (CM): besides the PBR (cs) export, write a vanilla folder and a CM folder converted from the PBR sets. Project `sdc.toml` only: a user config with `[export]` is rejected. Needs the `cs` target. The GUI writes this table (Review's *Also export as* column and Advanced â†’ *Also export recipe*); `sdc convert` reads it (see [CLI Reference](CLI-Reference#sdc-convert)). Unknown keys are an error. A value out of range is an error when an Also export runs, naming the key (for example `export.legacy.brightness = 2: must be between 0 and 1.5`).
 
 | Key | Default | Meaning |
 |---|---|---|
@@ -212,23 +212,23 @@ brightness = 0.9
 | `skip` | `[]` | Set ids (as `--set set:<id>` names them) left out of Vanilla and CM. |
 | `names.pbr`, `names.vanilla`, `names.cm` | `<project> PBR`, `<project> Vanilla`, `<project> CM` | The folder names. `<project>` is the opened folder's name (the CLI: the input folder's). Must be usable folder names, not a Windows device name, and all three different. |
 
-`[export.legacy]` is the recipe (all numbers are fractions of the stored value; "gloss" is 1 − roughness):
+`[export.legacy]` is the recipe (all numbers are fractions of the stored value; "gloss" is 1 âˆ’ roughness):
 
 | Key | Default | Range | Meaning |
 |---|---|---|---|
-| `brightness` | 0.9 | 0–1.5 | Diffuse = brightness × albedo × lerp(1, AO, AO strength). |
-| `ao_strength` | 0.5 | 0–1 | How much AO darkens an object's diffuse. |
-| `ao_strength_landscape` | 0.3 | 0–1 | The same for a PBR Landscape set. |
-| `curves_opacity` | 0.4 | 0–1 | Opacity of a `_curves` map's soft light and a `_cavity` map's multiply on the diffuse. |
-| `metal_darken` | 0.3 | 0–1 | The vanilla diffuse's factor at full metal (lerp(1, this, metal)). Landscape has no metal. |
-| `spec_scale` | 0.66 | 0–2 | `_n` alpha = spec_scale × gloss × AO × the metal boost, clamped to 1. |
-| `spec_metal_boost` | 2.0 | 1–3 | The `_n` alpha boost at full metal. |
-| `landscape_spec` | 2.5 | 0–5 | A landscape `_n` alpha is multiplied by this before the clamp (no metal boost). |
-| `cm_dielectric_env` | 0 | 0–1 | CM `_m` R = gloss × max(metal, this). 0 = no env on non-metals; 0.35 is the spec's option. |
+| `brightness` | 0.9 | 0â€“1.5 | Diffuse = brightness Ã— albedo Ã— lerp(1, AO, AO strength). |
+| `ao_strength` | 0.5 | 0â€“1 | How much AO darkens an object's diffuse. |
+| `ao_strength_landscape` | 0.3 | 0â€“1 | The same for a PBR Landscape set. |
+| `curves_opacity` | 0.4 | 0â€“1 | Opacity of a `_curves` map's soft light and a `_cavity` map's multiply on the diffuse. |
+| `metal_darken` | 0.3 | 0â€“1 | The vanilla diffuse's factor at full metal (lerp(1, this, metal)). Landscape has no metal. |
+| `spec_scale` | 0.66 | 0â€“2 | `_n` alpha = spec_scale Ã— gloss Ã— AO Ã— the metal boost, clamped to 1. |
+| `spec_metal_boost` | 2.0 | 1â€“3 | The `_n` alpha boost at full metal. |
+| `landscape_spec` | 2.5 | 0â€“5 | A landscape `_n` alpha is multiplied by this before the clamp (no metal boost). |
+| `cm_dielectric_env` | 0 | 0â€“1 | CM `_m` R = gloss Ã— max(metal, this). 0 = no env on non-metals; 0.35 is the spec's option. |
 | `keep_metal_brightness` | `false` | | The CM folder gets its own diffuses without the metal darkening. Off: CM holds only `_m` files (plus the complex-grass stack of each PBR grass set). |
-| `keep_metal_strength` | 1.0 | 0–1 | How much of the metal darkening Keep metal brightness undoes. |
+| `keep_metal_strength` | 1.0 | 0â€“1 | How much of the metal darkening Keep metal brightness undoes. |
 
-The CM `_m` is R = gloss × metal (see `cm_dielectric_env`), G = gloss (at least 5/255, so complex material stays on), B = metal, A = the `_p` height clamped to 5/255–250/255 (0 without a `_p`: parallax off). A landscape `_m` has R = B = 0. The vanilla env `_m` is metal × gloss, written only when a Meshes scan shows the set's meshes use the environment-map shader; the CLI reads no scan, so it writes none.
+The CM `_m` is R = gloss Ã— metal (see `cm_dielectric_env`), G = gloss (at least 5/255, so complex material stays on), B = metal, A = the `_p` height clamped to 5/255â€“250/255 (0 without a `_p`: parallax off). A landscape `_m` has R = B = 0. The vanilla env `_m` is metal Ã— gloss, written only when a Meshes scan shows the set's meshes use the environment-map shader; the CLI reads no scan, so it writes none.
 
 The GUI keeps the folders' location in `sdc-project.toml` as `[project] also_location` (by default the export folder); the CLI writes them under `-o`.
 
@@ -289,7 +289,7 @@ Every field below can be set in `[defaults]`, `[subtypes.<id>]`, a rule's `overr
 | Field | Values | Default | Notes |
 |---|---|---|---|
 | `encoder.backend` | `bc7e`, `rgbcx`, `ispc_bc6h`, `nvtt`, `uncompressed` | follows the format | `nvtt` works for BC7 and BC6H only. See [NVTT backend](NVTT-Backend). |
-| `encoder.effort` | `ultrafast`, `veryfast`, `fast`, `basic`, `veryslow`, `slowest`, `max` | `veryslow` | bc7e quality level. `max` is the sdc patch-0002 level from the [bc7e tuning study](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/bc7e-tuning.md); a build whose bc7e objects lack the patch refuses it with `CFG-INVALID` (release builds carry it since 2026-10-18). `max` takes about 3× the time of `veryslow` (2.7 to 2.9× measured on Skyrim textures). For BC6H, `ultrafast` and `veryfast` map to veryfast, and `veryslow`, `slowest` and `max` to veryslow. |
+| `encoder.effort` | `ultrafast`, `veryfast`, `fast`, `basic`, `veryslow`, `slowest`, `max` | `veryslow` | bc7e quality level. `max` is the sdc patch-0002 level from the [bc7e tuning study](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/bc7e-tuning.md); a build whose bc7e objects lack the patch refuses it with `CFG-INVALID` (release builds carry it since 2026-10-18). `max` takes about 3Ã— the time of `veryslow` (2.7 to 2.9Ã— measured on Skyrim textures). For BC6H, `ultrafast` and `veryfast` map to veryfast, and `veryslow`, `slowest` and `max` to veryslow. |
 | `encoder.rgbcx_level` | 0 to 18 | 18 | rgbcx quality level. Checked and used only where rgbcx is the backend (BC1, BC3, BC4, BC5). |
 | `encoder.perceptual` | `true`, `false` | `false` | Perceptual error metric for BC7. Allowed only on colour sub-types whose alpha policy is not `data`; anywhere else it is an error (`FMT-PERCEPTUAL-DATA`). |
 | `encoder.bc7_weights` | `linear`, `alpha2`, `alpha8`, `alpha16` | unset | BC7 linear error weights for bc7e (R, G, B, A): `linear` 1,1,1,1, the same encode as unset (use it to override an inherited weighting for one file); `alpha2` 1,1,1,2; `alpha8` 1,1,1,8 (an alternative to BC3 for delicate alpha); `alpha16` 1,1,1,16 (a `_n` with specular in alpha). Unset is today's linear 1,1,1,1, and is not written to profiles or manifests. `encoder.perceptual = true` wins over it. On another format or backend, or with perceptual on, it has no effect and raises `ENC-WEIGHTS-IGNORED`. The GUI's *BC7 weighting* row edits both fields. |

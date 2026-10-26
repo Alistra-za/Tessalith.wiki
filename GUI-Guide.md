@@ -2,7 +2,7 @@
 
 Tessalith (`tessalith.exe`) runs the same engine as `sdc convert`. A folder you decide and export in the GUI converts to the same files from the command line, because every decision is saved in the folder's `sdc.toml`.
 
-The window has two views, picked in the header: the Textures view (converter and set editor) and the Meshes view (mod scanning, covered in [Mod scanning](Mod-Scanning)).
+The window has two views, picked in the header: the Textures view (converter and set editor) and the Meshes view (mod scanning and NIF editing, covered in [Mod scanning](Mod-Scanning) and [NIF editing](NIF-Editing)).
 
 ## Main window
 
@@ -11,14 +11,14 @@ The window has two views, picked in the header: the Textures view (converter and
 The picture shows the Textures view after a folder is open, with a small made-up mod loaded. The numbers match the list. The 2D preview is not shown: it replaces the centre when you double-click a tile (see [The 2D preview](#the-2d-preview)).
 
 1. **Open, Undo, Redo** (header, far left). Pick a folder or a recent one, and step back and forward through your decisions. See [Header](#header).
-2. **Mode, MO2…, Preset** (header). Mode is the target (`cs` or `vanilla`), **MO2…** is the scan source, and **Preset** is the preset the folder converts with. The three are saved with the project.
+2. **Mode, MO2â€¦, Preset** (header). Mode is the target (`cs` or `vanilla`), **MO2â€¦** is the scan source, and **Preset** is the preset the folder converts with. The three are saved with the project.
 3. **Textures / Meshes tabs and the column eyes** (header, middle). Switch between the converter and the [mod scanning](Mod-Scanning) view, and show or hide the Textures and Sets columns.
-4. **Export to ▾** (header, right). The folder the converted textures go to for this project. Its menu opens it, changes it and switches on the Vanilla and CM extras. See [Export](#export).
+4. **Export to â–¾** (header, right). The folder the converted textures go to for this project. Its menu opens it, changes it and switches on the Vanilla and CM extras. See [Export](#export).
 5. **Save** (header, right). Writes `sdc.toml` and `sdc-project.toml`. **Ctrl+S** does the same.
 6. **Export** (header, right edge). Converts the folder. If something is blocked or undecided, Review opens in the bottom panel first. See [Export](#export).
-7. **Texture filters** (top of the Textures column). Pills with counts (*Needs decision*, *Warnings*, *Failed*, *Not in a set*), the **Filter ▾** popup, the tile size buttons and the search box. See [Textures (left)](#textures-left).
+7. **Texture filters** (top of the Textures column). Pills with counts (*Needs decision*, *Warnings*, *Failed*, *Not in a set*), the **Filter â–¾** popup, the tile size buttons and the search box. See [Textures (left)](#textures-left).
 8. **Texture tiles** (Textures column). One tile per source file with its thumbnail, name and badges. An amber border means it still needs an answer; click a tile to select it, double-click for the preview. See [Deciding](#deciding).
-9. **Sets filters** (top of the Sets column). Pills for *Needs attention*, *Ready* and *No JSON*, a **Filter ▾** and a search box for sets.
+9. **Sets filters** (top of the Sets column). Pills for *Needs attention*, *Ready* and *No JSON*, a **Filter â–¾** and a search box for sets.
 10. **A set card** (Sets column). A set groups the textures of one material: its shader, a status dot, a warning count and a chip for each slot (D, N, P, RMAOS and so on). Drag a texture onto a card to move it there. See [Sets and the set editor](#sets-and-the-set-editor).
 11. **Settings of the selected texture** (centre). Output summary, then the groups Type, Colour, Alpha, Mipmaps and Compression, each value showing where it came from. A texture that needs an answer shows a *Needs a decision* box above them. Selecting a set shows its recipes instead. See [Centre](#centre).
 12. **Advanced** (right edge). The drawer with tool paths, encoder and interface settings. Click the strip to open it. See [Advanced drawer](#advanced-drawer).
@@ -30,18 +30,18 @@ The line under the header is the status line: the file and set counts, a VRAM es
 
 | Control | What it does |
 |---|---|
-| **Open** | A menu: **Open folder…** (pick a source folder), then your recent folders (the last ten), or a greyed "No recent folders". You can also drag a folder onto the window; a dropped file opens the folder that holds it. |
+| **Open** | A menu: **Open folderâ€¦** (pick a source folder), then your recent folders (the last ten), or a greyed "No recent folders". You can also drag a folder onto the window; a dropped file opens the folder that holds it. |
 | **Undo** / **Redo** | Greyed out with nothing to undo; hover for the step ("Undo: Format"). |
-| **Mode** | The target: `cs` or `vanilla`. Saved in `sdc.toml` as `target`. Framed together with **MO2…**. |
-| **MO2…** | The scan source: the MO2 instance (**Choose…**), its profiles, **Scan a folder…** and **Scan** / **Cancel**. Hover for the instance and profile. |
-| **Preset** | The preset the folder converts with: the Mode's default, or a built-in or user preset of this Mode. Saved in `sdc.toml` as `preset`. Its last entry, **Presets…**, opens the preset creator (see [Presets](#presets)). |
+| **Mode** | The target: `cs` or `vanilla`. Saved in `sdc.toml` as `target`. Framed together with **MO2â€¦**. |
+| **MO2â€¦** | The scan source: the MO2 instance (**Chooseâ€¦**), its profiles, **Scan a folderâ€¦** and **Scan** / **Cancel**. Hover for the instance and profile. |
+| **Preset** | The preset the folder converts with: the Mode's default, or a built-in or user preset of this Mode. Saved in `sdc.toml` as `preset`. Its last entry, **Presetsâ€¦**, opens the preset creator (see [Presets](#presets)). |
 | **Textures** / **Meshes** (tabs) | Switch views; the selected one is filled. |
 | **Textures**, **Sets** (eye toggles) | Show or hide each column: an open eye shows it, a struck-through eye hides it. Right after the view tabs, Textures view with a folder open only. |
-| **Export to ▾** | Shows where converted textures go, for this project: it is saved in the project's `sdc-project.toml`, so each project keeps its own. By default `sdc-out` inside the opened folder (or the export folder older versions saved for every project). A long path is cut in the middle; hover for all of it. The menu holds **Choose export folder…**, **Open export folder** and, in cs mode with a folder open, **PGPatcher JSON editor…** (the TruePBR JSON editor window; the JSON's file name is its top field). |
+| **Export to â–¾** | Shows where converted textures go, for this project: it is saved in the project's `sdc-project.toml`, so each project keeps its own. By default `sdc-out` inside the opened folder (or the export folder older versions saved for every project). A long path is cut in the middle; hover for all of it. The menu holds **Choose export folderâ€¦**, **Open export folder** and, in cs mode with a folder open, **PGPatcher JSON editorâ€¦** (the TruePBR JSON editor window; the JSON's file name is its top field). |
 | **Save** (Ctrl+S) | Write `sdc.toml` and `sdc-project.toml`. Left of Export. |
 | **Export** | Convert the folder. The big button at the right edge. While an export runs, its lower half shows a progress bar with done/total (hover for the current file; **Cancel** is in the Files tab). |
 
-The window title shows the folder, with a dot when there are unsaved edits. Under the header is a status line, and a banner when something needs attention (for example an `sdc.toml` that failed to load, with a **Reload** button). The **MO2…** header button opens the scan source popup: the MO2 instance with **Choose…**, its profiles, **Scan a folder…** and **Scan** / **Cancel**; the button's hover text names the instance and profile. On the Textures view, a scan row under the header shows the scan's progress, status and errors when there are any.
+The window title shows the folder, with a dot when there are unsaved edits. Under the header is a status line, and a banner when something needs attention (for example an `sdc.toml` that failed to load, with a **Reload** button). The **MO2â€¦** header button opens the scan source popup: the MO2 instance with **Chooseâ€¦**, its profiles, **Scan a folderâ€¦** and **Scan** / **Cancel**; the button's hover text names the instance and profile. On the Textures view, a scan row under the header shows the scan's progress, status and errors when there are any.
 
 The header is one row from about 1340 points of window width; in a narrower window **Export to**, **Save** and **Export** wrap onto a second line instead of overlapping. The Meshes view draws the same header. **Messages** is not a header button: it is the first tab of the bottom panel (its label counts the notices you have not seen; **Ctrl+M** opens it, and again collapses the panel).
 
@@ -49,7 +49,7 @@ The header is one row from about 1340 points of window width; in a narrower wind
 
 When you open a folder, the GUI reads it recursively, analyses every image and plans the conversion. Nothing is written to your textures. If `sdc.toml` cannot be parsed or the engine rejects it (an unknown field, an unknown `allow` code, an unknown sub-type; most out-of-range values are reported per file as `CFG-INVALID` instead), the folder is planned without it, the banner shows the error, and the GUI stays read-only until you fix the file and press **Reload**.
 
-While a folder opens, the status bar shows "Analysing 1,234 / 5,000 files…" with a bar and **Cancel**, which re-opens the folder you had before. Thumbnails appear when the whole plan lands. File and folder dialogs do not freeze the window; only one is open at a time. **Ctrl+K** opens a command palette and **F1** the shortcut sheet, both at once with no fade (see [Keyboard shortcuts](#keyboard-shortcuts)). Toasts report routine results and fade in and out; anything that needs a decision stays a dialog. **Advanced > Interface > Reduce motion** stops movement and shortens the fades. The window size and position, column widths, view, Textures and Sets filters (not the search text) and 3D view settings come back at the next start.
+While a folder opens, the status bar shows "Analysing 1,234 / 5,000 filesâ€¦" with a bar and **Cancel**, which re-opens the folder you had before. Thumbnails appear when the whole plan lands. File and folder dialogs do not freeze the window; only one is open at a time. **Ctrl+K** opens a command palette and **F1** the shortcut sheet, both at once with no fade (see [Keyboard shortcuts](#keyboard-shortcuts)). Toasts report routine results and fade in and out; anything that needs a decision stays a dialog. **Advanced > Interface > Reduce motion** stops movement and shortens the fades. The window size and position, column widths, view, Textures and Sets filters (not the search text) and 3D view settings come back at the next start.
 
 ## The three columns
 
@@ -57,7 +57,7 @@ From left to right: Textures, Sets, then the centre. The right edge holds the Ad
 
 ### Textures (left)
 
-One tile per file, with a thumbnail, the name and badges. Above the search box is a row of pills with counts: *Needs decision*, *Warnings*, *Failed* and *Not in a set*. **Filter ▾** opens a popup with combos for *Sub-type*, *Output format*, *Encoder*, *Set membership* and *Sort* (Name, Source size or Status), and stays open while you use it; it reads **Filter (k) ▾** while k of the four filter combos are set. The **−** / **+** buttons after it make the tiles smaller or larger (64 to 192 points, steps of 16). Everything combines, and **Clear filters** resets the pills, the combos and the search (not the sort or the tile size). A raw map that feeds a packed output shows "Packed into …". The **◀** on the heading collapses the column to a strip; **▶** expands it.
+One tile per file, with a thumbnail, the name and badges. Above the search box is a row of pills with counts: *Needs decision*, *Warnings*, *Failed* and *Not in a set*. **Filter â–¾** opens a popup with combos for *Sub-type*, *Output format*, *Encoder*, *Set membership* and *Sort* (Name, Source size or Status), and stays open while you use it; it reads **Filter (k) â–¾** while k of the four filter combos are set. The **âˆ’** / **+** buttons after it make the tiles smaller or larger (64 to 192 points, steps of 16). Everything combines, and **Clear filters** resets the pills, the combos and the search (not the sort or the tile size). A raw map that feeds a packed output shows "Packed into â€¦". The **â—€** on the heading collapses the column to a strip; **â–¶** expands it.
 
 ### Centre
 
@@ -73,23 +73,23 @@ The settings of the selected texture, in groups: Type, Colour, Alpha, Mipmaps, C
 | Coverage, Exact opaque alpha | Auto / On / Off; on or off. |
 | Normal handling, Normal base level | Renormalise or Renormalise and bake; Renormalise to unit length or Keep as authored. |
 | Mipmaps: Levels, Filter, Edge | Full chain or None (base level only); Box, Tent, Mitchell, Kaiser; Wrap or Clamp. |
-| Format, Effort, Encoder, BC7 weighting | The block formats plus RGBA8, R8, RG8 and (under `cs`) RGBA16F; bc7e effort; Built-in or NVTT Production; Linear, Perceptual, Alpha ×2, ×8 or ×16 (BC7 with the built-in encoder only). |
+| Format, Effort, Encoder, BC7 weighting | The block formats plus RGBA8, R8, RG8 and (under `cs`) RGBA16F; bc7e effort; Built-in or NVTT Production; Linear, Perceptual, Alpha Ã—2, Ã—8 or Ã—16 (BC7 with the built-in encoder only). |
 
 Options a texture cannot use are greyed out, with the reason on hover. For example, Tent, Mitchell and Kaiser are only for sRGB colour without alpha weighting; HDR textures may use Box or Tent; Edge is locked while the filter is Box; Effort is locked for uncompressed formats; BC7 weighting shows only for BC7 with the built-in encoder, and its Perceptual option only for colour without data alpha; the Encoder row is locked for BC1 to BC5 and hidden for uncompressed formats.
 
-A texture's settings start with its output size ("Output: BC7 · 2048x2048 · 12 mips · 5.3 MiB"), and the status line adds a folder total (a VRAM estimate). After a mod scan, **Used by meshes (N)** lists the meshes that use the texture, with their mod and priority. A complex `_m` has an **Enable parallax** box: ticked keeps its alpha as the height, unticked writes alpha 0.
+A texture's settings start with its output size ("Output: BC7 Â· 2048x2048 Â· 12 mips Â· 5.3 MiB"), and the status line adds a folder total (a VRAM estimate). After a mod scan, **Used by meshes (N)** lists the meshes that use the texture, with their mod and priority. A complex `_m` has an **Enable parallax** box: ticked keeps its alpha as the height, unticked writes alpha 0.
 
 For an emissive, the Compression group shows the `FMT-HDR-SOURCE` reason (why it is BC6H or BC7 sRGB).
 
-A DDS file in the folder shows its header check, a *Tag on patch* choice and **Patch header…**, then **Patch**, which writes a patched copy to the export folder. The DDS itself is never changed.
+A DDS file in the folder shows its header check, a *Tag on patch* choice and **Patch headerâ€¦**, then **Patch**, which writes a patched copy to the export folder. The DDS itself is never changed.
 
 ### BC7 weighting against BC3
 
-**BC7 weighting** sets how much the built-in BC7 encoder weighs alpha against colour: Linear (the default), Perceptual, or Alpha ×2, ×8 or ×16 (alpha error counts 2, 8 or 16 times). The chart compares each with BC3, as mean PSNR in dB, on three kinds of texture.
+**BC7 weighting** sets how much the built-in BC7 encoder weighs alpha against colour: Linear (the default), Perceptual, or Alpha Ã—2, Ã—8 or Ã—16 (alpha error counts 2, 8 or 16 times). The chart compares each with BC3, as mean PSNR in dB, on three kinds of texture.
 
-![Grouped bar chart of mean RGB and alpha PSNR for BC3 and the BC7 weightings on three texture classes. On colour with smooth alpha, Alpha ×8 gives 51.40 dB alpha against 47.24 for BC3 and keeps 46.60 dB RGB against 41.00. On a normal map or packed rmaos with specular in alpha, BC3 keeps the highest alpha, and BC7 alpha rises with the weight.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/bc7-alpha-weights.svg?raw=true)
+![Grouped bar chart of mean RGB and alpha PSNR for BC3 and the BC7 weightings on three texture classes. On colour with smooth alpha, Alpha Ã—8 gives 51.40 dB alpha against 47.24 for BC3 and keeps 46.60 dB RGB against 41.00. On a normal map or packed rmaos with specular in alpha, BC3 keeps the highest alpha, and BC7 alpha rises with the weight.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/bc7-alpha-weights.svg?raw=true)
 
-Takeaway: for colour with smooth alpha, Alpha ×8 beats BC3 on alpha and keeps 5.6 dB more RGB. For specular in the alpha of a normal map or an `_rmaos`, BC3 still has the highest alpha. BC7 closes the gap as the weight rises, and it keeps the better RGB or normals. The "w4" row was measured in the study but is not a dropdown option. Source: local study, 2026-10-21, and [DECISIONS Note CP](https://github.com/Alistra-za/Tessalith/blob/main/docs/DECISIONS.md). The full results (SSIM, max error, exact 0 and 255, per texture class) are in [Research](Research#bc3-against-bc7-alpha-weights-study-results).
+Takeaway: for colour with smooth alpha, Alpha Ã—8 beats BC3 on alpha and keeps 5.6 dB more RGB. For specular in the alpha of a normal map or an `_rmaos`, BC3 still has the highest alpha. BC7 closes the gap as the weight rises, and it keeps the better RGB or normals. The "w4" row was measured in the study but is not a dropdown option. Source: local study, 2026-10-21, and [DECISIONS Note CP](https://github.com/Alistra-za/Tessalith/blob/main/docs/DECISIONS.md). The full results (SSIM, max error, exact 0 and 255, per texture class) are in [Research](Research#bc3-against-bc7-alpha-weights-study-results).
 
 ### Sets (between Textures and the centre)
 
@@ -161,7 +161,7 @@ With two or more textures selected, the centre shows one panel for all of them:
 - Picking a value writes it to every selected texture that can take it. Rows you do not touch are never written.
 - A row some textures cannot take says "applies to K of N". Hover it for the reasons.
 - After each change, a line reports how many textures were written and why any were skipped.
-- **↺** resets the field on all of them.
+- **â†º** resets the field on all of them.
 
 With two or more sets selected, a row of chips picks which of their maps to edit: *All*, *Diffuse*, *Normal _n*, *RMAOS* and so on, each with a count.
 
@@ -170,8 +170,8 @@ With two or more sets selected, a row of chips picks which of their maps to edit
 Right-clicking a selected tile or set keeps the selection; right-clicking another one selects it alone. The menu offers:
 
 - *Edit settings for N selected*.
-- *Copy settings from <texture> to N selected…*: a checklist of the active texture's own settings. Untick what you want to keep. A saved half size is asked about on Apply instead.
-- *Reset all settings for N selected…*: removes their `sdc.toml` entries after asking. Acknowledged warnings are kept.
+- *Copy settings from <texture> to N selectedâ€¦*: a checklist of the active texture's own settings. Untick what you want to keep. A saved half size is asked about on Apply instead.
+- *Reset all settings for N selectedâ€¦*: removes their `sdc.toml` entries after asking. Acknowledged warnings are kept.
 - For sets, *Select members of kind*, which turns the selection into those textures.
 
 Each bulk change is one undo step. A read-only `sdc.toml` takes no bulk change.
@@ -193,7 +193,7 @@ Apply is greyed out while any row is red: two names collide, a name Windows cann
 
 On the set editor heading, the **input name** box shows the path the set's textures are read as, and you can type a new one. While you type, the best known texture path (every path the last mod scan saw in a mesh's diffuse slot, plus this project's own diffuse paths) shows in gray after the text: **Tab** takes it up to the next `/`, Tab again keeps going, and **Right arrow** at the end takes all of it. A list of up to 12 matching paths opens under the box as you type; **Up/Down** highlight a row, **Enter** uses the highlighted row (or what you typed when none is), and clicking a row uses it. The first **Esc** closes the list. **Enter**, or clicking away, gives every member of the set an `[inputs]` alias with its own suffix and extension, as one undo step; **Esc** puts the old name back. The set's TruePBR settings, pins and borrows follow it. A name that cannot be used (outside the project's folder, a name another file already has, a pinned slot) gets a red outline, with the reason on hover, and is never applied.
 
-The folder part of the name is locked: it is dimmed and you edit only the file name. The thin rail along the bottom of the box has a stop at each `/`; drag it (or press **Ctrl+Left / Ctrl+Right** in the box) to lock more or less of the path. The **▾** at the right lists the known paths under the locked part (never those under `textures\pbr\`, which are PGPatcher's outputs), with a filter box (all words must appear); click one to use it.
+The folder part of the name is locked: it is dimmed and you edit only the file name. The thin rail along the bottom of the box has a stop at each `/`; drag it (or press **Ctrl+Left / Ctrl+Right** in the box) to lock more or less of the path. The **â–¾** at the right lists the known paths under the locked part (never those under `textures\pbr\`, which are PGPatcher's outputs), with a filter box (all words must appear); click one to use it.
 
 ## The 2D preview
 
@@ -202,12 +202,12 @@ Double-click a tile (or a set member) to expand it into a preview with a Source 
 - **Live encode** is off by default. Press **Encode now** to encode. With Live encode on, the preview re-encodes a moment after each edit. A result that no longer matches the settings is marked stale.
 - Each previewed mip is byte-identical to the same mip of the DDS that Export writes. The exception is a texture on NVTT: its preview uses the built-in encoder and says so.
 - Only mips whose larger side is at most the preview size limit are encoded. The limit is 4096 by default, settable to 1024, 2048, 4096 or 8192, and 16384 after you tick *Allow 16384 previews* in Advanced. A GPU that cannot hold a texture that large lowers the limit and says so.
-- Toolbar: three labelled clusters that wrap onto more rows when the preview is narrow. **Channels** (RGBA, R, G, B, A and α-mask); **View** (*Side by side* or *Split*, *Pin this result*, a *Heatmap* of the difference to the source, *Lens*, *Tile 3×3*, the *Range* and *UV coverage* overlays when they apply, *Fit* and *1:1*); **Encode** (*Live encode* and **Encode now**, filled while it can encode). The sRGB / UNORM display and the mip slider follow, and **✕ Close** stays at the right. Scroll zooms, drag pans. HDR formats are tone-mapped for display.
+- Toolbar: three labelled clusters that wrap onto more rows when the preview is narrow. **Channels** (RGBA, R, G, B, A and Î±-mask); **View** (*Side by side* or *Split*, *Pin this result*, a *Heatmap* of the difference to the source, *Lens*, *Tile 3Ã—3*, the *Range* and *UV coverage* overlays when they apply, *Fit* and *1:1*); **Encode** (*Live encode* and **Encode now**, filled while it can encode). The sRGB / UNORM display and the mip slider follow, and **âœ• Close** stays at the right. Scroll zooms, drag pans. HDR formats are tone-mapped for display.
 - Readouts under the viewports show PSNR, alpha and normal-length checks for the mip on show.
 - **Pixel readout:** point at the picture to see the source and encoded value of the texel under the cursor (0 to 255 and floats), the difference per channel, and for a normal map both normals and the angle between them.
 - **Lens** (L) magnifies 8x under the cursor. **Tile 3x3** (T) repeats the picture to check seams. HDR formats get an **Exposure** slider. The heatmap has a colour legend and a full-scale slider.
 - **Pin and compare** (P): *Pin this result* keeps the finished encode with its settings. Change a setting or the encoder, encode again, and *Compare: Source | Pinned* shows the pin beside the new result, with PSNR for both, the readout difference and a pinned-vs-current heatmap. There is one pin; closing the preview, changing texture or opening a folder drops it.
-- The picture is never narrower than 480 points. When the texture's settings do not fit beside it (the default 1400×900 window, or Advanced open), they collapse to a narrow **Settings** strip: click it to open them. They then stay open until the preview closes.
+- The picture is never narrower than 480 points. When the texture's settings do not fit beside it (the default 1400Ã—900 window, or Advanced open), they collapse to a narrow **Settings** strip: click it to open them. They then stay open until the preview closes.
 - A DDS file previews as stored (no source side). BC2 and signed BC6H cannot be previewed.
 - Without a usable GPU the preview is off, and everything else still works.
 
@@ -221,7 +221,7 @@ Double-click a tile (or a set member) to expand it into a preview with a Source 
 4. The bottom panel opens on its *Files* tab (one row per file: queued, running, converted, validation failed, up to date, skipped, failed, cancelled). Click a row to select that texture; hover it for the file's warnings, which *Problems* also lists.
 5. After a complete export, the TruePBR JSON is written (see below).
 
-While it runs the Files tab shows done/total, elapsed time, files per second and an ETA. The *Files* tab handles thousands of rows, with **Failed only** and **Has warnings** filters; **Show in Explorer** on a row selects the output. Buttons: **Cancel** stops the batch. **Open export folder** opens it in Explorer. **Save report…** writes the report as JSON Lines or Markdown. **Close** collapses the panel. **Copy CLI command** copies an `sdc convert` command for this export: the same folder (with `--recursive`), output, BC1 decoder and thread count, plus `--accept-suggestions high`, because the GUI accepts High-confidence suggestions. Before you run it, check two things it does not carry over:
+While it runs the Files tab shows done/total, elapsed time, files per second and an ETA. The *Files* tab handles thousands of rows, with **Failed only** and **Has warnings** filters; **Show in Explorer** on a row selects the output. Buttons: **Cancel** stops the batch. **Open export folder** opens it in Explorer. **Save reportâ€¦** writes the report as JSON Lines or Markdown. **Close** collapses the panel. **Copy CLI command** copies an `sdc convert` command for this export: the same folder (with `--recursive`), output, BC1 decoder and thread count, plus `--accept-suggestions high`, because the GUI accepts High-confidence suggestions. Before you run it, check two things it does not carry over:
 
 - It has no `--nvtt`. If you chose an NVTT path in Advanced, add `--nvtt <path>`.
 - The CLI does not read `sdc-project.toml` or the scan. Set edits from the Sets column (moves, borrows, created sets, shader choices, output names), alpha taken from scanned meshes and the complex-grass auto-tag do not apply to `sdc convert`. Decisions written to `sdc.toml` do.
@@ -232,7 +232,7 @@ If an export is blocked, Review's *Blockers* column lists what to fix; **Go to s
 
 In the cs mode one export can also write a vanilla and a complex-material (CM) version of a PBR mod.
 
-- **Switch it on** with **Export to ▾ → Also export as Vanilla** or **Also export as Complex material** (checkable, no dialog; "Open a folder first" without a project), or with the ticks in Review's **Also export as** column. The column shows in the cs mode or while a tick is on; its red reason line shows only while a tick is on.
+- **Switch it on** with **Export to â–¾ â†’ Also export as Vanilla** or **Also export as Complex material** (checkable, no dialog; "Open a folder first" without a project), or with the ticks in Review's **Also export as** column. The column shows in the cs mode or while a tick is on; its red reason line shows only while a tick is on.
 - **While a tick is on, Export always opens Review.** Review's Export writes three folders side by side: `<project> PBR` (the normal cs export, with its JSON), `<project> Vanilla` and `<project> CM`. Ticking only CM writes Vanilla too.
 - **Review's column** also holds the **Export location** (per project, `[project] also_location` in `sdc-project.toml`; by default the export folder), the three folder names, **Keep metal brightness** and its strength (CM), **Also write a zip of each folder** and **Skip these sets**.
 - **Install** the PBR folder or the Vanilla folder. For CM, install the CM folder on top of the Vanilla folder. With Keep metal brightness off, the CM folder holds only `_m` files (plus the complex-grass stack of each PBR grass set). Files an earlier export left in the folders are kept and listed in the report as "not written by this export"; delete them yourself.
@@ -249,12 +249,12 @@ In the cs mode one export can also write a vanilla and a complex-material (CM) v
 - **Drag a texture** from the Textures column onto a set to move it there, or onto empty space to start a new set. Dropping onto a filled slot asks **Replace** or **Cancel**.
 - **Share** lets a set borrow another set's finished output. **Duplicate** copies the source into the set. A shared `_rmaos` is never variance-baked.
 - The number at the left of a set is its place in the full order (1 to N). A filter does not renumber it.
-- **≡** drags a set to reorder (off while a Sets filter is on). A drag reaches only the cards on screen; for a long move use **Move to…**.
-- **Right-click** a set for its menu: a **Rename** submenu (**Rename…** for the set's name, **Rename outputs…** (F2), **Rename inputs…**), **Edit match…**, **Remove member**, **Delete set**, **Move up**, **Move down** and **Move to…**. **Move to…** opens a dialog: type a position (1 to N) or part of a set's name, pick a row with Up, Down and Enter, and the set moves there; it also works while a Sets filter is on. **Delete set** asks first, naming the set and its member count. Only sets you created can be deleted; an automatic set would regroup from the file names at once. Right-clicking a member that fills a slot opens that slot's menu instead. A set whose files are all gone still shows, as missing, so you can delete its entry.
-- **Fill from names…** (set menu) lists files in the set's folder named like its diffuse plus a known suffix, and moves the ticked ones in as one undo step.
+- **â‰¡** drags a set to reorder (off while a Sets filter is on). A drag reaches only the cards on screen; for a long move use **Move toâ€¦**.
+- **Right-click** a set for its menu: a **Rename** submenu (**Renameâ€¦** for the set's name, **Rename outputsâ€¦** (F2), **Rename inputsâ€¦**), **Edit matchâ€¦**, **Remove member**, **Delete set**, **Move up**, **Move down** and **Move toâ€¦**. **Move toâ€¦** opens a dialog: type a position (1 to N) or part of a set's name, pick a row with Up, Down and Enter, and the set moves there; it also works while a Sets filter is on. **Delete set** asks first, naming the set and its member count. Only sets you created can be deleted; an automatic set would regroup from the file names at once. Right-clicking a member that fills a slot opens that slot's menu instead. A set whose files are all gone still shows, as missing, so you can delete its entry.
+- **Fill from namesâ€¦** (set menu) lists files in the set's folder named like its diffuse plus a known suffix, and moves the ticked ones in as one undo step.
 - Dropping a file from Explorer on a slot row fills that slot when the file is a texture of the open folder and its sub-type fits; files are never copied.
-- Each set is a card: its name, a status pill with a dot (red blocks export, amber not ready, green ready) and what the set is ("vanilla", "PBR → JSON", "PBR Landscape", "skin"), the **shader** combo across the full width, and one lettered slot chip per slot (D, N, RMAOS, P and so on). A filled chip is the thumbnail and drags, selects and opens its slot menu; an empty one is a dim box; amber-outlined means borrowed from another set; a red **?** is a file no match was found for. "⚠ n" opens the set's problems. Hover the pill for the long text: a missing file, a blocking problem, and which JSON a set writes ("PBR Landscape → CS + PGPatcher JSON", "→ CS JSON", "→ PGPatcher JSON (no CS records yet)" or "PBR Landscape (no JSON yet)").
-- The Sets column has its own filter: a *Search sets* box, the pills *Needs attention*, *Ready* and *No JSON* with counts, and **Filter ▾** for a shader. A filter only hides: the open set and a multi-selection stay selected and the editor stays open. With nothing matching, the column says "No sets match the filter" and offers **Clear filter**. Reordering is off while a filter is on, and a set you create while a filter is on stays hidden until you clear it. The pills and the shader are remembered; the search text is not.
+- Each set is a card: its name, a status pill with a dot (red blocks export, amber not ready, green ready) and what the set is ("vanilla", "PBR â†’ JSON", "PBR Landscape", "skin"), the **shader** combo across the full width, and one lettered slot chip per slot (D, N, RMAOS, P and so on). A filled chip is the thumbnail and drags, selects and opens its slot menu; an empty one is a dim box; amber-outlined means borrowed from another set; a red **?** is a file no match was found for. "âš  n" opens the set's problems. Hover the pill for the long text: a missing file, a blocking problem, and which JSON a set writes ("PBR Landscape â†’ CS + PGPatcher JSON", "â†’ CS JSON", "â†’ PGPatcher JSON (no CS records yet)" or "PBR Landscape (no JSON yet)").
+- The Sets column has its own filter: a *Search sets* box, the pills *Needs attention*, *Ready* and *No JSON* with counts, and **Filter â–¾** for a shader. A filter only hides: the open set and a multi-selection stay selected and the editor stays open. With nothing matching, the column says "No sets match the filter" and offers **Clear filter**. Reordering is off while a filter is on, and a set you create while a filter is on stays hidden until you clear it. The pills and the shader are remembered; the search text is not.
 
 Set edits are saved in `sdc-project.toml` next to `sdc.toml`: set order, created sets, moves, borrows, shader choices, output names, slot pins and TruePBR settings. If that file cannot be parsed, sets and the JSON go read-only while `sdc.toml` editing carries on.
 
@@ -266,13 +266,13 @@ A set whose diffuse is an **Advanced skin** gets an **Advanced skin (Community S
 
 In 2D the editor has slot rows in the middle and a **right-hand panel** (default and minimum width 300 px; drag its edge to widen it; it scrolls both ways). The panel has a **Material** tab (**Set** on a vanilla set) with the set's material settings and a last **Advanced** tab with the same sections as the Advanced drawer. While the panel is shown the drawer is not; in 3D, with a texture selected, or with several sets selected, the drawer is back.
 
-Each PGPatcher slot is one row (at most 8), in slot order: Diffuse, Normal, Emissive _g (or Skin _sk), Height, RMAOS, Coat normal / Fuzz (slot 7: a `_cnr` or an `_f`), Subsurface. A set with both a `_cnr` and an `_f` (or both a `_g` and an `_sk`) shows the conflict in red on that row, with both files listed and a ✕ beside each to take one out of the set, and export warns about it. The cubemap slot has no row; set it with a slot command. Only the slots the set's shader uses are shown. A filled slot the shader cannot use keeps an amber outline, with the reason on hover.
+Each PGPatcher slot is one row (at most 8), in slot order: Diffuse, Normal, Emissive _g (or Skin _sk), Height, RMAOS, Coat normal / Fuzz (slot 7: a `_cnr` or an `_f`), Subsurface. A set with both a `_cnr` and an `_f` (or both a `_g` and an `_sk`) shows the conflict in red on that row, with both files listed and a âœ• beside each to take one out of the set, and export warns about it. The cubemap slot has no row; set it with a slot command. Only the slots the set's shader uses are shown. A filled slot the shader cannot use keeps an amber outline, with the reason on hover.
 
 A row has these columns: Slot (title; weak when empty; a lock when pinned), the thumbnail (click selects, double-click expands), File (the name cut to fit; full name and size on hover; the dimensions and file size under it), Format (the dropdown; an empty slot shows **Assign...**, which opens the slot menu), Flags (Match on this and Opaque, each with a hover) and Status (a dot: green ready, amber a warning or decision, red blocks; the reason is on hover). The columns are compact so the rows fit beside the panel at the default width. In a narrower centre the rows scroll sideways; they are never drawn under the panel.
 
 | Row control | What it does |
 |---|---|
-| **Slot commands…** | *From this set*, *Path*, *Clear*, and *Pin slot N* (the sdc pin). Each is one undo step. |
+| **Slot commandsâ€¦** | *From this set*, *Path*, *Clear*, and *Pin slot N* (the sdc pin). Each is one undo step. |
 | Right-click | The slot commands plus *From another set*, which links the slot to another set's map, *Pin slot (sdc)* / *Unpin slot (sdc)*, and *Keep original texture (PGPatcher lock)*. |
 | **Opaque** (Diffuse) | Strips alpha: the diffuse is fully opaque. |
 | **Match on this** (Diffuse, Normal) | PGPatcher applies the entry to meshes with this exact texture in this slot. |
@@ -280,17 +280,17 @@ A row has these columns: Slot (title; weak when empty; a lock when pinned), the 
 
 A pinned slot keeps its fill. It refuses drags in or out and the slot commands, and bulk edits skip it. The pin is saved in `sdc-project.toml` and never written to the JSON.
 
-*Keep original texture (PGPatcher lock)* turns on the slot's PGPatcher lock key (`lock_normal` and so on, the same key as in Texture locks): PGPatcher keeps the mesh's own texture in that slot. The card shows a big red ✕ over the thumbnail; its hover says "PGPatcher lock (lock_<slot>): the original texture in this spot is used" and, with a scan, lists the meshes' textures in that slot, and the member thumbnail a small red ✕. The file is still exported. A slot command on the same slot overrides the lock in PGPatcher, and a warning says so. The cubemap is not offered: `lock_cubemap` clears it.
+*Keep original texture (PGPatcher lock)* turns on the slot's PGPatcher lock key (`lock_normal` and so on, the same key as in Texture locks): PGPatcher keeps the mesh's own texture in that slot. The card shows a big red âœ• over the thumbnail; its hover says "PGPatcher lock (lock_<slot>): the original texture in this spot is used" and, with a scan, lists the meshes' textures in that slot, and the member thumbnail a small red âœ•. The file is still exported. A slot command on the same slot overrides the lock in PGPatcher, and a warning says so. The cubemap is not offered: `lock_cubemap` clears it.
 
 A `_coat` map fills the Subsurface card, which then reads "Coat colour + strength". When RNM normal layers are active, the normal card has a blue outline; see [RNM layers](#rnm-normal-layers).
 
-**Shader** lists the shaders the current Mode offers. The pick reads "(auto)" when Tessalith chose it and "(fallback)" when the shader you asked for does not exist under this Mode. **Auto** clears your choice. Shader warnings show on the set card's **⚠ n** button. See [Texture types](Texture-Types#set-shaders).
+**Shader** lists the shaders the current Mode offers. The pick reads "(auto)" when Tessalith chose it and "(fallback)" when the shader you asked for does not exist under this Mode. **Auto** clears your choice. Shader warnings show on the set card's **âš  n** button. See [Texture types](Texture-Types#set-shaders).
 
 **Used by plugins** lists the plugin texture sets (TXST) and alternate textures that use this set, from the last scan, with **Refresh**.
 
 ## TruePBR settings
 
-A PBR set under `cs` has the settings PGPatcher reads in the Material tab of the set panel, as framed groups in the order below. Each header shows the title and, on the right, its value (for example Features "3 on", Subsurface "Standard", Coat "off", Matching "2 matches", CS PBR records "1 record"). Click a title to open or close the group. The feature groups are always listed; they read "off" and stay closed while the feature is off, and open when it turns on. A small **TruePBR JSON editor…** button at the top right of the tab opens the editor window. Skin and complex-material keys show readable names ("SSS width"); hover one for its exact key.
+A PBR set under `cs` has the settings PGPatcher reads in the Material tab of the set panel, as framed groups in the order below. Each header shows the title and, on the right, its value (for example Features "3 on", Subsurface "Standard", Coat "off", Matching "2 matches", CS PBR records "1 record"). Click a title to open or close the group. The feature groups are always listed; they read "off" and stay closed while the feature is off, and open when it turns on. A small **TruePBR JSON editorâ€¦** button at the top right of the tab opens the editor window. Skin and complex-material keys show readable names ("SSS width"); hover one for its exact key.
 
 | Group | Settings |
 |---|---|
@@ -315,7 +315,7 @@ Rules:
 - Each field's **reset** button returns it to its default. There is no reset for a whole set.
 - Numbers cannot go below 0; strengths, weights and opacities stay within 0 to 1. A typed value outside the range is clamped and the box says so. The glint log density has no limit.
 - PGPatcher's own `default` block is fixed and not editable.
-- **Matching**: the diffuse path is on by default. **+** adds a row for slot 3 to 8; **×** removes one. A row with no path matches nothing and is not written. A set that matches nothing is left out of the JSON, and Export asks first.
+- **Matching**: the diffuse path is on by default. **+** adds a row for slot 3 to 8; **Ã—** removes one. A row with no path matches nothing and is not written. A set that matches nothing is left out of the JSON, and Export asks first.
 - **Rename** takes a new file name only. Outputs keep the matched texture's folder under `textures\pbr\` and take the new name, and the matched diffuse is written as `match_diffuse`, the key PGPatcher renames from. A renamed entry is written as `match_diffuse` + `rename` only, with no `match1`-`match8` ("renamed: matches by diffuse (PGPatcher rename needs match_diffuse)"). A renamed set takes no extra match; extra rows from before the rename, and any path contains, are not written, and Export asks about them.
 
 ### The JSON file
@@ -324,11 +324,11 @@ After a complete export, Export writes `<export folder>\PBRNIFPatcher\<name>.jso
 
 ### The TruePBR JSON editor
 
-Open it with **PGPatcher JSON editor…** in the header's **Export to ▾** menu or from the **TruePBR JSON editor…** button in a set's Material tab. It is a window of its own, titled "TruePBR JSON — Tessalith". Its top field, **JSON name:**, names the JSON file; a change applies when you leave the field, as one undo step.
+Open it with **PGPatcher JSON editorâ€¦** in the header's **Export to â–¾** menu or from the **TruePBR JSON editorâ€¦** button in a set's Material tab. It is a window of its own, titled "TruePBR JSON â€” Tessalith". Its top field, **JSON name:**, names the JSON file; a change applies when you leave the field, as one undo step.
 
 - Each PBR set's entry is a pill with its title, output prefix and **Show** (selects the set in the main window), then its keys as small pills with the same controls as the Material tab's groups.
 - **+ key** adds any schema key. Keys Tessalith does not know are shown in amber and kept as written; they can be removed.
-- A texture match pill picks how it matches: *exact · slot N* (`matchN`) or *path contains*. The **▾** picker lists the scan's textures for that slot, or every known texture path. The *mesh path contains* pill (`nif_filter`) has a picker of folders that hold scanned meshes. Without a scan, the pickers list only the project's own paths.
+- A texture match pill picks how it matches: *exact Â· slot N* (`matchN`) or *path contains*. The **â–¾** picker lists the scan's textures for that slot, or every known texture path. The *mesh path contains* pill (`nif_filter`) has a picker of folders that hold scanned meshes. Without a scan, the pickers list only the project's own paths.
 - **+ Delete section** adds an entry that belongs to no set and makes PGPatcher delete the shapes it matches, for example a vanilla glow shape the PBR base shape replaces. Sections are saved as `[[pgp_sections]]` in `sdc-project.toml` (keys `match1` to `match8`, `path_contains`, `nif_filter`) and written with `delete: true` after every set's entry. A section with no texture match is not written.
 - A delete section that hits one of your sets (by exact match on the set's texture, or `path_contains` in its diffuse path) strikes that set's pill through, outlines it amber and warns. The set editor shows the same warning with a button to the editor.
 - The header reads "N errors, M warnings". Errors block Export and show as a red line under their entry; warnings are what Export asks about. **Next error** / **Prev** (F8 / Shift+F8) jump between entries with errors, and a search box filters entries by set name or path.
@@ -344,7 +344,7 @@ Switch the set editor to **3D** to see the set on a mesh, rendered with Direct3D
 |---|---|
 | Encoded (exact export) / Source (faster, no compression) | Show the bytes Export would write, or the prepared source without compression. |
 | **Mesh:** | *Auto* (the first scanned game mesh that uses the diffuse) or a built-in shape: Sphere, Plane, Cube, Material ball. The scanned meshes are listed loose before BSA, with ground models (`gnd`, `_go`) and `1stperson` meshes last. |
-| **Shader folder…** | Point at your Community Shaders mod folder or its `Shaders` folder when it is not found automatically ("Community Shaders not found", **Choose folder…**). |
+| **Shader folderâ€¦** | Point at your Community Shaders mod folder or its `Shaders` folder when it is not found automatically ("Community Shaders not found", **Choose folderâ€¦**). |
 | Community Shaders features | On by default. Off compiles the shaders without CS feature defines. |
 | **Accurate (deferred)** (in **View**) | On by default. Opaque shapes draw through Community Shaders' own deferred pass and composite, as in game; blended shapes still draw on top the forward way. Off uses the older forward path. If your Community Shaders build cannot run it, the view stays forward and a notice says why. The setting is remembered. |
 | Background | Solid or Studio HDRI (Poly Haven, CC0). For Solid, a colour swatch with a hex field and a *Grey* slider (0 to 100 %) set the grey level; a non-grey colour is turned into its grey. |
@@ -373,15 +373,15 @@ A set's `_bump`, `_bump2`, `_detailnorm`, `_detailnorm2` and `_bent` files (and 
 
 ## Generate from normal map
 
-Right-click the Height row (or open the set card's menu) and pick **Generate from normal map…** to make a height map from the set's normal. The dialog has Size, Tiling, Relief balance and Strength, with a preview; **Generate** writes `<base>_p_generated.png` (or `<base>_height_generated.png` for a complex material's `_m` alpha) as a 16-bit grey PNG next to the normal. See [Texture types](Texture-Types#generated-height-maps) for names and ranges.
+Right-click the Height row (or open the set card's menu) and pick **Generate from normal mapâ€¦** to make a height map from the set's normal. The dialog has Size, Tiling, Relief balance and Strength, with a preview; **Generate** writes `<base>_p_generated.png` (or `<base>_height_generated.png` for a complex material's `_m` alpha) as a 16-bit grey PNG next to the normal. See [Texture types](Texture-Types#generated-height-maps) for names and ranges.
 
 - The Height row's File hover says "Generated from {normal}", and the Flags cell shows a weak **generated** marker.
 - When the file is stale (the normal changed, the set wants the other neutral, or the shader reads no height), that row's status dot turns amber and its hover gives the reason. No Problems row is added.
-- **Regenerate…** reuses the stored settings, with the set's current neutral and a size the normal still offers. A file you edited is never overwritten.
-- **Delete generated file…** (row menu, or the set card's submenu) asks first; Cancel is the default. The box says when the file was edited or has no record; your confirm deletes it. It cannot be undone.
+- **Regenerateâ€¦** reuses the stored settings, with the set's current neutral and a size the normal still offers. A file you edited is never overwritten.
+- **Delete generated fileâ€¦** (row menu, or the set card's submenu) asks first; Cancel is the default. The box says when the file was edited or has no record; your confirm deletes it. It cannot be undone.
 - A new `_p` makes a default set Parallax (PGPatcher then patches its meshes), and turns on `parallax` on a TruePBR set.
 
-**AO.** On a PBR set under Community Shaders, right-click the `_rmaos` row (or tick **AO** in the dialog) to generate `<base>_ao_generated.png`. A baked AO is better; this is for sets with none. The AO group has Radius, Quality, Depth and Intensity (0.7–1.0 is a good range: CS applies AO to indirect light itself). When the set has a roughness or other `_rmaos` source, the AO takes its size. The file becomes the `_rmaos` blue channel (`GEN-AO`); the `_rmaos` row's File hover says "AO generated from {normal}", its dot turns amber when the AO is stale, and it offers **Delete generated file…**. A set with an RNM bent layer (where AO can be generated) gets a note at the top of the dialog: the AO also changes its normal map.
+**AO.** On a PBR set under Community Shaders, right-click the `_rmaos` row (or tick **AO** in the dialog) to generate `<base>_ao_generated.png`. A baked AO is better; this is for sets with none. The AO group has Radius, Quality, Depth and Intensity (0.7â€“1.0 is a good range: CS applies AO to indirect light itself). When the set has a roughness or other `_rmaos` source, the AO takes its size. The file becomes the `_rmaos` blue channel (`GEN-AO`); the `_rmaos` row's File hover says "AO generated from {normal}", its dot turns amber when the AO is stale, and it offers **Delete generated fileâ€¦**. A set with an RNM bent layer (where AO can be generated) gets a note at the top of the dialog: the AO also changes its normal map.
 
 ## Advanced drawer
 
@@ -391,7 +391,7 @@ The drawer at the right edge holds settings that are not per-texture, plus a few
 |---|---|
 | Preset inspector | The batch preset, the user presets that loaded (with their files), and how the selected texture's settings were resolved. *Show only differences* hides values equal to the base preset. Built-in presets are read-only. |
 | Batch | Worker threads, Memory budget (MiB), BC1 decoder (Ideal, Ideal (round 4), NVIDIA, AMD). The BC1 decoder is read at start, so a change shows "restart Tessalith to apply". |
-| NVTT | NVTT path, **Choose nvcompress.exe…**, **Automatic** (`PATH`, then the NVIDIA install folder). The status shows the version found and whether it is the tested 3.2.5, and is re-checked when the window regains focus. |
+| NVTT | NVTT path, **Choose nvcompress.exeâ€¦**, **Automatic** (`PATH`, then the NVIDIA install folder). The status shows the version found and whether it is the tested 3.2.5, and is re-checked when the window regains focus. |
 | Project-wide fills (legacy) | One line, shown only while `sdc.toml` holds fills in `defaults.packing.fill.*`. **Clear** removes them; set fills on each packed output's card instead. |
 | Preview | Largest previewed side, Allow 16384 previews, Live encode. |
 | Mipmaps | Levels for the selected texture. |
@@ -402,7 +402,7 @@ The drawer at the right edge holds settings that are not per-texture, plus a few
 
 ## Artist checks
 
-Six checks look at the numbers Tessalith measures while it plans and warn about maps that will probably look wrong in game. They only warn: no check blocks an export, asks a question or changes "ready" (no amber dot on a tile or set, and the header **Export** dot stays green). Each has a switch in **Advanced → Checks**, on by default; a switch hides its results at once.
+Six checks look at the numbers Tessalith measures while it plans and warn about maps that will probably look wrong in game. They only warn: no check blocks an export, asks a question or changes "ready" (no amber dot on a tile or set, and the header **Export** dot stays green). Each has a switch in **Advanced â†’ Checks**, on by default; a switch hides its results at once.
 
 | Check | Flags |
 |---|---|
@@ -414,26 +414,26 @@ Six checks look at the numbers Tessalith measures while it plans and warn about 
 | UV coverage | UV islands closer than 8 texels for more than 2 % of used texels, so colour bleeds at a distance. Needs a Meshes scan. |
 
 - **Problems rows.** Each warning is a row in the bottom panel's Problems tab, after the ordinary warnings. **Checks N** narrows the list to them.
-- **ⓘ badge.** A set card shows **ⓘ n** beside **⚠ n**. Hover it for the list, click it to open Problems on the set. Info results (the green-direction hint) show only there and in the texture's own settings panel.
+- **â“˜ badge.** A set card shows **â“˜ n** beside **âš  n**. Hover it for the list, click it to open Problems on the set. Info results (the green-direction hint) show only there and in the texture's own settings panel.
 - **End of export.** One Info line counts them, for example "Checks: 3 warnings on 1 texture and 1 set; see Problems".
 - **Range overlay.** The preview's **Range** toggle paints the texels that break the value-range rule magenta on the Source side. It appears only when the texture has a per-texel range warning, and is greyed out while a pin is compared.
-- **UV coverage overlay.** The **UV coverage** toggle darkens the texels no mesh uses. It reads the Meshes scan, so scan first: it is greyed out with the reason until a scan has finished (an empty scan counts as none). **Check all UV coverage** in Advanced → Checks reads every colour texture of the folder, with a progress bar and a **Stop** button.
-- **Half size.** With **Drop mip 0 when it adds nothing** on, Export holds back low-detail textures and then asks **Export at half size?**: **Export selected at half size** saves `drop_top_mip = true` for the ticked ones and writes them from mip 1, **Export all at full size** (or Esc) writes them as they are. There is no Enter default. An unticked texture is asked about again next time. **Advanced → Half size (drop mip 0)** sets the same field by hand, and *Copy settings* asks **Copy the half size too?**.
+- **UV coverage overlay.** The **UV coverage** toggle darkens the texels no mesh uses. It reads the Meshes scan, so scan first: it is greyed out with the reason until a scan has finished (an empty scan counts as none). **Check all UV coverage** in Advanced â†’ Checks reads every colour texture of the folder, with a progress bar and a **Stop** button.
+- **Half size.** With **Drop mip 0 when it adds nothing** on, Export holds back low-detail textures and then asks **Export at half size?**: **Export selected at half size** saves `drop_top_mip = true` for the ticked ones and writes them from mip 1, **Export all at full size** (or Esc) writes them as they are. There is no Enter default. An unticked texture is asked about again next time. **Advanced â†’ Half size (drop mip 0)** sets the same field by hand, and *Copy settings* asks **Copy the half size too?**.
 - **Toksvig gloss bake (opt-in).** Setting a `_n`'s *Normal handling* to **Renormalise and bake**, in a set with a complex-material `_m`, also bakes the normal's variance into that `_m`'s gloss. Off by default.
 
 ## Presets
 
-**Presets…** (the last entry of the Preset combo in the header, or *Open the preset creator* in the command palette) opens the preset creator, a window you can move and resize. It opens below the header, over the centre of the window, and never over the header; a saved position is pulled back below it. It edits your own presets, the files in `%APPDATA%\sdc\presets\` that the command line also loads.
+**Presetsâ€¦** (the last entry of the Preset combo in the header, or *Open the preset creator* in the command palette) opens the preset creator, a window you can move and resize. It opens below the header, over the centre of the window, and never over the header; a saved position is pulled back below it. It edits your own presets, the files in `%APPDATA%\sdc\presets\` that the command line also loads.
 
-- **The top bar.** Pick a preset. The built-in ones are read-only: **Duplicate** makes an editable copy (named `<id>-copy`, without the original's suffix aliases), and **New** starts an empty preset on the current target's quality preset. **Name** is the preset's id and file name (lower-case letters, digits and `-`); **Base** is the preset it builds on; **Target** is cs, vanilla, or "from the base". **Save preset**, **Revert**, **Reset preset** (drops every per-sub-type and suffix-branch change, so the base shows through) and **Delete…** (your presets only, after a confirmation). The line beside them says whether the preset loads, or why not, in the engine's own words. **TOML preview** shows exactly what Save writes. Picking another preset, New or Duplicate while you have unsaved changes asks first. Preset files in the folder that did not load are listed at the top of the window with the reason, and **Open folder** opens the folder.
+- **The top bar.** Pick a preset. The built-in ones are read-only: **Duplicate** makes an editable copy (named `<id>-copy`, without the original's suffix aliases), and **New** starts an empty preset on the current target's quality preset. **Name** is the preset's id and file name (lower-case letters, digits and `-`); **Base** is the preset it builds on; **Target** is cs, vanilla, or "from the base". **Save preset**, **Revert**, **Reset preset** (drops every per-sub-type and suffix-branch change, so the base shows through) and **Deleteâ€¦** (your presets only, after a confirmation). The line beside them says whether the preset loads, or why not, in the engine's own words. **TOML preview** shows exactly what Save writes. Picking another preset, New or Duplicate while you have unsaved changes asks first. Preset files in the folder that did not load are listed at the top of the window with the reason, and **Open folder** opens the folder.
 - **The sub-types.** One row per sub-type, in two families: **PBR / Community Shaders** (the sub-types only the cs target has: PBR, coat, Advanced skin, flow, HDR sky; and complex grass), then **Vanilla** (everything vanilla also has, including glow, envmask and complex_material). Complex grass is under PBR / Community Shaders: both targets have it, but it is a Community Shaders feature. Inside a family the rows are grouped Colour, Normal, Data and Special, where it has them. A row's title shows its format; open it for:
-  - **Suffixes**: one branch per suffix that names the sub-type: the built-in suffixes, then your aliases for them (`_bumpy` for `_n`, say). The row's own settings below are the "no suffix" default; a branch changes them for the files with that suffix only. Open a branch (its title shows its format and how many fields it overrides, e.g. `_d — BC7 · sRGB (overrides 2)`) for the same Compression, Resize & mips, Alpha, Channel remap and Packing fills as the row, each hinting what the files get without the branch ("inherits"), with **↺** to drop the change. The title's format is what a file with that suffix gets from the whole preset, its other rules and, for an alias, the canonical suffix's branch included; "(+ rules by alpha)" marks a branch that a rule on alpha content may also change. A branch with no changes writes nothing. A branch is saved as one rule: `match = { suffix = "d", subtypes = ["diffuse"] }` for a built-in suffix, `match = { glob = "*_<alias>.*", subtypes = [...] }` for an alias. Every matching rule applies, in order, each changing only the fields it sets, so branches are written after your other rules (built-in suffixes, then aliases): a branch changes only its own fields on top of them, and an alias branch adds to its canonical suffix's branch. Rules the creator did not write are listed under **Other rules** (read-only) and kept as they are. A `[files]` value or `--set` still beats a branch. **Add alias** adds the alias and opens its empty branch; **Remove alias** removes it with its branch. The rmaos row shows the built-in ORM → RMAOS packing as a read-only `_orm` branch (it needs no preset). A new alias is checked as you type, with the engine's message when it is refused (not lower-case letters and digits, a built-in suffix, an exporter term such as `orm`, or an alias another preset already declares).
+  - **Suffixes**: one branch per suffix that names the sub-type: the built-in suffixes, then your aliases for them (`_bumpy` for `_n`, say). The row's own settings below are the "no suffix" default; a branch changes them for the files with that suffix only. Open a branch (its title shows its format and how many fields it overrides, e.g. `_d â€” BC7 Â· sRGB (overrides 2)`) for the same Compression, Resize & mips, Alpha, Channel remap and Packing fills as the row, each hinting what the files get without the branch ("inherits"), with **â†º** to drop the change. The title's format is what a file with that suffix gets from the whole preset, its other rules and, for an alias, the canonical suffix's branch included; "(+ rules by alpha)" marks a branch that a rule on alpha content may also change. A branch with no changes writes nothing. A branch is saved as one rule: `match = { suffix = "d", subtypes = ["diffuse"] }` for a built-in suffix, `match = { glob = "*_<alias>.*", subtypes = [...] }` for an alias. Every matching rule applies, in order, each changing only the fields it sets, so branches are written after your other rules (built-in suffixes, then aliases): a branch changes only its own fields on top of them, and an alias branch adds to its canonical suffix's branch. Rules the creator did not write are listed under **Other rules** (read-only) and kept as they are. A `[files]` value or `--set` still beats a branch. **Add alias** adds the alias and opens its empty branch; **Remove alias** removes it with its branch. The rmaos row shows the built-in ORM â†’ RMAOS packing as a read-only `_orm` branch (it needs no preset). A new alias is checked as you type, with the engine's message when it is refused (not lower-case letters and digits, a built-in suffix, an exporter term such as `orm`, or an alias another preset already declares).
   - **Compression**: format (only the formats and tags the engine allows for the sub-type and target), encoder and effort.
   - **Resize & mips**: resize, mip levels, mip filter, and coverage for the cutout policies.
   - **Alpha**: policy, and the threshold for cutout; shown where the format keeps alpha.
   - **Channel remap** (data sub-types): the channel swizzle, the source of R, G, B and A (r, g, b, a, 0 or 1), saved as `channels.swizzle`. A remap for an alias's files is the Channel remap of that alias's branch.
   - **Packing fills** (data sub-types): the values for packed channels without a source map (roughness, metallic, AO, specular, height, 0-255).
-- Each field shows the base's value as a hint (in a branch, the sub-type's). A field you changed has **↺**, which removes your change. A sub-type's category, colour space and the other built-in rules are never offered.
+- Each field shows the base's value as a hint (in a branch, the sub-type's). A field you changed has **â†º**, which removes your change. A sub-type's category, colour space and the other built-in rules are never offered.
 - **Saving.** The preset is loaded through the same loader as the presets folder before the file is written; a preset that would not load is never written. Your preset goes back to its own file, edited in place so its comments and layout stay; a new one goes to `<name>.toml`. After a save the folder is read again, the preset is listed in the header's **Preset** menu and the folder is planned again, without a restart. If `sdc.toml` names a preset that has since been deleted, the folder is planned with the fallback (your config's preset, else the Mode's default) and a banner says "preset <id> not found: using <fallback>".
 
 ## Where settings live
@@ -449,7 +449,7 @@ Six checks look at the numbers Tessalith measures while it plans and warn about 
 
 ## When something goes wrong
 
-- A background job that crashes shows an "internal error in …" dialog, and the window keeps running.
+- A background job that crashes shows an "internal error in â€¦" dialog, and the window keeps running.
 - A failed plan or export shows its error in a dialog and in the status line.
 - Tessalith needs the Windows system font Segoe UI and refuses to start with a message if it is missing. Segoe UI Symbol, Segoe UI Emoji and Consolas are used when present and skipped when not.
 
