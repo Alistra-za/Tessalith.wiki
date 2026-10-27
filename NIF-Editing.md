@@ -5,7 +5,7 @@ The GUI can edit a mesh (NIF file) in the Meshes view and write an edited copy. 
 ## Before you start
 
 - Scan your mods first, so the Meshes view lists your meshes. See [Mod scanning](Mod-Scanning).
-- Pick an export folder with **Export to â–¾** in the header. Edited NIFs go there, next to your textures. Without one they go to `<project>\sdc-out`. With no project and no export folder, they go to a `sdc NIF Edits` mod in your MO2 instance.
+- Pick an export folder with **Export to ▾** in the header. Edited NIFs go there, next to your textures. Without one they go to `<project>\sdc-out`. With no project and no export folder, they go to a `sdc NIF Edits` mod in your MO2 instance.
 
 ## Open a mesh for editing
 
@@ -46,7 +46,7 @@ Values are never clamped. A value or flag that looks wrong shows an amber warnin
 
 ## Export NIF
 
-**Export NIF** sits at the bottom of the edit panel. It says **Ready**, "No edits to export.", or **Blocked:** with the reason. The button names its work, for example **Export NIF Â· 3 edits**. Only a mouse click exports; Enter and Space do nothing.
+**Export NIF** sits at the bottom of the edit panel. It says **Ready**, "No edits to export.", or **Blocked:** with the reason. The button names its work, for example **Export NIF · 3 edits**. Only a mouse click exports; Enter and Space do nothing.
 
 - It writes `meshes\...\<name>.nif` under the export folder. Blocks that your edits left unused are left out.
 - If a file Tessalith did not write is already there, or the file changed since Tessalith wrote it, a dialog asks first: **Overwrite**, **Diff** or **Keep theirs**.

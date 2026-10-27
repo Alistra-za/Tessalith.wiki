@@ -12,10 +12,12 @@ Using it
 - [Presets and targets](Presets-and-Targets)
 - [NIF editing](NIF-Editing)
 - [Host plugins](Host-Plugins)
+- [Plugins compared](Plugins-Compared)
 
 Concepts
 
 - [Texture types](Texture-Types)
+- [Cubemaps](Cubemaps)
 - [Mod scanning](Mod-Scanning)
 - [NVTT backend](NVTT-Backend)
 - [Validation and output](Validation-and-Output)
