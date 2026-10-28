@@ -193,6 +193,8 @@ Apply is greyed out while any row is red: two names collide, a name Windows cann
 
 On the set editor heading, the **input name** box shows the path the set's textures are read as, and you can type a new one. While you type, the best known texture path (every path the last mod scan saw in a mesh's diffuse slot, plus this project's own diffuse paths) shows in gray after the text: **Tab** takes it up to the next `/`, Tab again keeps going, and **Right arrow** at the end takes all of it. A list of up to 12 matching paths opens under the box as you type; **Up/Down** highlight a row, **Enter** uses the highlighted row (or what you typed when none is), and clicking a row uses it. The first **Esc** closes the list. **Enter**, or clicking away, gives every member of the set an `[inputs]` alias with its own suffix and extension, as one undo step; **Esc** puts the old name back. The set's TruePBR settings, pins and borrows follow it. A name that cannot be used (outside the project's folder, a name another file already has, a pinned slot) gets a red outline, with the reason on hover, and is never applied.
 
+On a TruePBR set in the 2D view, the **Match** box beside the name box picks the slot the ▾ list works on. **Match 1 · diffuse** is the list above. **Match 2 · normal** to **Match 8 · backlight** list the textures the mod scan saw in that slot; a pick sets that slot's match in the PGPatcher JSON and does not rename anything. Tick **All slots** in the list to see every known texture; picking one the scan saw only in another slot switches the selector to that slot.
+
 The folder part of the name is locked: it is dimmed and you edit only the file name. The thin rail along the bottom of the box has a stop at each `/`; drag it (or press **Ctrl+Left / Ctrl+Right** in the box) to lock more or less of the path. The **▾** at the right lists the known paths under the locked part (never those under `textures\pbr\`, which are PGPatcher's outputs), with a filter box (all words must appear); click one to use it.
 
 ## The 2D preview
@@ -373,7 +375,7 @@ A set's `_bump`, `_bump2`, `_detailnorm`, `_detailnorm2` and `_bent` files (and 
 
 ## Generate from normal map
 
-Right-click the Height row (or open the set card's menu) and pick **Generate from normal map…** to make a height map from the set's normal. The dialog has Size, Tiling, Relief balance and Strength, with a preview; **Generate** writes `<base>_p_generated.png` (or `<base>_height_generated.png` for a complex material's `_m` alpha) as a 16-bit grey PNG next to the normal. See [Texture types](Texture-Types#generated-height-maps) for names and ranges.
+Right-click the Height row (or open the set card's menu) and pick **Generate from normal map…** to make a height map from the set's normal. The dialog has Size, Tiling, Relief balance and Strength, with a preview; **Generate** writes `<base>_p_generated.png` (or `<base>_height_generated.png` for a complex material's `_m` alpha) as a 16-bit grey PNG next to the normal. See [Texture types](Texture-Types#generated-height-maps) for names and ranges. The same entry is a small **Generate…** button directly under **Assign…** on an empty Height or RMAOS row, and under the format combo on a filled one (**Regenerate…** once a generated file fills the slot); it is hidden for a packed texture, and in the preview the wheel zooms, a drag pans and a double-click fits.
 
 - The Height row's File hover says "Generated from {normal}", and the Flags cell shows a weak **generated** marker.
 - When the file is stale (the normal changed, the set wants the other neutral, or the shader reads no height), that row's status dot turns amber and its hover gives the reason. No Problems row is added.
@@ -414,6 +416,7 @@ Six checks look at the numbers Tessalith measures while it plans and warn about 
 | UV coverage | UV islands closer than 8 texels for more than 2 % of used texels, so colour bleeds at a distance. Needs a Meshes scan. |
 
 - **Problems rows.** Each warning is a row in the bottom panel's Problems tab, after the ordinary warnings. **Checks N** narrows the list to them.
+- **Short normals.** A normal far from unit length gets one `CHAN-NORMAL-LENGTH` row with a **Rebuild Z** button (sets `channels.reconstruct_z`); it is greyed out with the reason when `sdc.toml` is read-only.
 - **ⓘ badge.** A set card shows **ⓘ n** beside **⚠ n**. Hover it for the list, click it to open Problems on the set. Info results (the green-direction hint) show only there and in the texture's own settings panel.
 - **End of export.** One Info line counts them, for example "Checks: 3 warnings on 1 texture and 1 set; see Problems".
 - **Range overlay.** The preview's **Range** toggle paints the texels that break the value-range rule magenta on the Source side. It appears only when the texture has a per-texel range warning, and is greyed out while a pin is compared.

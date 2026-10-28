@@ -170,7 +170,7 @@ Every warning has a code and a severity:
 |---|---|---|---|
 | `CHAN-NOT-GRAY` | warning | A grayscale sub-type's R, G and B differ by more than 4/255; only R (or luma) is kept. | Pick the channel or the sub-type. |
 | `CHAN-CONSTANT-ALPHA-DATA` | info | `data` alpha is constant; `remove` would save bits. | |
-| `CHAN-NORMAL-LENGTH` | warning | A normal source is far from unit length, or has no Z. | Check the sub-type; consider `channels.reconstruct_z`. |
+| `CHAN-NORMAL-LENGTH` | warning | A normal source is far from unit length, or has no Z. | Use **Rebuild Z** on its Problems row (sets `channels.reconstruct_z`), or check the sub-type. |
 | `CHAN-NORMAL-SHORT` | info | The normal source's mean length at mip 0 is below 0.9. Mip 0 is renormalised, or kept with `mips.normal_base = "keep"`. | |
 | `CHAN-AO-INVERTED` | warning | The `_rmaos` B channel is mostly black; AO may be inverted. | Check the source. |
 | `CHAN-GLOSS-AS-ROUGH` | warning | The `_rmaos` R channel is mostly high; it may be gloss, not roughness. | Invert it or confirm. |
@@ -215,10 +215,17 @@ Every warning has a code and a severity:
 | Code | Severity | Meaning | Fix |
 |---|---|---|---|
 | `DIM-NPOT` | blocking | A side is not a power of two (checked after resizing). | `resize = "pot-down"`, or acknowledge. |
-| `DIM-SMALL` | blocking | A side is under 4 pixels. | Resize, or acknowledge. |
+| `DIM-SMALL` | blocking | A side is under 4 pixels. A cube face under 4 is also `CFG-INVALID`, which can't be acknowledged. | Resize, or acknowledge (not for a cube). |
 | `DIM-FLOW-SMALL` | warning | A `_flow` map is 32 px or smaller; Community Shaders ignores it. | Use 64 px or more. |
 | `DIM-RESIZED` | info | The input was resized, with the old and new size. | |
 | `DIM-TOO-LARGE` | error | A side is larger than 16384. | Downscale the source. |
+
+### Cubemaps
+
+| Code | Severity | Meaning | Fix |
+|---|---|---|---|
+| `CUBE-FACES` | error | A cube cannot be built. Six face files with two files for one face, a missing face, a face that is not square, faces of different sizes, or faces with different settings; or a layout that does not fit the image (`hstrip` on a 512×512 file). The message names the fault. Nothing is written for that cube. | Fix the files or the layout. See [Cubemaps](Cubemaps#six-images). |
+| `CUBE-NO-MIPS` | warning | A cube with `mips.levels` of `none` or 1. It sparkles in game. | Leave `mips.levels` at `full`. |
 
 ### Sets and suggestions
 
@@ -236,7 +243,7 @@ Every warning has a code and a severity:
 
 | Code | Severity | Meaning | Fix |
 |---|---|---|---|
-| `VAL-HEADER` | error | The written header fails the header rules. | Report it as a bug. |
+| `VAL-HEADER` | error | The written header fails the header rules. On `sdc validate`, also a cube with no mips, a 1×1 cube with a non-black +Y, a cube in an sRGB format, or a 2D file named `_e` or under `textures\cubemaps\` (warnings that fail the file; see [Validation and output](Validation-and-Output#cube-checks)). | Report it as a bug, or fix the cube. |
 | `VAL-MIP-ERROR` | warning | A mip's PSNR is below `validation.min_mip_psnr_db`. | Check the source, raise the effort, or accept. |
 | `VAL-ALPHA-GUARANTEE` | error | Decoded opaque alpha is below the encoder's guarantee. | Report it as a bug. |
 | `VAL-COVERAGE` | warning | Cutout coverage drifted more than 2 points on a mip. | Adjust the threshold. |
