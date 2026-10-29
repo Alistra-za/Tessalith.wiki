@@ -16,7 +16,7 @@ The picture shows the Textures view after a folder is open, with a small made-up
 4. **Export to ▾** (header, right). The folder the converted textures go to for this project. Its menu opens it, changes it and switches on the Vanilla and CM extras. See [Export](#export).
 5. **Save** (header, right). Writes `sdc.toml` and `sdc-project.toml`. **Ctrl+S** does the same.
 6. **Export** (header, right edge). Converts the folder. If something is blocked or undecided, Review opens in the bottom panel first. See [Export](#export).
-7. **Texture filters** (top of the Textures column). Pills with counts (*Needs decision*, *Warnings*, *Failed*, *Not in a set*), the **Filter ▾** popup, the tile size buttons and the search box. See [Textures (left)](#textures-left).
+7. **Texture filters** (top of the Textures column). Pills with counts (*Needs decision*, *Warnings*, *Failed*, *Not in a set*, *Helpers*), the **Filter ▾** popup, the tile size buttons and the search box. See [Textures (left)](#textures-left).
 8. **Texture tiles** (Textures column). One tile per source file with its thumbnail, name and badges. An amber border means it still needs an answer; click a tile to select it, double-click for the preview. See [Deciding](#deciding).
 9. **Sets filters** (top of the Sets column). Pills for *Needs attention*, *Ready* and *No JSON*, a **Filter ▾** and a search box for sets.
 10. **A set card** (Sets column). A set groups the textures of one material: its shader, a status dot, a warning count and a chip for each slot (D, N, P, RMAOS and so on). Drag a texture onto a card to move it there. See [Sets and the set editor](#sets-and-the-set-editor).
@@ -57,7 +57,7 @@ From left to right: Textures, Sets, then the centre. The right edge holds the Ad
 
 ### Textures (left)
 
-One tile per file, with a thumbnail, the name and badges. Above the search box is a row of pills with counts: *Needs decision*, *Warnings*, *Failed* and *Not in a set*. **Filter ▾** opens a popup with combos for *Sub-type*, *Output format*, *Encoder*, *Set membership* and *Sort* (Name, Source size or Status), and stays open while you use it; it reads **Filter (k) ▾** while k of the four filter combos are set. The **−** / **+** buttons after it make the tiles smaller or larger (64 to 192 points, steps of 16). Everything combines, and **Clear filters** resets the pills, the combos and the search (not the sort or the tile size). A raw map that feeds a packed output shows "Packed into …". The **◀** on the heading collapses the column to a strip; **▶** expands it.
+One tile per file, with a thumbnail, the name and badges. Above the search box is a row of pills with counts: *Needs decision*, *Warnings*, *Failed* and *Not in a set*. **Filter ▾** opens a popup with combos for *Sub-type*, *Output format*, *Encoder*, *Set membership* and *Sort* (Name, Source size or Status), and stays open while you use it; it reads **Filter (k) ▾** while k of the four filter combos are set. The **−** / **+** buttons after it make the tiles smaller or larger (64 to 192 points, steps of 16). Everything combines, and **Clear filters** resets the pills, the combos and the search (not the sort or the tile size). Helper files (raw AO, roughness, specular, opacity and other masks, RNM layers) are not tiles: they are compact rows in a **Helpers (n)** group under the tiles, each saying where it goes ("→ iron_rmaos R") or "not used", with an amber **✎** role chip when you set the role. The *Helpers* pill (on by default) shows or hides the group. Click a row to set its role, its targets, the channel it is read from and Invert; see [Texture types](Texture-Types#helper-textures). A tile whose name gives no helper term can be made one with the **Helper role** combo at the top of its settings. The **◀** on the heading collapses the column to a strip; **▶** expands it.
 
 ### Centre
 
@@ -363,6 +363,27 @@ Notes:
 - Large textures are previewed at a capped size ("Preview at N px, export writes full size").
 - These Community Shaders features are off in the preview: Light Limit Fix, Skylighting, Screen-Space Shadows, Subsurface Scattering, Image-Based Lighting, Physical Sky, Wetness, Cloud Shadows, terrain effects, water, fog, Volumetric Shadows.
 - A timing log is written while the preview runs. Set the environment variable `SDC_PREVIEW_LOG=0` to turn it off.
+
+## Cubemaps
+
+A texture whose sub-type is **Cubemap** (under *Other* in the sub-type dropdown) gets a **Cubemap** section in its settings panel and a cross in the preview. Everything the panel writes goes to `sdc.toml` as the matching `cubemap.*` key, so the GUI and the CLI make the same bytes (see [Cubemaps](Cubemaps) for what each setting does).
+
+- **In the Textures column.** A set of six face files is one item named `<output name> (6 faces)`. The size estimate counts all six faces and their mips. A six-file set's settings are written to all six face entries in `sdc.toml`, so the faces keep matching.
+- **Settings panel.** The section is drawn only when every selected texture is a cube, and has five groups: **Source** (layout, face size, and for a face, cross or strip source the per-face rotation and flip, plus *Turn -Z upright* on a vertical cross), **Orientation** (yaw, *Mirror east and west*), **Colour grade** (exposure, brightness, contrast, midtones, saturation, tint, highlight clamp), **Ground** (*Ground fill* and *Horizon*) and **Look** (style and blur).
+  - The layout box never offers six face files. A six-file set shows "Six face files" as read-only text.
+  - **Horizon** is disabled with "needs a ground fill" until a ground fill is set.
+  - A blur the engine fills in (a photo's 0.6, or the blur of a style or preset) cannot be unticked, so set 0 for no blur.
+  - A value in `sdc.toml` outside the engine's range is shown as it is, with the engine's message in red under the row. Tessalith never changes it; fix it in the box or in the file.
+  - Colours are raw 0 to 255 codes, not gamma-converted. A drag or colour pick writes once, when you let go.
+- **Unclear layout.** A single image Tessalith cannot place (a square one with no `cubemap.layout`, say) shows "This image could be several cube layouts: pick one" in the settings panel's *Needs a decision* box, once the sub-type is confirmed. Pick a layout there (360° panorama, mirror ball, angular map or single photo; a cross or strip would already have been recognised); it is written for that file only. In the Review tab its row says "Pick its cube layout in settings".
+- **Cube preview.** The encoded side draws all six faces of the mip on show as one cross (4 by 3 faces), sized like a 2D preview, so a big cube previews at a lower mip. *Face labels* (on by default) names each face. *Heatmap*, *Tile 3×3* and *Pin* are off for a cube ("Not for cubes"), and there is no texel readout.
+  - A six-file set has six source buttons, +X to -Z, over the source side. Each shows the processed face (after turns, flips, sizing and mips), the same picture as its cell in the cross.
+  - A single-image cube's source side shows the input file itself (panorama, ball, cross, strip or photo).
+  - A set that cannot be built shows the engine's reason (for example `CUBE-FACES: faces differ in size`) in the encoded pane.
+- **Make marker cube…** in **Export to ▾** opens a small dialog for a 1×1 dynamic-cubemap marker. It works with or without a project open.
+  - **Colour** is raw codes; the hint reads F0 = (code/255)^1.6. **Roughness** is optional (the *Set roughness* tick): ticked it starts at 0.5, unticked the alpha is 255. The alpha it will store is shown under the controls.
+  - **Save…** opens the file dialog (Enter never writes), in `<textures folder>\cubemaps` when that folder exists, named `marker_e.dds`.
+  - It never overwrites a file Tessalith did not write; it says it kept it and leaves the dialog open so you can pick another name. The bytes equal what `sdc cubemap-marker` writes.
 
 ## RNM normal layers
 
