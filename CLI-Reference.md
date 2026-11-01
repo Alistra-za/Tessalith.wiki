@@ -28,7 +28,7 @@ Human-readable output from `convert` goes to stderr. The result verbs (`inspect`
 | `--preset-file <file>` | none | Load a preset file without selecting it, for example one that declares suffix aliases. Repeatable. Loading an id that is already loaded is an error. |
 | `--config <file>` | `sdc.toml` in the first input folder | The project config file. |
 | `--set <override>` | none | Override a profile field. Repeatable. See [--set syntax](#--set-syntax). |
-| `--fill ROLE=VALUE` | none | Fill value (0 to 255) for a packed channel that has no source map. Roles: `roughness`, `metallic`, `ao`, `specular`, `glossiness`, `height`, `opacity`, `fuzz`. Repeatable. Same as `--set packing.fill.<role>=<value>`, applied after every `--set`. |
+| `--fill ROLE=VALUE` | none | Same as `--set packing.fill.<role>=<value>` ([roles](Project-Config-Fields#packing)), applied after every `--set`. Repeatable. |
 | `--accept-suggestions none\|high` | `none` | `high` accepts every High-confidence sub-type suggestion. High-confidence alpha suggestions apply either way. With `none`, a file whose sub-type is only suggested stays unresolved. |
 | `--allow <CODE>` | none | Acknowledge a blocking warning code for the whole batch. Repeatable. An unknown code is a usage error. |
 | `--json` | off | Write JSON Lines events to stdout. Human output stays on stderr. |
@@ -37,7 +37,7 @@ How the target is chosen, highest first: `--target`, then `target` in the projec
 
 How the preset is chosen, highest first: `--preset`, then `preset` in the project `sdc.toml`, then `preset` in the user config, then the default for the target: `cs-quality` or `vanilla-quality`.
 
-The user config is `%APPDATA%\sdc\config.toml`. User presets in `%APPDATA%\sdc\presets\*.toml` are always loaded. See [Presets and targets](Presets-and-Targets).
+The user config and the user presets are always loaded ([where they are](Installation#where-tessalith-keeps-its-files)). See [Presets and targets](Presets-and-Targets).
 
 ### Why `--accept-suggestions high` matters
 
@@ -47,7 +47,9 @@ Tessalith works out each file's sub-type from its name. A known suffix such as `
 skip  C:/Work/rock/rock.png: SUG-LOW-CONFIDENCE sub-type 'diffuse' is a High-confidence suggestion (colour member, non-PBR set)
 ```
 
-Files decided by a rule, a `--set`, a `[files]` entry or a set shader are not affected. The GUI always accepts High-confidence suggestions, so use `--accept-suggestions high` to match it, or record each decision in `sdc.toml`.
+Files decided by a rule, a `--set`, a `[files]` entry or a set shader are not affected. The GUI accepts High-confidence suggestions and writes each one into `sdc.toml` as a `[files]` entry, so a project saved from the GUI converts the same way here without the flag. For a folder the GUI has not saved, use `--accept-suggestions high` to match it.
+
+What the GUI decides from a Meshes scan, `sdc` cannot: it never reads the scan database. The GUI writes those decisions into `sdc.toml` too (a sub-type the meshes' shader gives, grass found on a GRAS model, an alpha meaning from the meshes), so a saved project agrees. Two stay GUI-only: a mesh *Remove* on a texture whose alpha varies (`sdc` asks for its alpha meaning instead), and the environment-map `_m` the GUI's Also export derives from the meshes (`sdc convert` writes no `_m`).
 
 ### --set syntax
 
@@ -62,7 +64,7 @@ Values are parsed as TOML literals (`true`, `127`, `0.5`); anything that is not 
 
 File globs:
 
-- Match case-insensitively against the file's game path (from the last `textures` folder), its path relative to the input folder, and, when the glob has no `/`, its file name alone.
+- Match like a rule's [`glob`](Project-Config#rules).
 - `*` does not cross `/`. Use `**` for any depth.
 - Since the glob may contain dots, the field is taken as the longest known field name at the end of the key.
 
@@ -110,7 +112,7 @@ Plans the batch, then encodes every file whose status is ready.
 
 | Flag | Default | Meaning |
 |---|---|---|
-| `-o, --output <dir>` | `.\sdc-out` | Output root. Each output goes to `<output>\<path relative to the input folder>` with a `.dds` extension. The output root is never read as input. With `[export] also` in the project `sdc.toml`, the folder the PBR, Vanilla and CM folders go in (see below). |
+| `-o, --output <dir>` | `.\sdc-out` | Output root ([layout](Validation-and-Output#output-layout)). With `[export] also` in the project `sdc.toml`, the folder the PBR, Vanilla and CM folders go in (see below). |
 | `--jobs <n>` | `0` (all cores) | Worker threads. |
 | `--mem-budget <size>` | 50% of RAM | Memory budget for files in flight. Bytes, or a `G`/`M` suffix (binary): `8G`, `512M`. `0` is an error; leave the flag out for the default. |
 | `--on-existing if-changed\|skip\|overwrite` | `if-changed` | What to do when an output exists. See below. |
@@ -258,10 +260,11 @@ Runs the post-encode checks on DDS files that already exist, including files mad
 | `--subtype <id>` | inferred from the file's suffix, its game path and, for formats with alpha, its mip-0 alpha | What the files are meant to be. A sub-type the target does not have is an error. |
 | `--alpha-policy remove\|cutout\|blend\|cutout_blend\|data` | inferred | The alpha meaning to check against. Inferred as `remove` when every mip-0 alpha value is at least 254. Otherwise the sub-type's default, except that a sub-type whose default is `remove` is inferred as `data`. |
 | `--exact-opaque` | off | Hold BC7 files under `remove` to Tessalith's own guarantee that opaque alpha decodes as exactly 255. Off by default because other encoders do not promise it. |
+| `--strict-cubemaps` | off | Fail a flat 2D file the game reads as a cube (a name ending in `_e`, or under `textures\cubemaps\`). Without it that check is a warning and the file passes. See [Cubemaps](Cubemaps). |
 | `--json` | off | One JSON object per file on stdout; the human report moves to stderr. |
 | `--bc1-decoder <model>` | `ideal` | Decoder model for BC1/BC3. |
 
-The format and `_SRGB` tag are taken from the file, so third-party files are judged on header and alpha rules rather than on Tessalith's preferred format. A cube DDS is judged as a `cubemap`, and a 2D file whose name ends in `_e` or that sits under `textures\cubemaps\` fails (the game reads it as a cube). See [Validation and output](Validation-and-Output#cube-checks). A format Tessalith never writes has only its header checked and is reported as not judged.
+The format and `_SRGB` tag are taken from the file, so third-party files are judged on header and alpha rules rather than on Tessalith's preferred format. A cube DDS is judged as a `cubemap`, and a 2D file whose name ends in `_e` or that sits under `textures\cubemaps\` gets a warning and still passes; `--strict-cubemaps` fails it (the game reads it as a cube). See [Validation and output](Validation-and-Output#cube-checks). A format Tessalith never writes has only its header checked and is reported as not judged.
 
 ```text
 ok    C:/out/rock.dds (diffuse, alpha remove)
@@ -287,7 +290,7 @@ sdc presets [--preset-file <file>]... <COMMAND>
 | `list [--json]` | Lists selectable presets: id, version, target, description, suffix aliases, and the source file for user presets. |
 | `show <id> [--subtype <id>] [--target <t>]` | Prints the preset's resolved profile for each sub-type (or one) as JSON, with the provenance of each field. |
 | `diff <a> <b> [--subtype <id>] [--target <t>] [--json]` | Prints every field where two presets resolve differently, as `<subtype>.<field>: <a value> → <b value>`, then `(rules are not compared)`. Prints `no differences` when they match. |
-| `export <id> [--out <file>] [--id <new id>]` | Writes the preset's own TOML under a new id (default `<id>-export`), keeping its `base`. Comments are dropped and keys may reorder. `--out` refuses the source file of a loaded preset. Suffix aliases are copied as they are, so rename or remove them before you install the copy beside the original. |
+| `export <id> [--out <file>] [--id <new id>]` | Copies the preset's own TOML under a new id (default `<id>-export`), keeping its `base`, its comments and its key order. Its `[suffix_aliases]` table is left out, so the copy loads beside the original. A preset written for an older schema is re-serialised instead, which drops its comments. `--out` refuses the source file of a loaded preset. |
 | `validate <files>...` | Checks preset files (migration, parse, ids, base, aliases, rules, every profile). Prints `ok <file>` or the problem. Exit 1 if any file has a problem. |
 | `schema <which> [--out <dir>]` | Prints a JSON Schema: `profile`, `preset`, `config`, `event`, `manifest`, `dds-info`, `dds-validation`. `all` writes every schema to `--out` and requires it (`schema all needs --out <dir>`). |
 
@@ -362,12 +365,12 @@ Exit codes: 0; 1 if a file is unreadable or refused; 2 if `--out-dir` would writ
 sdc cubemap-marker [--color <R,G,B>] [--roughness <0..1>] -o <file.dds>
 ```
 
-Writes the 1×1 dynamic-cubemap marker that Community Shaders and ENB read as "reflect the live scene". The file is 152 bytes: a six-face RGBA8 cube with the colour on +X and every other face black. See [Cubemaps](Cubemaps#dynamic-marker).
+Writes the 1×1 dynamic-cubemap marker that Community Shaders and ENB read as "reflect the live scene". The file is 152 bytes: a six-face RGBA8 cube with the colour on +X and every other face black. See [Cubemaps](Cubemap-Sources#dynamic-marker).
 
 | Flag | Default | Meaning |
 |---|---|---|
-| `--color <R,G,B>` | `0,0,0` | The reflection colour as raw code values, 0 to 255 each. Community Shaders reads it as `(code/255)^1.6`. |
-| `--roughness <0..1>` | none | Stored in alpha as `min(round(r × 255), 254)`. Left out, alpha is 255 and Community Shaders uses its defaults. |
+| `--color <R,G,B>` | `0,0,0` | The reflection colour as raw code values ([how they are read](Cubemap-Sources#dynamic-marker)). |
+| `--roughness <0..1>` | none | Stored in alpha ([how](Cubemap-Sources#dynamic-marker)). |
 | `-o`, `--out <file>` | required | The DDS file to write. |
 
 ```powershell

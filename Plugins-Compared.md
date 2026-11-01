@@ -60,7 +60,7 @@ See [Texture types](Texture-Types) for the packed layouts, the variance bake, th
 
 - Texture sets: grouping by name, sub-types from suffixes, output paths.
 - Mod scanning: alpha and complex grass suggestions from your meshes and plugins ([Mod scanning](Mod-Scanning)).
-- The set editor, 3D set preview and TruePBR JSON editor ([GUI guide](GUI-Guide)).
+- The set editor, 3D set preview and PGPatcher JSON editor ([GUI guide](GUI-Guide)).
 - The command line, with a JSON event stream ([CLI reference](CLI-Reference)).
 
 Licences: see [Host plugins](Host-Plugins#licences).
