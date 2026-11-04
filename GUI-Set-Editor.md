@@ -6,7 +6,7 @@ What the centre column shows with one set selected: its slot rows, packed channe
 
 Select a set to edit it. The heading row has the input name box ([Input name box](GUI-Bulk-and-Rename#input-name-box)), the **Match** box on a TruePBR set, and the **2D | 3D** switch ([The 3D preview](GUI-Set-Preview-3D#a-set-in-3d)).
 
-![The set editor.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Set-Editor/set-editor.png?raw=true)
+![The set editor.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Set-Editor/set-editor.png?raw=true)
 
 In 2D the editor is one column that scrolls as a whole, like a texture's settings:
 
@@ -39,7 +39,7 @@ A row has these columns:
 | *Flags* | Small toggles, each with a hover: **Match on this** (Diffuse, Normal: PGPatcher applies the entry to meshes with this exact texture in this slot; see [Matching](GUI-PGPatcher-JSON#pgpatcher-settings)) and **Opaque** (Diffuse: strips alpha, so the diffuse is fully opaque). |
 | *Status* | A dot: green ready, amber a warning or decision, red blocks. Its hover gives the reason, such as "borrowed from X", "not used by the shader" or "RNM, 2 layers". |
 
-![The menu Assign… opens on an empty slot.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Set-Editor/assign-menu.png?raw=true)
+![The menu Assign… opens on an empty slot.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Set-Editor/assign-menu.png?raw=true)
 
 While a set is selected, the Textures and Sets columns give the centre at least 540 px, down to their own minimums.
 

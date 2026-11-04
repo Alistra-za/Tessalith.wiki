@@ -10,7 +10,7 @@ Press **F1** (or **?**) for the list of shortcuts, grouped by where they work.
 
 Press **Ctrl+K** for the command palette. Type part of an action's, a texture's or a set's name: the letters in order are enough. Names that start with what you typed come first, then names that contain it. Up and Down move the highlight, Enter runs the highlighted action or selects the texture or set as a click does and scrolls its column to it, and Esc closes the palette. A new palette highlights nothing, and Enter does nothing until you type or move with the arrows, so it never starts Export by chance.
 
-![The command palette.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Keyboard/command-palette.png?raw=true)
+![The command palette.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Keyboard/command-palette.png?raw=true)
 
 The palette offers the actions that make sense where you are (Open folder, Save, Export, Undo, Redo, Rename, the Textures | Meshes view, the set's 2D | 3D view, Live encode, the PGPatcher JSON editor and more) and lists at most 200 results.
 
@@ -69,4 +69,4 @@ While a text field has the keyboard (the search box, a name, a number), the shor
 | Dialogs | Enter | Press the dialog's safe default |
 | Dialogs | Esc | Cancel the dialog |
 
-![The shortcut sheet.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Keyboard/shortcut-sheet.png?raw=true)
+![The shortcut sheet.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Keyboard/shortcut-sheet.png?raw=true)

@@ -6,6 +6,8 @@ The centre column with one texture selected: its settings, the questions it stil
 
 The settings of the selected texture, in groups: Type, Colour, Alpha, Mipmaps, Compression. Each value shows where it came from: the preset, the config, the analysis, or your `[files]` entry (for example "from sdc.toml", "suggested", or "from the meshes that use this texture"). Selecting a set shows the set editor instead.
 
+![The settings of a fern texture.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Texture-Panel/texture-panel.png?raw=true)
+
 | Row | Choices |
 |---|---|
 | Sub-type | Grouped as PBR (Community Shaders), Advanced skin (Community Shaders), Colour maps, Normal maps, Grayscale maps, Packed and data, HDR maps, Other. Only sub-types the current Mode allows are offered, plus the texture's current sub-type. The list opens under the field with a search box and the suggested type on top, the same picker as the Problems tab's **Set type…**. |
@@ -16,7 +18,7 @@ The settings of the selected texture, in groups: Type, Colour, Alpha, Mipmaps, C
 | Coverage, 1-bit alpha, Exact opaque alpha | Auto / On / Off; on or off (BC1 only, [BC1 alpha](Texture-Types#alpha-policies)); on or off. |
 | Normal handling, Normal base level | Renormalise or Renormalise and bake; Renormalise to unit length or Keep as authored. |
 | Mipmaps: Levels, Filter, Edge | Full chain or None (base level only); Box, Tent, Mitchell, Kaiser; Wrap or Clamp. |
-| Format, Effort, BC7 weighting | The block formats plus RGBA8, RGB8, R8, RG8 and (under `cs`) RGBA16F; bc7e effort; Linear, Perceptual, Alpha ×2, ×8 or ×16. |
+| Format, Effort, BC7 weighting, Perceptual | The block formats plus RGBA8, RGB8, R8, RG8 and (under `cs`) RGBA16F; bc7e effort; Linear, Perceptual, Alpha ×2, ×8 or ×16; on or off (BC1 and BC3 only, [`encoder.perceptual`](Project-Config-Fields#encoder)). |
 
 Options a texture cannot use are greyed out, with the reason on hover.
 
@@ -56,9 +58,9 @@ Options a texture cannot use are greyed out, with the reason on hover.
 
 One pick is enough even when the texture's own value hid an inherited one: once the plan shows what was underneath, the override is written in the same undo step. The reset clears both keys. Changing the format away from BC7 drops the texture's own weighting. In the Advanced drawer the row is greyed out, with the same reasons, where the panel hides it. The bulk editor has the same row: Perceptual skips the textures it is locked for, and *Copy settings* carries a Perceptual pick.
 
-![Grouped bar chart of mean RGB and alpha PSNR for BC3 and the BC7 weightings on three texture classes. On colour with smooth alpha, Alpha ×8 gives 51.40 dB alpha against 47.24 for BC3 and keeps 46.60 dB RGB against 41.00. On a normal map or packed rmaos with specular in alpha, BC3 keeps the highest alpha, and BC7 alpha rises with the weight.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/bc7-alpha-weights.svg?raw=true)
+![Grouped bar chart of mean RGB and alpha PSNR for BC3 and the BC7 weightings on three texture classes. On colour with smooth alpha, Alpha ×8 gives 51.40 dB alpha against 47.24 for BC3 and keeps 46.60 dB RGB against 41.00. On a normal map or packed rmaos with specular in alpha, BC3 keeps the highest alpha, and BC7 alpha rises with the weight.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/bc7-alpha-weights.svg?raw=true)
 
-For colour with smooth alpha, Alpha ×8 beats BC3 on alpha and keeps 5.6 dB more RGB. For specular in the alpha of a normal map or an `_rmaos`, BC3 still has the highest alpha; BC7 closes the gap as the weight rises, and keeps the better RGB or normals. The "w4" row was measured but is not a dropdown option. Full results: [BC7 alpha weights](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/research/bc7e-tuning.md#bc7-alpha-weights-against-bc3-2026-10-21).
+For colour with smooth alpha, Alpha ×8 beats BC3 on alpha and keeps 5.6 dB more RGB. For specular in the alpha of a normal map or an `_rmaos`, BC3 still has the highest alpha; BC7 closes the gap as the weight rises, and keeps the better RGB or normals. The "w4" row was measured but is not a dropdown option. Full results: [BC7 alpha weights](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/bc7e-tuning.md#bc7-alpha-weights-against-bc3-2026-10-21).
 
 ## Deciding
 

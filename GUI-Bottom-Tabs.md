@@ -19,7 +19,7 @@ Review and Problems keep separate heights; see [Review](GUI-Review-and-Export#re
 
 The last 500 entries, newest first, with the time, the severity and the text. **Clear** empties the list. **Ctrl+M**, or a click on the **Messages** tab, opens this tab, or collapses the panel when it already shows Messages.
 
-![The Messages tab.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Bottom-Tabs/messages-tab.png?raw=true)
+![The Messages tab.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Bottom-Tabs/messages-tab.png?raw=true)
 
 Every note that shows in the status line (the encoding-follows-type note, *Export cancelled*, *Picker result ignored*) is also logged here, as are the toasts. The log lives in memory only; it is gone when you close the window.
 

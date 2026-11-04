@@ -28,7 +28,7 @@ Click a row to open its panel.
 
 The centre shows the helper's name, a link back to its set, and the same "fills to … / not used: …" line. Every control writes the helper file's own `[files]` entry in `sdc.toml` as one undo step, and the folder is planned again. With `sdc.toml` read-only, the controls are greyed out with the reason on hover.
 
-![The panel of a helper texture.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Helpers-RNM-and-Cubemaps/helper-panel.png?raw=true)
+![The panel of a helper texture.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Helpers-RNM-and-Cubemaps/helper-panel.png?raw=true)
 
 - **Role.** What the file is. The hint says *guessed from the name* or *set by you*.
   - **Not a helper** (first in the list) makes it an ordinary texture: it becomes a tile and is converted on its own (`helper.role = "none"`).
@@ -56,7 +56,7 @@ The set card's channel rows edit the same `helper.fills` lists ([Packed channel 
 
 A set's `_bump`, `_bump2`, `_detailnorm`, `_detailnorm2` and `_bent` files (and their masks) blend into the set's `_n` (or `_cnr`) before the mips are made ([RNM normal layers](Texture-Packing#rnm-normal-layers)). Layer files are never tiles: they are rows in the Helpers group, whose panel has the **Blends into** switch. The blend itself is set on the normal.
 
-![The panel of an RNM normal map.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Helpers-RNM-and-Cubemaps/rnm-panel.png?raw=true)
+![The panel of an RNM normal map.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Helpers-RNM-and-Cubemaps/rnm-panel.png?raw=true)
 
 - Select the normal: its settings have an **RNM** section with a switch for the whole blend, one strength slider per layer, the layer order and, for `_bent`, the AO options (*AO blend* or *Like a detail*, *AO power*, *use AO*).
 - The normal (or `_cnr`) card has an outline in the accent colour (teal) while RNM is active (layers present and enabled). A slot the shader cannot use keeps its amber outline instead.
@@ -69,7 +69,7 @@ A set's `_bump`, `_bump2`, `_detailnorm`, `_detailnorm2` and `_bent` files (and 
 
 A texture whose sub-type is **Cubemap** (under *Other* in the sub-type dropdown) gets a **Cubemap** section in its settings panel and a cross in the preview. Everything the panel writes goes to `sdc.toml` as the matching `cubemap.*` key, so the GUI and the CLI make the same bytes. What each setting does is in [Cubemaps](Cubemaps#settings).
 
-![The panel of a six-face cubemap.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Helpers-RNM-and-Cubemaps/cube-panel.png?raw=true)
+![The panel of a six-face cubemap.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Helpers-RNM-and-Cubemaps/cube-panel.png?raw=true)
 
 **In the Textures column.** The six faces are one item ([Textures column](GUI-Textures-Column)). The size estimate counts all six faces and their mips. A six-file set's settings are written to all six face entries in `sdc.toml`, so the faces keep matching.
 
@@ -103,4 +103,4 @@ A texture whose sub-type is **Cubemap** (under *Other* in the sub-type dropdown)
 - **Save…** opens the file dialog (Enter never writes), in `<textures folder>\cubemaps` when that folder exists, named `marker_e.dds`.
 - It never overwrites a file Tessalith did not write: it says it kept it and leaves the dialog open, so you can pick another name. The bytes equal what `sdc cubemap-marker` writes.
 
-![The marker cube dialog.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Helpers-RNM-and-Cubemaps/marker-dialog.png?raw=true)
+![The marker cube dialog.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Helpers-RNM-and-Cubemaps/marker-dialog.png?raw=true)

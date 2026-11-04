@@ -24,6 +24,8 @@ After the pills comes **Filter ▾**, a popup with four combos:
 
 The button reads **Filter (k) ▾** while k of the three filter combos are set. Sort is not a filter and is not counted.
 
+![The Filter popup.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Textures-Column/filter-popup.png?raw=true)
+
 All filters and the search box combine: a texture shows only if it passes every one.
 
 When the filters hide every texture, the column says "No textures match the filters (N hidden)" and offers **Clear filters**. It resets the pills, the combos and the search, and keeps the sort and the tile size. A multi-selection keeps the textures a filter hides, and the heading says how many ("4 hidden by filter").
@@ -54,4 +56,4 @@ The filters, the sort and the tile size are remembered in `gui.toml` with the wi
 
 Click selects one tile. Ctrl+click, Shift+click and Ctrl+A select several; see [Bulk editing](GUI-Bulk-and-Rename#selecting-several).
 
-![A texture tile's right-click menu.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Textures-Column/tile-menu.png?raw=true)
+![A texture tile's right-click menu.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Textures-Column/tile-menu.png?raw=true)

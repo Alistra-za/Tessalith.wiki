@@ -46,7 +46,7 @@ Every warning has a code and a severity:
 
 | Code | Severity | Meaning | Fix |
 |---|---|---|---|
-| `FMT-BC5-NORMAL` | blocking | BC4, BC5, R8 or RG8 on a normal map ([why](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/research/encoder-benchmark.md)). | Use BC7. |
+| `FMT-BC5-NORMAL` | blocking | BC4, BC5, R8 or RG8 on a normal map ([why](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/encoder-benchmark.md)). | Use BC7. |
 | `FMT-LANDSCAPE-BC1` | blocking | BC1 on `landscape_diffuse` destroys the snow mask. | Use BC7 or BC3. |
 | `FMT-BC1-ALPHA` | blocking | BC1 with alpha kept, without `encoder.bc1_alpha` or with `data` alpha that is not empty ([BC1 alpha](Texture-Types#alpha-policies)). | Turn on `encoder.bc1_alpha`, use BC7 or BC3, or `remove`. |
 | `FMT-RGB8-ALPHA` | blocking | RGB8 with alpha kept ([RGB8](Texture-Types#formats)). | Use BC7 or RGBA8, or `remove` the alpha. |
@@ -85,6 +85,7 @@ Every warning has a code and a severity:
 | `DIM-FLOW-SMALL` | warning | A `_flow` map is 32 px or smaller; Community Shaders ignores it. | Use 64 px or more. |
 | `DIM-RESIZED` | info | The input was resized, for example `1000x600 → 1024x512`. | |
 | `DIM-TOO-LARGE` | error | A side is too large ([limit](Texture-Types#input-formats)). | Downscale the source. |
+| `RESIZE-NO-REFERENCE` | info | [`resize_relative_to`](Project-Config-Fields#format-and-size) names a slot the set has no map in, or more than one, so `resize` was applied to the texture's own size. The message names the slot. | Add the map, pick a slot the set fills, or set `self`. |
 
 ### Cubemaps
 
@@ -116,7 +117,7 @@ Every warning has a code and a severity:
 | `VAL-M-GRAYSCALE` | warning | A complex `_m`'s smallest mip is grey, so it reads as a plain env mask. | Check the channels. |
 | `VAL-M-HEIGHT-CLIP` | warning | Large `_m` alpha areas with no parallax ([limits](Validation-and-Output#validation)). | Remap the height. |
 | `VAL-PGPATCHER-50` | warning | A plain `_m` with alpha is 50% or more non-white; PGPatcher would treat it as complex. | Use BC4, or turn `exact_opaque` on. |
-| `VAL-BC6H-PEAK` | warning | A BC6H texture's peak ratio is below 0.8. | Set `encoder.effort = "slowest"` for that texture (BC6H's peak-preserving mode). |
+| `VAL-BC6H-PEAK` | warning | A BC6H texture's peak ratio is below 0.8. | Remove the `encoder.effort` set for that texture (see [the BC6H default](Project-Config-Fields)). |
 | `VAL-GRASS-DETECT` | error | The encoded complex-grass corner texel still fails detection after a slowest re-encode. The file is written. | Fix the source corner. |
 
 ### Encoders and output

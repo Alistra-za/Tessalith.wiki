@@ -49,7 +49,7 @@ Tessalith never guesses a face. These are errors (`CUBE-FACES`), and the faces a
 
 ### Crosses and strips
 
-![Four layouts. Horizontal cross: +Y north on top; −X west, +Z sky, +X east, −Z ground across the middle; −Y south below. Vertical cross: the same, with −Z ground at the bottom, turned 180°. Horizontal strip and vertical strip: +X, −X, +Y, −Y, +Z, −Z in order.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/cube-layouts.svg?raw=true)
+![Four layouts. Horizontal cross: +Y north on top; −X west, +Z sky, +X east, −Z ground across the middle; −Y south below. Vertical cross: the same, with −Z ground at the bottom, turned 180°. Horizontal strip and vertical strip: +X, −X, +Y, −Y, +Z, −Z in order.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/cube-layouts.svg?raw=true)
 
 The shape tells Tessalith the layout: 4:3 is a horizontal cross, 3:4 a vertical cross, 6:1 a horizontal strip and 1:6 a vertical strip. The match is exact. Cell positions are the ones texassemble uses.
 
@@ -62,7 +62,7 @@ Cells are read as stored faces: Tessalith never moves a face to another cell. In
 
 ### Panorama
 
-![A 2:1 panorama: sky on the top half, ground on the bottom half. The top row maps to straight up, the middle row to the horizon, the bottom row to straight down. The centre column is east at yaw 0. The left and right edges meet behind you.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/cube-panorama.svg?raw=true)
+![A 2:1 panorama: sky on the top half, ground on the bottom half. The top row maps to straight up, the middle row to the horizon, the bottom row to straight down. The centre column is east at yaw 0. The left and right edges meet behind you.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/cube-panorama.svg?raw=true)
 
 Also called equirectangular or lat-long. This is what 360° cameras, HDRI sites and skybox generators produce. `.hdr` and `.exr` panoramas work too. The centre column faces east, and the picture runs clockwise seen from above (north a quarter of the way in, south three quarters).
 
@@ -74,7 +74,7 @@ An exact 2:1 image is read as a panorama without any setting. Any other size nee
 
 ### Mirror ball and angular map
 
-![Two circles. Mirror ball: the centre shows south, behind the camera; the outer ring shows north, straight ahead; up is at the top, east on the right. Angular map: the centre shows north, straight ahead; the dashed half-radius ring is 90° away; the outer ring is south.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/cube-ball-angular.svg?raw=true)
+![Two circles. Mirror ball: the centre shows south, behind the camera; the outer ring shows north, straight ahead; up is at the top, east on the right. Angular map: the centre shows north, straight ahead; the dashed half-radius ring is 90° away; the outer ring is south.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/cube-ball-angular.svg?raw=true)
 
 Both are pictures with the scene in a circle. Set the layout yourself, because a square image could be anything:
 - `mirror_ball` is a photo of a chrome ball;
@@ -84,7 +84,7 @@ Both assume the camera stood south of the ball looking north, with east on the r
 
 ### Single photo
 
-![A wide strip: your photo in the middle half, mirrored copies on both sides, the top fading to the photo's top-row colour and the bottom fading to its bottom-row colour.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/cube-photo.svg?raw=true)
+![A wide strip: your photo in the middle half, mirrored copies on both sides, the top fading to the photo's top-row colour and the bottom fading to its bottom-row colour.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/cube-photo.svg?raw=true)
 
 One photo can't show what is behind you, so this mode makes a believable reflection, not a true one. Set `cubemap.layout = "photo"`. Tessalith builds the fake panorama shown above (the photo in front, mirrored copies behind, the top and bottom fading to the average colour of the photo's top and bottom rows), makes a cube from it and blurs it hard: `cubemap.blur = 0.6` unless you set another value, even when a style sets one. It suits shiny metal and glass, where the reflection only needs the right colours and light. The default face size is half the photo's width. The photo's centre faces east; `cubemap.yaw = -90` turns it to face north. A portrait photo (taller than wide) loses its top and bottom: only its middle rows, as many as it is wide, are used, so crop it yourself to choose which. In the GUI, Review lists it as a warning to acknowledge before the export: "Only the middle 1024×1024 of photo.png is used".
 
@@ -102,7 +102,7 @@ A cube DDS goes through the same size, filter, blur and format settings as any o
 
 ### Dynamic marker
 
-![Six one-pixel faces. +X holds a colour with roughness in alpha; +Y and every other face is black.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/cube-marker.svg?raw=true)
+![Six one-pixel faces. +X holds a colour with roughness in alpha; +Y and every other face is black.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/cube-marker.svg?raw=true)
 
 Community Shaders and ENB read a 1×1 cube whose +Y is black as an instruction to reflect the live scene instead of a picture (a dynamic cubemap). In Community Shaders the +X pixel then sets the reflection's colour (RGB) and roughness (alpha). For ENB, PGPatcher already applies a dynamic cubemap with every feature ENB supports.
 

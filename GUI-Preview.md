@@ -6,9 +6,9 @@ The expanded view of one texture: its source beside the encode Export would writ
 
 Double-click a tile (or a set member), or select it and press **Enter** or **Space**, to expand it into a preview with a Source side and an Encoded side. **Esc** or a double-click in a viewport collapses it again. The preview keys are listed in [Keyboard](GUI-Keyboard#keyboard): **[** and **]** step through the textures in the Textures column's order, **1** to **6** pick the channel buttons, **PageUp** and **PageDown** step through the mips, **L** toggles the lens and **T** the 3×3 tiling.
 
-![The preview of an encoded texture.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Preview/preview-encoded.png?raw=true)
+![The preview of an encoded texture.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Preview/preview-encoded.png?raw=true)
 
-![The preview of a normal map.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Preview/preview-normal.png?raw=true)
+![The preview of a normal map.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Preview/preview-normal.png?raw=true)
 
 - **Live encode** is off by default. Encoding happens when you press **Encode now**. Switch Live encode on to encode after every edit (a short pause after each edit, then the encode starts). A result that no longer matches the settings is badged *stale* until it is replaced.
 - Each previewed mip is byte-identical to the same mip of the DDS that Export writes.

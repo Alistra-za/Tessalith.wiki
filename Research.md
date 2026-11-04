@@ -1,29 +1,29 @@
 # Research behind the defaults
 
-Each default comes from a literature review of BCn encoders, mip filtering and Skyrim's shaders, a local benchmark of about 12,500 encodes over three rounds, and a set of measured spikes. The design is summarised in [How Tessalith came about](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/research/design-overview.md); the tables are in [docs/research](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/research/README.md).
+Each default comes from a literature review of BCn encoders, mip filtering and Skyrim's shaders, a local benchmark of about 12,500 encodes over three rounds, and a set of measured spikes. The design is summarised in [How Tessalith came about](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/design-overview.md); the tables are in [docs/research](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/README.md).
 
 ## What matters most
 
-Picking the right format and colour space for a texture moves quality by 5 to 15 dB. A Skyrim semantic mistake (wrong tag, lost alpha data) leaves the texture broken. The top BC7 encoders sit within 0.16 to 0.32 dB of each other ([why](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/research/encoder-benchmark.md#the-format-matters-more-than-the-encoder)).
+Picking the right format and colour space for a texture moves quality by 5 to 15 dB. A Skyrim semantic mistake (wrong tag, lost alpha data) leaves the texture broken. The top BC7 encoders sit within 0.16 to 0.32 dB of each other ([why](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/encoder-benchmark.md#the-format-matters-more-than-the-encoder)).
 
 ## Encoders
 
 - BC7: on the only independent multi-encoder benchmark (Aras Pranckevičius, 2020), bc7e "slow" averaged 47.40 dB luma PSNR against 46.28 dB for ISPC TC "slow", at about 10 times the speed. Local runs put bc7e level 5 within ±0.03 dB of level 6 at 0.22 against 0.28 s/Mpix, and level 4 below level 3 on gradients. Drove: bc7e at `veryslow` (level 5) as the default; level 4 is not offered.
 - BC7 `max` (bc7e with patch 0002) beat `veryslow` on a 150-texture Skyrim sample: +0.18 dB RGB on diffuse, +0.037° on normal maps and +0.24 dB on alpha, at 2.7 to 2.9 times the time. Drove: `max` is an opt-in effort level.
 - DirectXTex/texconv was the weakest BC7 encoder at every setting. Compressonator is unmaintained, never uses BC7 modes 4/5 and writes BC7 headers with required flags missing. Drove: neither encodes; texconv is a test oracle only.
-- BC1: all tested encoders fell within 0.66 dB of each other, with rgbcx level 18 on top (38.47 dB). Drove: rgbcx 18 for BC1 and BC3. When BC3 is picked is in the [encoder benchmark](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/research/encoder-benchmark.md).
-- BC1 selectors scored against NVIDIA and AMD decoding together (rgbcx `cBC1Dual`) beat the Ideal target for every one of 93 textures on both vendors, at 1.6 times the encode time ([numbers](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/research/encoder-benchmark.md#bc1-dual-nvidia-and-amd-scored-together-2026-11-02-note-fm17)). Drove: BC1 and BC3 colour always use it; there is no decoder setting.
+- BC1: all tested encoders fell within 0.66 dB of each other, with rgbcx level 18 on top (38.47 dB). Drove: rgbcx 18 for BC1 and BC3. When BC3 is picked is in the [encoder benchmark](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/encoder-benchmark.md).
+- BC1 selectors scored against NVIDIA and AMD decoding together (rgbcx `cBC1Dual`) beat the Ideal target for every one of 93 textures on both vendors, at 1.6 times the encode time ([numbers](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/encoder-benchmark.md#bc1-dual-nvidia-and-amd-scored-together-2026-11-02-note-fm17)). Drove: BC1 and BC3 colour always use it; there is no decoder setting.
 - Perceptual (luma-weighted) error raised normal-map angular error by 37%, and cost 1.6 dB on packed data and 2.7 to 3.5 dB when alpha carries data. Drove: `encoder.perceptual` is off by default and locked off except for colour maps whose alpha is not data.
 - RDO only trades quality for smaller archives (42.25 dB fell to 39.51 dB at λ = 1 in one published run) and never reduces GPU memory. Drove: no RDO.
 - A scalar C++ port of bc7e (spike S4) was slower and less exact. Drove: bc7e ships as prebuilt objects.
 
 ## Formats and Skyrim conventions
 
-- Community Shaders reads the `_n` blue channel directly and never rebuilds Z, so a BC5 `_n` decodes with Z = -1 and loses the specular alpha. Benchmarks that favour BC5 for normals rebuild Z, which Skyrim does not. Drove: normals are BC7, and BC4/BC5 on a normal map is a blocking warning ([where BC5 is used](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/research/encoder-benchmark.md)).
+- Community Shaders reads the `_n` blue channel directly and never rebuilds Z, so a BC5 `_n` decodes with Z = -1 and loses the specular alpha. Benchmarks that favour BC5 for normals rebuild Z, which Skyrim does not. Drove: normals are BC7, and BC4/BC5 on a normal map is a blocking warning ([where BC5 is used](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/encoder-benchmark.md)).
 - Vanilla diffuse stores gamma-encoded colour in UNORM files, and an `_SRGB` tag darkens it in vanilla shaders, CS non-PBR paths and LOD. TruePBR expects albedo tagged `_SRGB`. Drove: `_SRGB` only for TruePBR colour (albedo, `_g`, `_s`, `_f`) and only under `cs`; `_SRGB` under a `lod` path is flagged.
-- BC1 alpha on cutouts lost anti-aliased edges and visible RGB quality against BC7 ([encoder benchmark](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/research/encoder-benchmark.md)). Drove: BC1 alpha is opt-in (`encoder.bc1_alpha`); the compact presets use BC1 only for colour without alpha.
+- BC1 alpha on cutouts lost anti-aliased edges and visible RGB quality against BC7 ([encoder benchmark](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/encoder-benchmark.md)). Drove: BC1 alpha is opt-in (`encoder.bc1_alpha`); the compact presets use BC1 only for colour without alpha.
 - Spike S2: small BC7 textures with full chains ran in game with no crash. Drove: no small-texture fallback to another format.
-- Skyrim SE loads both legacy `BC4U`/`BC5U` and DX10 BC4/BC5 headers, unsigned only. Drove: the [header choice](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/research/design-overview.md).
+- Skyrim SE loads both legacy `BC4U`/`BC5U` and DX10 BC4/BC5 headers, unsigned only. Drove: the [header choice](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/design-overview.md).
 
 ## Alpha
 
@@ -34,18 +34,18 @@ Picking the right format and colour space for a texture moves quality by 5 to 15
 
 ## Mips
 
-- Gamma-encoded averaging, overshoot and ringing decide the mip filter ([mipmaps and alpha](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/research/mipmaps-and-alpha.md)). No published PSNR benchmark of mip filters for game textures exists. Drove: box stays the default for everything, colour is filtered in linear light, and Kaiser is fixed at width 3, α 4 (the NVIDIA Texture Tools wiki found larger radii ring).
+- Gamma-encoded averaging, overshoot and ringing decide the mip filter ([mipmaps and alpha](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/mipmaps-and-alpha.md)). No published PSNR benchmark of mip filters for game textures exists. Drove: box stays the default for everything, colour is filtered in linear light, and Kaiser is fixed at width 3, α 4 (the NVIDIA Texture Tools wiki found larger radii ring).
 - Building every level from the previous one cost tent 1.1 to 2.7 dB and Mitchell 0.8 to 1.8 dB against a direct Lanczos-8 reference. Drove: tent, Mitchell and Kaiser build each level directly from mip 0; box stays recursive, where it is exact.
 
 ## Normal maps
 
 - Averaging unit normals shortens them, and the lost length is exactly the variance the mip throws away. Unity HDRP, The Order: 1886 and Call of Duty: WWII convert it to extra GGX roughness and renormalise the stored normal. Drove: every normal level is renormalised, and in a TruePBR set the variance goes into roughness with a vMF fit, κ = (3L − L³)/(1 − L²), clamped at t = 0.25 (HDRP's `NORMALMAP_HIGHEST_VARIANCE`).
-- Quantisation noise alone on a flat normal map lifts zero roughness at lower mips ([mipmaps and alpha](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/research/mipmaps-and-alpha.md)). Drove: a noise floor at L = 0.999 that adds no variance (about a 2° tilt).
+- Quantisation noise alone on a flat normal map lifts zero roughness at lower mips ([mipmaps and alpha](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/mipmaps-and-alpha.md)). Drove: a noise floor at L = 0.999 that adds no variance (about a 2° tilt).
 
 ## BC4/BC5 search radius
 
-- Upstream rgbcx modelled BC4 decoding with floored interpolants while the GPU and bcdec round to nearest, so a wider search could make results worse (BC5 at radius 10 scored 47.9 dB against 58.0 dB at radius 5). Patching rgbcx to round like the decoder fixed this; a wider radius then gained almost nothing. Drove: the default radius and the `fast` one ([tables](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/research/encoder-benchmark.md#bc4bc5-search-radius)).
-- rgbcx anchors its BC4 6-value mode on the block's minimum and maximum, which wastes the mode's fixed 0 and 255 entries; BC3 cutout alpha trailed NVIDIA Texture Tools `-highest` by about 2 dB. Drove: a wider block search in the vendored rgbcx for BC4, both BC5 channels and BC3 alpha, at every radius, never worse per block than the unpatched search, at about 2 times the BC4 search time. BC3 alpha keeps the unpatched block where the search would flip more texels across 128. Cutout alpha gains 3.2 dB ([BC4-family encoding](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/research/bc4-family.md)). <!-- D:FJ1,FJ2 -->
+- Upstream rgbcx modelled BC4 decoding with floored interpolants while the GPU and bcdec round to nearest, so a wider search could make results worse (BC5 at radius 10 scored 47.9 dB against 58.0 dB at radius 5). Patching rgbcx to round like the decoder fixed this; a wider radius then gained almost nothing. Drove: the default radius and the `fast` one ([tables](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/encoder-benchmark.md#bc4bc5-search-radius)).
+- rgbcx anchors its BC4 6-value mode on the block's minimum and maximum, which wastes the mode's fixed 0 and 255 entries; BC3 cutout alpha trailed NVIDIA Texture Tools `-highest` by about 2 dB. Drove: a wider block search in the vendored rgbcx for BC4, both BC5 channels and BC3 alpha, at every radius, never worse per block than the unpatched search, at about 2 times the BC4 search time. BC3 alpha keeps the unpatched block where the search would flip more texels across 128. Cutout alpha gains 3.2 dB ([BC4-family encoding](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/bc4-family.md)). <!-- D:FJ1,FJ2 -->
 
 ## Encoder measurements
 
@@ -67,7 +67,7 @@ The data behind the README charts, drawn by `tools/readme-charts.py`. "—" mean
 | texconv CPU (-bc x) | ~16–20 | −1.6 | −2.4 |
 | Compressonator q1.0 | ~33 | −0.16 | −1.50 |
 
-‡ `max` is opt-in (`encoder.effort = "max"`). It was measured later, on a 150-texture Skyrim sample, at 2.7 times the time of u5 (`veryslow`) with the two run alternately per image and 2.9 times in separate runs, so about 0.6 s/Mpix on this table's scale. Δ is against u6 on that sample: RGB on diffuse (images over 60 dB left out; +0.94 with all 60) and alpha PSNR on the 30 textures with alpha. A build ran during part of the alternating run; the separate runs had the machine nearly idle. Details: [bc7e tuning](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/research/bc7e-tuning.md).
+‡ `max` is opt-in (`encoder.effort = "max"`). It was measured later, on a 150-texture Skyrim sample, at 2.7 times the time of u5 (`veryslow`) with the two run alternately per image and 2.9 times in separate runs, so about 0.6 s/Mpix on this table's scale. Δ is against u6 on that sample: RGB on diffuse (images over 60 dB left out; +0.94 with all 60) and alpha PSNR on the 30 textures with alpha. A build ran during part of the alternating run; the separate runs had the machine nearly idle. Details: [bc7e tuning](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/bc7e-tuning.md).
 
 ### BC7: bc7e u5 against the other CPU encoders at maximum settings
 
@@ -103,5 +103,5 @@ On BC6H the texconv GPU path is slower than ISPC (0.41 against 0.19 s/Mpix) and 
 
 ## Studies
 
-- Scores on SSIM and VIF besides PSNR: [SSIM and VIF rescoring](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/research/encoder-benchmark.md#ssim-and-vif-rescoring-2026-10-21).
-- Whether a weighted BC7 can replace BC3 for delicate alpha: [BC3 against BC7 alpha weights](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/research/bc7e-tuning.md#bc7-alpha-weights-against-bc3-2026-10-21).
+- Scores on SSIM and VIF besides PSNR: [SSIM and VIF rescoring](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/encoder-benchmark.md#ssim-and-vif-rescoring-2026-10-21).
+- Whether a weighted BC7 can replace BC3 for delicate alpha: [BC3 against BC7 alpha weights](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/bc7e-tuning.md#bc7-alpha-weights-against-bc3-2026-10-21).

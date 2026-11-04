@@ -57,5 +57,4 @@ Help
 
 - [Troubleshooting](Troubleshooting)
 - [Diagnostic codes](Diagnostic-Codes)
-- [Known issues](Known-Issues)
 - [FAQ](FAQ)

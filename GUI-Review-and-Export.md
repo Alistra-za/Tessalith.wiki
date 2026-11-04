@@ -26,7 +26,7 @@ With [Also export as Vanilla and CM](GUI-Also-Export) on, Export always opens Re
 
 Press **Export**: a clean project exports at once, but when something is blocked, undecided or worth a second look, Review opens in the bottom panel instead of a dialog. It opens for any of these: a blocker, an undecided texture, a PGPatcher JSON edited outside Tessalith, or NIF edits waiting to be exported (Review's **Export** is the only way they are written).
 
-![The Review tab.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Review-and-Export/review-tab.png?raw=true)
+![The Review tab.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Review-and-Export/review-tab.png?raw=true)
 
 - Review does not lock the window. Keep editing and its lists update; Export from Review uses the plan current at that moment.
 - Review never exports by itself, not even when you decide the last texture: its **Export** button is the only way out. Enter does nothing there.

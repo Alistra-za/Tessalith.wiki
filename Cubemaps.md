@@ -6,7 +6,7 @@ A cubemap is six square pictures, one for each direction around a point. Skyrim 
 
 Skyrim's world has X pointing east, Y north and Z up. Each face is named after the direction it shows:
 
-![Two diagrams. Seen from above: +Y north is face 2, +X east is face 0, −Y south is face 3, −X west is face 1. Seen from the side: +Z up, the sky, is face 4; −Z down, the ground, is face 5.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/cube-axes.svg?raw=true)
+![Two diagrams. Seen from above: +Y north is face 2, +X east is face 0, −Y south is face 3, −X west is face 1. Seen from the side: +Z up, the sky, is face 4; −Z down, the ground, is face 5.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/cube-axes.svg?raw=true)
 
 | Face | Index | Shows | File suffix |
 |---|---|---|---|
@@ -23,7 +23,7 @@ Skyrim's world has X pointing east, Y north and Z up. Each face is named after t
 
 Each edge of a face image points somewhere in the world. This is plain DirectX cube addressing, measured in game:
 
-![Six coloured squares, one per face, in file order. +X east: top edge points north, left edge points up. −X west: top north, left down. +Y north: top down, left west. −Y south: top up, left west. +Z sky: top north, left west. −Z ground: top north, left east.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/cube-faces.svg?raw=true)
+![Six coloured squares, one per face, in file order. +X east: top edge points north, left edge points up. −X west: top north, left down. +Y north: top down, left west. −Y south: top up, left west. +Z sky: top north, left west. −Z ground: top north, left east.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/cube-faces.svg?raw=true)
 
 Compared with what you would see standing in the middle of the cube, every stored face is mirrored. If your six images are views from the centre (sky at the top for the four side views, north at the top for the sky and ground views), set these per face:
 
@@ -48,7 +48,7 @@ They work on every layout, six separate files included. Faces exported by a cube
 
 ### Inside the file
 
-![The file starts with a header, then +X with all its mips, then −X, +Y, −Y, +Z and −Z, each with all its mips.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/cube-dds-order.svg?raw=true)
+![The file starts with a header, then +X with all its mips, then −X, +Y, −Y, +Z and −Z, each with all its mips.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/cube-dds-order.svg?raw=true)
 
 Tessalith always writes:
 - all six faces;

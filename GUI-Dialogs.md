@@ -44,17 +44,17 @@ The buttons say what they do:
 
 Both unsaved-changes dialogs name the files with unsaved changes (`sdc.toml`, `sdc-project.toml`, or both). The automatic types of a plan alone, with no edit of yours, do not ask.
 
-![Unsaved changes, on closing the window.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Dialogs/close-unsaved.png?raw=true)
+![Unsaved changes, on closing the window.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Dialogs/close-unsaved.png?raw=true)
 
-![Unsaved changes, on opening another folder.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Dialogs/open-unsaved.png?raw=true)
+![Unsaved changes, on opening another folder.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Dialogs/open-unsaved.png?raw=true)
 
-![Unsaved changes, on Reload.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Dialogs/reload-unsaved.png?raw=true)
+![Unsaved changes, on Reload.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Dialogs/reload-unsaved.png?raw=true)
 
-![An export is running.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Dialogs/export-running.png?raw=true)
+![An export is running.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Dialogs/export-running.png?raw=true)
 
-![A file changed on disk.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Dialogs/external-change.png?raw=true)
+![A file changed on disk.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Dialogs/external-change.png?raw=true)
 
-![An error.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Dialogs/error-dialog.png?raw=true)
+![An error.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Dialogs/error-dialog.png?raw=true)
 
-![Reset all settings.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Dialogs/reset-all.png?raw=true)
+![Reset all settings.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Dialogs/reset-all.png?raw=true)
 

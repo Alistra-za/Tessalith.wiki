@@ -14,7 +14,7 @@ With no folder open the window shows one large **Open folder** button in the mid
 
 The Textures and Sets columns and the Advanced drawer are not drawn until a folder is open (the bottom strip is), and the column eyes in the header are hidden. The widths you dragged are kept and come back with the first folder.
 
-![The start screen with two recent folders.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Main-Window/start-screen.png?raw=true)
+![The start screen with two recent folders.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Main-Window/start-screen.png?raw=true)
 
 ### While a folder opens
 
@@ -54,17 +54,17 @@ The header is one row from about 1280 points of window width; in a narrower wind
 | **Save** (Ctrl+S) | Write `sdc.toml` and `sdc-project.toml`. |
 | **Export** | Convert the folder. See [Export](#export). |
 
-![The Open menu.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Main-Window/open-menu.png?raw=true)
+![The Open menu.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Main-Window/open-menu.png?raw=true)
 
-![The MO2… popup.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Main-Window/mo2-popup.png?raw=true)
+![The MO2… popup.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Main-Window/mo2-popup.png?raw=true)
 
-![The Preset list, open.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Main-Window/preset-combo.png?raw=true)
+![The Preset list, open.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Main-Window/preset-combo.png?raw=true)
 
 ### Export to
 
 **Export to ▾** shows the export folder chosen for this project. A long path is cut in the middle; hover gives the whole path.
 
-![The Export to menu.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Main-Window/export-to-menu.png?raw=true)
+![The Export to menu.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Main-Window/export-to-menu.png?raw=true)
 
 With a project open and no folder chosen for it, it reads **Export to: not chosen ▾**: a project never takes over the folder you picked for another mod. <!-- D:FB1 --> Review then lists "No export folder chosen" with a **Choose the export folder…** button, and offers no default folder. With no project open the same menu is a plain **More ▾**, even when `gui.toml` holds a folder. The folder dialog opens in the app-wide folder saved in `gui.toml`, if there is one; **Open folder…** opens in the parent of the most recent project, when that folder still exists.
 
