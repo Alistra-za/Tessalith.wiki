@@ -6,7 +6,7 @@ The dialog that turns a set's normal map into a height map, an AO map or a curva
 
 **Generate from normal map…** integrates the set's normal back into a height map and writes it as a source file next to the normal. Nothing changes until you click **Generate**; Enter never generates.
 
-![The Generate from normal map dialog.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Generate-From-Normal/generate-dialog.png?raw=true)
+![The Generate from normal map dialog.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Generate-From-Normal/generate-dialog.png?raw=true)
 
 - **Where:** the Height row's right-click menu (an empty row's **Assign…** opens the same menu), and the set card's menu. A small **Generate…** button also sits directly under **Assign…** on an empty Height or RMAOS row, and under the format combo on a filled one; it reads **Regenerate…** when a generated file already fills the slot. It is hidden when the slot's item is a packed texture. The entry is greyed out, with the reason, when the set cannot use a height: vanilla multilayer, vanilla landscape, a shader that reads no height, no normal map, a normal whose sides are not powers of two, or a real height already there.
 - **The dialog:** Size (256, 512 or 1024; up to 2048 on a `cs` PBR set whose albedo is larger; never larger than the normal; above 512 a warning about parallax cost; the `_m` alpha takes the `_m`'s size), Tiling (Auto, Wrap, Mirror), Relief balance and Strength, with a preview of the height and the fit. It shows the path it will write. On a complex-material set (vanilla target) **Use as** offers *Complex material `_m` alpha*.
@@ -28,7 +28,7 @@ The dialog that turns a set's normal map into a height map, an AO map or a curva
 - The set card's submenu also names the real map that replaced a file.
 - It cannot be undone.
 
-**Records.** The records live in `sdc-project.toml`'s `[generated]` table, outside Undo. They are also written at once to `_sdc/generated.json` beside `sdc-project.toml`, with the JSON hash records, so a file you generated and then closed without saving is still "generated here" next time. Opening the folder copies them back into `sdc-project.toml` quietly (no unsaved changes; the file catches up at your next Save). Where the two disagree, `_sdc/generated.json` wins over a hand edit of `sdc-project.toml`.
+**Records.** The records live in `sdc-project.toml`'s `[generated]` table, outside Undo. They are also written at once to `_sdc/generated.json` beside `sdc-project.toml`, with the JSON hash records, so a file you generated and then closed without saving is still "generated here" next time. Opening the folder copies them back into `sdc-project.toml` quietly (no unsaved changes; the file catches up at your next Save). `_sdc/generated.json` wins over a hand edit of `sdc-project.toml`.
 
 ## AO
 

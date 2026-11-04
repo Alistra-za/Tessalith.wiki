@@ -1,6 +1,6 @@
 # Texture types
 
-Tessalith decides how to encode each file from its sub-type: what the texture is for. The sub-type sets the format, the colour tag, the alpha handling and the mip settings. This page covers how files are named, grouped and typed, and what each type becomes.
+The sub-type (what a texture is for) sets its format, colour tag, alpha handling and mip settings. This page covers how files are named, grouped and typed, and what each type becomes.
 
 ## Input formats
 
@@ -9,10 +9,10 @@ Tessalith decides how to encode each file from its sub-type: what the texture is
 | `.png`, `.tga`, `.tif`, `.tiff`, `.bmp`, `.jpg`, `.jpeg`, `.webp` | Read as stored. |
 | `.exr`, `.hdr` | Float sources. A TruePBR emissive needs one (peaking above 1.0) to become BC6H. `hdr_sky` is BC6H whatever the source. An `.exr` with alpha is read as premultiplied; set `alpha.exr_straight = true` for one saved with straight alpha (in the GUI: the Problems row's **Straight alpha**, or the tick box in the texture's Alpha group). |
 | `.psd`, `.psb` | The merged composite image only; layers are never read. RGB and Grayscale documents, 8, 16 and 32 bits per channel. The file must be saved with Maximize Compatibility on; without it the file is refused. Colour that Photoshop matted against white is un-matted. |
-| `.kra`, `.ora` | Krita and OpenRaster: the `mergedimage.png` stored in the archive. Layers are never read. |
+| `.kra`, `.ora` | Not read: `IN-DECODE` ("Krita and OpenRaster files are not read; export the image as PNG"). |
 | `.dds` | Skipped by default (`IN-DDS-SKIPPED`). Set `reencode = true` on the file to convert it anyway, at a quality cost (`LOSS-REENCODE`). |
 
-Other extensions inside a folder are ignored. Images larger than 16384 pixels on a side fail with `DIM-TOO-LARGE`. Embedded ICC profiles are ignored and the pixels are read as stored (`IN-ICC-IGNORED`). NaN or infinite samples are replaced (`IN-NONFINITE`).
+Other extensions inside a folder are ignored. Images larger than 16384 pixels on a side fail with `DIM-TOO-LARGE`. Any size is accepted: a texture with mips is written at a power of two ([Format and size](Project-Config-Fields#format-and-size)). Embedded ICC profiles are ignored and the pixels are read as stored. NaN or infinite samples are replaced (`IN-NONFINITE`).
 
 ## Texture sets
 
@@ -26,7 +26,7 @@ textures\armor\iron\
   iron_trim.png     set "iron_trim", colour map (_trim is not a suffix)
 ```
 
-Some decisions depend on the whole set: whether it is a PBR set, which shader it is for, which raw maps get packed together, and whether a normal map's detail is baked into roughness.
+Some decisions depend on the whole set: whether it is a PBR set, its shader, which raw maps get packed together, and whether a normal map's detail is baked into roughness.
 
 ## Suffixes
 
@@ -46,6 +46,7 @@ Suffixes are matched case-insensitively, longest first, so `_msn` wins over `_n`
 | `_cnr`, `_crn` | `coat_normal` | High |
 | `_f` | `pbr_fuzz` | High |
 | `_flow` | `flow` (hair flow) | High |
+| `_noise` | `projected_noise` (a landscape set decides it itself; elsewhere you confirm it) | Medium |
 | `_b`, `_bl` | `backlight_tint` | High |
 | `_sk` | `skin_sk` in an Advanced skin set; otherwise `backlight_tint` | High, Low |
 | `_i` | `diffuse` (multilayer inner layer) | Medium |
@@ -56,7 +57,7 @@ A set is a PBR set (under `cs`) when its path has a `pbr` folder, or it has an `
 
 Medium and Low suggestions always need your confirmation. High suggestions are applied automatically in the GUI; for the command line see [`--accept-suggestions`](CLI-Reference#why---accept-suggestions-high-matters).
 
-A file whose name does not fit these rules is read as a colour map. A normal map saved as `rock_nm.png` would become a diffuse. Fix it by renaming, by an `[inputs]` alias, or by setting `subtype` in a `[files]` entry.
+A file whose name fits none of these rules is read as a colour map (`rock_nm.png` becomes a diffuse). Rename it, add an `[inputs]` alias, or set `subtype` in a `[files]` entry.
 
 ### Exporter names
 
@@ -82,13 +83,13 @@ Tessalith also understands the names that texturing tools commonly export:
 | `_curves`, `_curvature` | Raw curvature (0.5 is flat) | read only by Also export as (Vanilla / Complex material) |
 | `_cavity` | Raw cavity | read only by Also export as (Vanilla / Complex material) |
 
-A normal map named only `_normal`, `_nrm` or `_norm` does not say which way its green channel points. Tessalith assumes DirectX, which is what Skyrim uses, converts it without a flip and notes `IN-GREEN-UNSTATED` as information. <!-- D:AW1 --> If the map is OpenGL, set `channels.green_convention = "opengl"` on the file (the GUI offers a *Treat as OpenGL* button on that note) or name it `_normalgl`.
+A normal map named only `_normal`, `_nrm` or `_norm` does not say which way its green channel points. Tessalith assumes DirectX (Skyrim's), converts it without a flip and notes `IN-GREEN-UNSTATED`. <!-- D:AW1 --> If the map is OpenGL, set `channels.green_convention = "opengl"` on the file (the GUI offers a *Treat as OpenGL* button on that note) or name it `_normalgl`.
 
 You can add your own suffixes through a preset's `suffix_aliases`. See [Presets and targets](Presets-and-Targets#suffix-aliases).
 
 ## Sub-types
 
-There are 30 sub-types in five categories.
+There are 33 sub-types in five categories.
 
 | Sub-type | Category | Default format | Tag (`cs`) | Default alpha | Notes |
 |---|---|---|---|---|---|
@@ -105,29 +106,32 @@ There are 30 sub-types in five categories.
 | `skin_albedo` | Color | BC7 | UNORM | remove | `cs` Advanced skin. UNORM because the CS skin shader reads it that way. |
 | `normal` | Normal | BC7 | UNORM | data | Alpha often holds specular. |
 | `landscape_normal` | Normal | BC7 | UNORM | data | |
-| `pbr_normal` | Normal | BC7 | UNORM | remove | `cs` only. Vanilla specular in alpha is dropped (`ALPHA-PBR-NORMAL-DROPPED`). |
+| `pbr_normal` | Normal | BC7 | UNORM | remove | `cs` only. Vanilla specular in alpha is dropped. |
+| `detail_normal` | Normal | BC7 | UNORM | data | A landscape set's detail normal for an XPMF profile. Not an RNM base: no layers blend into it. A `_detail` or `_detailnorm` file in a landscape set is read as it ([XPMF profiles](XPMF-Profiles#projected-noise-and-detail-normal)); in other sets no suffix suggests it, so pick it on the file. |
 | `msn` | Normal | BC7 | UNORM | remove | Model-space normal. |
 | `coat_normal` | Normal | BC7 | UNORM | data | `cs` only. Normal plus coat roughness in alpha; bakes its own detail into that roughness. |
-| `skin_wet` | Normal | BC7, or BC4 for grey content | UNORM | data | `cs` Advanced skin. `SKIN-WET-FORM` says which form was read. |
+| `skin_wet` | Normal | BC7, or BC4 for grey content | UNORM | data | `cs` Advanced skin. Grey content is read as a height map (BC4), colour as a normal with a mask in alpha (BC7). |
 | `envmask` | Grayscale | BC4 | UNORM | remove, exact opaque | Environment mask (`_m`). |
 | `height` | Grayscale | BC4 | UNORM | remove | Parallax height (`_p`). |
+| `projected_noise` | Grayscale | BC4 | UNORM | remove | `_noise`: a landscape set's projected-noise map for an XPMF profile. |
 | `msn_specular` | Grayscale | BC4 | UNORM | remove | `_s` beside an `_msn`. |
 | `skin_sk` | Grayscale | BC4 | UNORM | remove | `cs` Advanced skin; red channel only. |
+| `gray` | Grayscale | BC4 | UNORM | remove | A plain grey map you pick on the file; no suffix, scan or shader suggests it. BC4 or R8 only. Reads the red channel unless [`channels.grayscale_source`](Project-Config-Fields#channels) names another. <!-- D:FM37 --> |
 | `complex_material` | MixedPacked | BC7 | UNORM | data, exact opaque | Complex `_m`. Under every target. |
 | `rmaos` | MixedPacked | BC7 | UNORM | data | `cs` only. |
-| `skin_rfaos` | MixedPacked | BC7 | UNORM | data | `cs` only. Also accepted as `rfaos`. |
+| `skin_rfaos` | MixedPacked | BC7 | UNORM | data | `cs` only. |
 | `flow` | MixedPacked | BC5 | UNORM | remove | `cs` only. Hair flow; at 32 px or less CS ignores it (`DIM-FLOW-SMALL`). |
 | `generic_two_channel` | MixedPacked | BC5 | UNORM | remove | |
 | `generic_data` | MixedPacked | BC7 | UNORM | data | Use for any data map Tessalith has no type for. |
 | `complex_grass` | MixedPacked | BC7 only | UNORM only | cutout (when the alpha varies) | Always BC7 UNORM at its own size. See [Complex grass](Set-Shaders#complex-grass). |
 | `hdr_sky` | Hdr | BC6H | n/a | | `cs` only. |
-| `cubemap` | Color | BC7 (BC1 for `vanilla_metal` and `room`) | UNORM | remove | An `_e` environment cube ([Cubemaps](Cubemaps)). BC1, BC3, BC7 or RGBA8 only. |
+| `cubemap` | Color | BC7 (BC1 for `vanilla_metal` and `room`) | UNORM | remove | An `_e` environment cube ([Cubemaps](Cubemaps)). BC1, BC3, BC7, RGBA8 or RGB8 only. |
 
 Notes on the defaults:
 
-- A single photo as a cubemap (`cubemap.layout = "photo"`) is an approximation: the photo becomes the front half of a mirrored fake panorama, and the cube is blurred by default (0.6). It gives soft reflections, not an exact sky.
-- The "default alpha" is the starting point. Analysis changes it: a source with no alpha channel resolves to `remove`, and alpha whose minimum is 251 or more is treated as opaque (`ALPHA-NEAR-OPAQUE`). A colour map whose alpha really varies is undecided unless scanned meshes supply one.
-- Exact opaque means opaque alpha decodes as exactly 255 in BC7 rather than 254. It is on for `_m` maps because PGPatcher and ENB read their alpha; turning it off for a BC7 `_m` is blocked (`ALPHA-EXACT-OFF-M`).
+- A single photo as a cubemap (`cubemap.layout = "photo"`) is an approximation: the photo becomes the front half of a mirrored fake panorama, blurred by default (0.6).
+- The "default alpha" is the starting point. Analysis changes it: a source with no alpha channel resolves to `remove`, and alpha counts as opaque when its minimum is 251 or more, or when the texels below 251 are fewer than 0.1 % of the image and no connected group of them is larger than 16 texels (stray noise left by a re-encode). <!-- D:FM34 --> A colour map whose alpha really varies is undecided unless scanned meshes supply one.
+- Exact opaque means opaque alpha decodes as exactly 255 in BC7, not 254. It is on for `_m` maps because PGPatcher and ENB read their alpha; turning it off for a BC7 `_m` is blocked (`ALPHA-EXACT-OFF-M`).
 - Normal maps are never BC4 or BC5: the game would decode Z as -1 and lose alpha (`FMT-BC5-NORMAL`, blocking).
 
 The full list of format, tag and target rules is on [Presets and targets](Presets-and-Targets).
@@ -136,18 +140,23 @@ The full list of format, tag and target rules is on [Presets and targets](Preset
 
 | Format | Id | Contents | Use |
 |---|---|---|---|
-| BC1 | `bc1` | RGB, opaque only | Opaque colour in the compact presets. |
+| BC1 | `bc1` | RGB; 1-bit alpha only with `encoder.bc1_alpha` ([alpha policies](#alpha-policies)) | Opaque colour in the compact presets. |
 | BC3 | `bc3` | RGBA | Available, not chosen by any built-in preset. |
 | BC4 | `bc4` | One channel | Grayscale maps. |
 | BC5 | `bc5` | Two channels | Flow and generic two-channel maps. |
 | BC6H | `bc6h_uf16` | HDR RGB, unsigned | HDR emissive and sky, `cs` only. |
 | BC7 | `bc7` | RGBA | Default for almost everything. |
 | RGBA8 | `rgba8` | Uncompressed, written as B8G8R8A8 | |
+| RGB8 | `rgb8` | Uncompressed 24-bit B8G8R8, legacy header | No alpha and no `_SRGB`, see below. |
 | R8 | `r8` | Uncompressed, one channel | |
 | RG8 | `rg8` | Uncompressed, two channels | |
 | RGBA16F | `rgba16f` | Uncompressed half-float | `cs` only. |
 
-Which encoder each format uses is in [Format and encoder](Project-Config#format-and-encoder); see also [NVTT backend](NVTT-Backend).
+RGB8 is offered wherever RGBA8 is offered with a linear tag, cubemaps included. It has two limits. A texture that keeps its alpha is refused (`FMT-RGB8-ALPHA`, blocking), so the source must be opaque or use the `remove` policy; empty `data` alpha is accepted as for BC1 ([BC1 alpha](#alpha-policies)). The tag must be linear, because the legacy header it needs has no `_SRGB` form (`header = "dx10"` is refused for the same reason). <!-- D:FM38 -->
+
+As a DDS input, Tessalith also reads BC2, signed BC6H, BGRX8, RGBA32F and three legacy layouts: 24-bit R8G8B8 (the format above), A8L8 (grey with alpha) and L16 (grey, from the high byte). It never writes A8L8 or L16. R5G6B5, A1R5G5B5, A4R4G4B4, X8B8G8R8 and A8 are not read.
+
+Which encoder each format uses is in [Format and encoder](Project-Config#format-and-encoder).
 
 ## Packing, helpers and shaders
 
@@ -165,3 +174,5 @@ Which encoder each format uses is in [Format and encoder](Project-Config#format-
 | `data` | Alpha is data (specular, height, a mask). | Treated as a plain channel. |
 
 Discarding varying alpha by accident is blocked (`LOSS-ALPHA-DATA`), except when you chose `remove` yourself or the file is a `pbr_normal`.
+
+**BC1 alpha.** BC1 is opaque unless you turn on `encoder.bc1_alpha` (GUI: **1-bit alpha**); nothing turns it on for you. With it on, a `cutout`, `blend` or `cutout_blend` texture keeps 1-bit alpha: each mip is built with coverage preserved (`blend` included), then texels below the alpha-test cutoff become transparent black and the rest opaque. The cutoff is `alpha.threshold` + 1 with `gt` and `alpha.threshold` with `ge` (128 by default). When more than 1 % of the source texels have alpha between 1 and 254, `ALPHA-BC1-ONE-BIT` warns that those soft edges turn hard. Without the setting, BC1 with alpha is `FMT-BC1-ALPHA` (blocking). `data` alpha is refused too, unless it is empty: no alpha channel, or exactly 255 everywhere in the image that is written (a packed `_rmaos` whose specular took its default, or a target whose helper fill is solid 255; one stray texel makes it data). An opaque BC1 reads alpha as 255, so the file is the same as with `remove`, and the policy stays `data`. A `complex_material` stays refused, because its empty alpha is written as 0 and BC1 cannot hold that with colour; use BC7 or BC3. <!-- D:FM20,FM39 -->

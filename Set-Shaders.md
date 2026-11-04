@@ -60,7 +60,7 @@ In the GUI, a format or tag the new type does not allow is reset ([Encoding foll
 
 ### Gloss bake for a complex `_m` (opt-in)
 
-The same bake can also feed a complex-material `_m`'s green channel (its glossiness). It is off by default. Set `mips.normal = "renormalize_bake"` (the GUI's *Normal handling: Renormalise and bake*) on the set's `_n` to turn it on: every smaller mip of the `_m` gets the detail its normal map loses, so distant surfaces shimmer less. Mip 0 is not changed unless the normal is larger than the `_m`. Without the setting the `_m` is written as before. It needs the `_n` in the batch with power-of-two sizes of the same aspect, and otherwise reports `SET-BAKE-RATIO` and writes the `_m` unbaked. The choice lives in `sdc.toml`, so the CLI writes the same bytes. A project that already had this value on a vanilla `_n` changes its complex `_m` on the next export.
+The gloss bake can also feed a complex-material `_m`'s green channel (glossiness). It is off by default. Set `mips.normal = "renormalize_bake"` (the GUI's *Normal handling: Renormalise and bake*) on the set's `_n` to turn it on: every smaller mip of the `_m` gets the detail its normal map loses, so distant surfaces shimmer less. Mip 0 is unchanged unless the normal is larger than the `_m`. The `_n` must meet the bake's conditions ([Variance bake](Texture-Packing#variance-bake)); otherwise the `_m` is written unbaked. The setting lives in `sdc.toml`, so the CLI writes the same bytes. A project with this value already set on a vanilla `_n` gets a changed complex `_m` on the next export.
 
 ## Height maps and the artist checks
 
@@ -79,8 +79,6 @@ A mostly white `_p` is normal for the coat path and a warning on the 0.5 paths. 
 
 Other things the checks look at:
 - **Green direction.** A normal map that curls like OpenGL when it is read as DirectX gets the Info hint `CHK-GREEN-GUESS`, which suggests *Treat as OpenGL (flip green)* and never flips by itself. The test is weak on straight ridges, so look at the map. A blue channel that points the wrong way raises `CHK-Z-SIGN`.
-- **Plastic `_n` alpha.** On a vanilla `_n` the alpha is the specular. If it is missing or almost all white (at least 95 % of texels at 250 or more), the surface may look plastic (`CHK-PLASTIC`). It never fires on `pbr_normal` or `_msn`. Community Shaders does not read that alpha on hair or Advanced Skin, and the message says so.
-- **`drop_top_mip`.** A per-file field (`[files."up.png"] drop_top_mip = true`, or `--set file:<glob>.drop_top_mip=true`) that writes mip 1 as the top level: half the size, one level fewer. It is off by default and absent from the profile hash then, so existing outputs do not change. A level is dropped from what is written only, so a PBR set's `_rmaos` bake is the same. It does nothing on a texture with no mip chain. The GUI writes it from Review's half-size question (when you press Export) and from Advanced → Half size.
 
 ## Generated height maps
 
@@ -96,9 +94,9 @@ The GUI can integrate a set's normal map into a height map (**Generate from norm
 - 16-bit grey PNG. `_generated` after a generated role (`_p`, `_height`, `_ao`, `_curves`) is stripped when grouping, so the file joins its set by its base name.
 - **Two ranges:** 0.5 is "no shift" (Parallax, PBR, complex material, landscape); 1.0 is "no shift" for PBR multilayer with inner-layer parallax, where white is the top and nothing is raised.
 - **A real map always wins.** A real `_p`, `_height` or other height source for the same slot makes the generated file skipped with `GEN-REPLACED` (Info), never `IN-DUPLICATE` or `PACK-CONFLICT`. An earlier export of the generated `_p` sitting in the input folder is not a rival.
-- **Side effect:** a `_p` wins the shader auto-pick, so a default set becomes Parallax and PGPatcher patches its meshes; on a TruePBR set the `parallax` key turns on by itself.
+- A `_p` wins the shader auto-pick, so a default set becomes Parallax and PGPatcher patches its meshes; on a TruePBR set the `parallax` key turns on by itself.
 - `GEN-STALE` (Info, GUI only) marks a generated file whose normal, neutral or shader changed since; it shows on the slot row's hover and as a Problems warning with **Regenerate…** ([Generate from normal map](GUI-Generate-From-Normal)).
-- **Generated AO** holds raw visibility (1 = open), with no strength baked in. A real `_ao` wins over it, and so does a pre-packed `_rmaos`/`_rfaos` image whose blue channel already holds AO (or one beside a loose roughness, metallic, specular or `_orm`). A pre-packed image whose blue is flat white gets the generated AO in B, with R, G and A kept from the image. It is written at the size of the set's other `_rmaos` sources, so the packed `_rmaos` has one size, and `GEN-AO` (Info) replaces `PACK-DEFAULTED` for blue. A baked AO is better; a generated one cannot see the broad cavity shading a bake gives. If the set's normal has an RNM bent layer, the bent layer is weighted by this AO too, so the normal map changes.
+- **Generated AO** holds raw visibility (1 = open), with no strength baked in. A real `_ao` wins over it, and so does a pre-packed `_rmaos`/`_rfaos` image whose blue channel already holds AO (or one beside a loose roughness, metallic, specular or `_orm`). A pre-packed image whose blue is flat white gets the generated AO in B, with R, G and A kept from the image. It is written at the size of the set's other `_rmaos` sources, so the packed `_rmaos` has one size, and `GEN-AO` (Info) replaces `PACK-DEFAULTED` for blue. A baked AO is better: a generated one misses the broad cavity shading a bake gives. If the set's normal has an RNM bent layer, the bent layer is weighted by this AO too, so the normal map changes.
 - **Generated curvature** is the Laplacian of the same height, smoothed by a Gaussian of 2 texels at the solve size (up to 1024 px), stored 0.5-centred with peaks bright. It is written at the set's albedo size, because Also export's soft light reads both, and only for sets Also export derives (PBR, PBR landscape and PBR grass on `cs`, with an albedo and no DDS member). A real `_curves` or `_curvature` wins over it (`_cavity` is another map). A plain export does not use it.
 
 ## Complex grass
@@ -106,7 +104,7 @@ The GUI can integrate a set's normal map into a height map (**Generate from norm
 A complex-grass texture is one image twice as tall as it is wide, with power-of-two sides (for example 1024x2048): diffuse and alpha in the top half, normal and specular in the bottom half. Community Shaders detects it from the bottom-left texel.
 
 - Set the set's shader to `complex_grass`, set `subtype = "complex_grass"` on the file's `[files]` entry, or let the GUI tag it after a scan that included plugins: a texture used by a grass (GRAS) record, 1:2, with a valid detection corner and a normal-map bottom half gets a High-confidence `complex_grass` suggestion, which the GUI accepts (and records in `sdc.toml`). The GUI's sub-type picker offers **Complex grass** where the set's shader is a grass shader or no `textures` folder is above the file. A diffuse with the complex grass shape that nothing tags gets an info row in Problems with **Tag as grass**, which writes `subtype = "complex_grass"`.
-- The CLI never tags it automatically. If you convert the same folder with `sdc convert`, add `subtype = "complex_grass"` to the file's `[files]` entry, or it is converted as a diffuse.
+- The CLI never tags it: without `subtype = "complex_grass"` on the file's `[files]` entry, `sdc convert` treats it as a diffuse.
 - Codes: `GRASS-SHAPE` (error: not 1:2 or not power of two), `GRASS-TOP-OPAQUE`, `GRASS-NORMALS`, `GRASS-DETECT-SOURCE` (the source corner already fails the CS test), and `VAL-GRASS-DETECT` (error: the encoded corner still fails after a slowest re-encode).
 
 ## Also export as Vanilla and CM
@@ -119,7 +117,7 @@ With `[export] also` (see [Project Config](Project-Config#export)), a cs export 
 | PBR Landscape | landscape diffuse with AO strength 0.3 and no metal factor, alpha = the `_p`; landscape `_n`, alpha = 2.5 × 0.66 × gloss × AO; the set's `_p` (for Terrain Helper) | `_m` with R = B = 0 |
 | PBR grass | the converted diffuse only | the complex-grass stack (diffuse on top, `_n` below) |
 
-- **Install** Vanilla alone, or CM on top of Vanilla. With Keep metal brightness off, the CM folder holds only `_m` files (plus the complex-grass stack of each PBR grass set). Files an earlier export left in the folders are kept and listed in the report as "not written by this export"; delete them yourself.
+- **Install** Vanilla alone, or CM on top of Vanilla. With Keep metal brightness off, the CM folder holds only `_m` files (plus the complex-grass stack of each PBR grass set). Files an earlier export left in the folders are kept and listed as "not written by this export" (the GUI's export notes, the command line's stderr); delete them yourself.
 - **`_curves` / `_curvature` and `_cavity`** maps (see [Suffixes](Texture-Types#suffixes)) shade the diffuse: a soft light with the curves map (0.5 = no change), then a multiply with the cavity map, both at [`curves_opacity`](Project-Config#export). They are read only by Also export; a plain export writes nothing for them (`PACK-UNUSED-INPUT`).
-- A set is not converted when a source it needs is a DDS (`DERIVE-DDS-SOURCE`), or when you skip it (`[export] skip`). The report lists such sets with the reason.
+- A set is not converted when a source it needs is a DDS (`DERIVE-DDS-SOURCE`), or when you skip it (`[export] skip`). The export notes list such sets with the reason.
 - The defaults were checked against mods that ship both a PBR and a vanilla version by the same author.

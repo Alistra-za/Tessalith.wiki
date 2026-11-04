@@ -4,7 +4,7 @@ A project config records how one folder of textures is converted. It is a TOML f
 
 There is also a user config at `%APPDATA%\sdc\config.toml`. It has the same format, minus `[files]` and `[inputs]`, and applies to every project. Put personal defaults there, such as a preferred target.
 
-Unknown keys, unknown values and values of the wrong type are errors. The whole run stops with exit code 2 (CLI), or the GUI shows a banner and stays read-only until you fix the file and press Reload. A value of the right type but outside its allowed range (for example `alpha.threshold = 0`) is reported per file as `CFG-INVALID`, and that file is not converted.
+Unknown keys, unknown values and values of the wrong type are errors: the CLI stops with exit code 2, or the GUI shows a banner and stays read-only until you fix the file and press Reload. A value of the right type but outside its range (for example `alpha.threshold = 0`) is reported per file as `CFG-INVALID`, and that file is not converted.
 
 ## A complete example
 
@@ -46,8 +46,7 @@ alpha.policy = "blend"
 packing.fill.metallic = 255
 
 [files."textures/armor/iron/iron_d.png"]
-resize = "pot-down"
-allow = ["DIM-NPOT"]
+resize = "half"
 
 # Read a misnamed file under another name; the file on disk is not renamed
 [inputs."textures/armor/iron/iron_normalmap.png"]
@@ -60,7 +59,7 @@ as = "textures/armor/iron/iron_n.png"
 |---|---|---|---|
 | `schema_version` | integer, 1 or more | 1 | Format version of this file. A version newer than this build supports is an error: `<file>: config schema_version N is newer than this sdc supports (1)`. |
 | `preset` | string | the target's default | The preset to use, by id. A built-in id or a user preset's. See [Presets and targets](Presets-and-Targets). |
-| `target` | `"cs"`, `"vanilla"` (`"cpm"` is an error) | from the preset, else `"cs"` | The target. The GUI's Mode menu writes this. |
+| `target` | `"cs"`, `"vanilla"` | from the preset, else `"cs"` | The target. The GUI's Mode menu writes this. |
 | `[defaults]` | partial profile | none | Field values for every texture. |
 | `[subtypes.<id>]` | partial profile | none | Field values for one sub-type. |
 | `[[rules]]` | array of tables | none | Conditional settings. |
@@ -84,13 +83,13 @@ Every texture's final settings (its profile) are built from layers. Later layers
 8. Facts from the file's suffix.
 9. Accepted suggestions (`--accept-suggestions high`, or always in the GUI). A suggestion only picks the sub-type, never a field value. In that choice it ranks below `--set`, `[files]`, rules and a shader you chose for the set.
 10. The file's `[files]` entry.
-11. `--set` on the command line: unscoped first (`--fill` counts as an unscoped `--set` applied after the others), then `subtype:` scoped, then `file:` scoped. So a scoped `--set packing.fill.<role>` beats `--fill`.
+11. `--set` on the command line: unscoped first, then `subtype:` scoped, then `file:` scoped.
 
 `sdc presets show` and `sdc inspect --json` report the provenance of every field, so you can see which layer set it. The GUI shows it next to each value.
 
 ### Format and encoder
 
-When a layer changes only `format`, the encoder follows it: BC1, BC3, BC4 and BC5 use `rgbcx`, BC6H uses `ispc_bc6h`, BC7 uses `bc7e`, and uncompressed formats use `uncompressed`. A backend that does not fit the new format is kept only if the same layer set both, or a pinning layer (a sub-type- or file-scoped `--set`, a rule, or `[files]`) set the backend at least as specifically as the format. Preset and config `[subtypes]` tables never pin. When the backend is kept, the profile is invalid (`CFG-INVALID`). So `defaults.encoder.backend = "nvtt"` applies to BC7 and BC6H textures and leaves BC4 and BC5 textures on rgbcx.
+The format picks the encoder: rgbcx for BC1, BC3, BC4 and BC5 (level 18 for BC1 and BC3 colour), ISPC for BC6H, bc7e for BC7. Uncompressed formats run no encoder. <!-- D:FM15 -->
 
 ## [defaults] and [subtypes]
 
@@ -169,7 +168,7 @@ An entry takes any field from the [field reference](#field-reference), including
 
 | Key | Meaning |
 |---|---|
-| `allow` | List of blocking codes to acknowledge for this file only, for example `allow = ["DIM-NPOT", "TAG-UNORM-PBR"]`. An unknown code is an error. |
+| `allow` | List of blocking codes to acknowledge for this file only, for example `allow = ["DIM-SMALL", "TAG-UNORM-PBR"]`. An unknown code is an error. |
 | `reencode` | `true` to convert a DDS input instead of skipping it (`IN-DDS-SKIPPED`). Re-encoding a DDS loses quality (`LOSS-REENCODE`). |
 | `rnm.target` | For an RNM layer file: which base normal it feeds, `"n"`, `"cnr"` or `"both"`. |
 | `helper.role` | For an image: what it is as a [helper texture](Texture-Packing#helper-textures). `"none"` (not a helper: convert it on its own); `"roughness"`, `"metallic"`, `"ao"`, `"specular"`, `"glossiness"`, `"height"`, `"opacity"`, `"fuzz"` (skin fuzz mask), `"orm"`, `"curves"`, `"cavity"`, `"fuzzweight"` (PBR `_f` weight), `"subsurfaceweight"` (PBR `_s` weight); or an RNM layer: `"bump"`, `"bump2"`, `"bumpmask"`, `"bumpmask2"`, `"detailnorm"`, `"detailnorm2"`, `"detailnormmask"`, `"detailnormmask2"`, `"bent"`, `"bentmask"`. Overrides the name and any `subtype`. Ignored on a DDS. |
@@ -198,8 +197,6 @@ Setting `helper.role` or `helper.fills` makes the helper *assigned*: it replaces
 
 An entry that names no file under the current target is reported as `CFG-FILE-UNMATCHED` (info), and the GUI lists it under "Unmatched [files] entries" in the Advanced drawer so you can remove it.
 
-The GUI writes only `target`, the `[files.*]` tables, `[inputs.*]` aliases and `defaults.packing.fill.*`. Everything else in your `sdc.toml`, including comments and order, is left as it was.
-
 ## [inputs]
 
 ```toml
@@ -216,7 +213,6 @@ An alias must stay under the project folder (no absolute path, no `..`), keep th
 ```toml
 [export]
 also = ["vanilla", "cm"]
-zip = true
 skip = ["textures/pbr/armor/iron/iron"]
 
 [export.names]
@@ -231,7 +227,6 @@ brightness = 0.9
 | Key | Default | Meaning |
 |---|---|---|
 | `also` | `[]` | `"vanilla"`, `"cm"` or both. Empty is a plain export. `"cm"` alone writes Vanilla too: CM installs on top of it. |
-| `zip` | `false` | Also zip each folder that ran into `<folder>.zip`, with a line per zip in `<project> SHA256SUMS.txt`. |
 | `skip` | `[]` | Set ids (as `--set set:<id>` names them) left out of Vanilla and CM. |
 | `names.pbr`, `names.vanilla`, `names.cm` | `<project> PBR`, `<project> Vanilla`, `<project> CM` | The folder names. `<project>` is the opened folder's name (the CLI: the input folder's). Must be usable folder names, not a Windows device name, and all three different. |
 
@@ -251,9 +246,7 @@ brightness = 0.9
 | `keep_metal_brightness` | `false` | | The CM folder gets its own diffuses without the metal darkening ([CM folder](Set-Shaders#also-export-as-vanilla-and-cm)). |
 | `keep_metal_strength` | 1.0 | 0–1 | How much of the metal darkening Keep metal brightness undoes. |
 
-What each folder's files hold is in [Also export as Vanilla and CM](Set-Shaders#also-export-as-vanilla-and-cm). The vanilla env `_m` needs a Meshes scan, so the CLI writes none.
-
-The GUI keeps the folders' location in `sdc-project.toml` as `[project] also_location` (by default the export folder); the CLI writes them under `-o`.
+What each folder's files hold is in [Also export as Vanilla and CM](Set-Shaders#also-export-as-vanilla-and-cm). The GUI keeps the folders' location in `sdc-project.toml` as `[project] also_location` (by default the export folder); the CLI writes them under `-o`.
 
 ## Field reference
 
@@ -269,4 +262,4 @@ sdc inspect C:\Work\IronPlate --recursive --accept-suggestions high > $null
 sdc presets schema config
 ```
 
-The repository also has the schema at `schema/config.schema.json`, which editors that understand JSON Schema for TOML can use for completion.
+The repository has the schema at `schema/config.schema.json` for editor completion.

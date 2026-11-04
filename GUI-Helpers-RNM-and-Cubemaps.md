@@ -16,7 +16,7 @@ Under the tiles, the Textures column has a **Helpers (n)** heading and one compa
 
 Click the **Helpers (n)** heading (▾ open, ▸ collapsed) to collapse or open the group. It is open by default, the choice is saved in `gui.toml`, and there is no heading when the project has no helpers.
 
-- Collapsing is not a filter: it does not count as hidden, and **Clear filters** leaves it alone.
+- Collapsing is not a filter: **Clear filters** leaves it alone.
 - Select all and the arrow keys never reach collapsed rows, and a Shift+click range skips them. A helper that stays selected inside a collapsed group is counted in the heading ("2 selected (1 in the collapsed Helpers group)").
 - Revealing a helper, for example from the palette (Ctrl+K), opens the group.
 - The search box and the other pills filter helper rows too.
@@ -28,7 +28,7 @@ Click a row to open its panel.
 
 The centre shows the helper's name, a link back to its set, and the same "fills to … / not used: …" line. Every control writes the helper file's own `[files]` entry in `sdc.toml` as one undo step, and the folder is planned again. With `sdc.toml` read-only, the controls are greyed out with the reason on hover.
 
-![The panel of a helper texture.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Helpers-RNM-and-Cubemaps/helper-panel.png?raw=true)
+![The panel of a helper texture.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Helpers-RNM-and-Cubemaps/helper-panel.png?raw=true)
 
 - **Role.** What the file is. The hint says *guessed from the name* or *set by you*.
   - **Not a helper** (first in the list) makes it an ordinary texture: it becomes a tile and is converted on its own (`helper.role = "none"`).
@@ -40,7 +40,7 @@ The centre shows the helper's name, a link back to its set, and the same "fills 
   - `_cnr` alpha (coat roughness) is never suggested; add it here if your roughness map is meant for the coat.
   - Targets the engine skipped are listed under the controls ("Skipped iron alpha: iron.png already has alpha").
 - **Read from.** Which channel of the helper is used: **Auto (R)**, **R**, **G**, **B**, **A** or **Luminance** (`helper.read`). Auto removes the setting. Use it for a mask stored in another channel.
-- **Invert.** Flips what the helper feeds, white to black (`helper.invert = true`), for an inverted mask. A gloss map feeding the packed roughness needs no Invert: give it the role *Glossiness*, and packing turns gloss into roughness by itself. Invert there would write gloss into the roughness channel. An alpha fill has no automatic conversion, so there Invert is the only flip.
+- **Invert.** Flips what the helper feeds, white to black (`helper.invert = true`). A gloss map feeding the packed roughness needs no Invert: give it the role *Glossiness*, and packing turns gloss into roughness (Invert there would write gloss into the roughness channel). An alpha fill has no automatic conversion, so there Invert is the only flip.
 - **Blends into** (RNM layers only, in place of Fills, Read from and Invert): *Normal*, *CNR* or *Both*, the `rnm.target` of the layer file. It shows the target in effect, including the `_cnr` fallback for a set without `_n`.
 - **Show <output>** buttons under the controls select each output the helper fills.
 
@@ -56,12 +56,12 @@ The set card's channel rows edit the same `helper.fills` lists ([Packed channel 
 
 A set's `_bump`, `_bump2`, `_detailnorm`, `_detailnorm2` and `_bent` files (and their masks) blend into the set's `_n` (or `_cnr`) before the mips are made ([RNM normal layers](Texture-Packing#rnm-normal-layers)). Layer files are never tiles: they are rows in the Helpers group, whose panel has the **Blends into** switch. The blend itself is set on the normal.
 
-![The panel of an RNM normal map.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Helpers-RNM-and-Cubemaps/rnm-panel.png?raw=true)
+![The panel of an RNM normal map.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Helpers-RNM-and-Cubemaps/rnm-panel.png?raw=true)
 
 - Select the normal: its settings have an **RNM** section with a switch for the whole blend, one strength slider per layer, the layer order and, for `_bent`, the AO options (*AO blend* or *Like a detail*, *AO power*, *use AO*).
 - The normal (or `_cnr`) card has an outline in the accent colour (teal) while RNM is active (layers present and enabled). A slot the shader cannot use keeps its amber outline instead.
 - When the set has both an `_n` and a `_cnr`, each layer has a **target** switch (*Normal*, *CNR* or *Both*), written as `rnm.target` on the layer file's `[files]` entry. The layer's helper panel (**Blends into**) edits the same key.
-- Under the RNM switch, **Blended normal** shows the result at 128 px: the normal with every enabled layer blended in, drawn as `(n + 1) / 2`. It is made in the background with the same blend the export uses, and refreshes when a strength slider is released or the layer order changes; the old picture stays until the new one is ready. It is a small-size look, not the final pixels. When the blend fails it says "Preview unavailable: {reason}", with the reason from the failed read or blend.
+- Under the RNM switch, **Blended normal** shows the result at 128 px: the normal with every enabled layer blended in, drawn as `(n + 1) / 2`. It uses the export's blend, built in the background, and refreshes when a strength slider is released or the layer order changes. It is a small-size look, not the final pixels. When the blend fails it says "Preview unavailable: {reason}".
 - The `_bent` AO line shows the AO source (a raw AO map, or the B channel of `_rmaos`/`_rfaos`) as an inverted thumbnail, with a *use AO* tick. The note under it says Tessalith inverts the AO for you ([RNM layers](Texture-Packing#rnm-normal-layers)).
 - Set-level notes (no base for a layer, a layer ignored on an eye set, an orphan mask) appear under the set grid.
 
@@ -69,7 +69,7 @@ A set's `_bump`, `_bump2`, `_detailnorm`, `_detailnorm2` and `_bent` files (and 
 
 A texture whose sub-type is **Cubemap** (under *Other* in the sub-type dropdown) gets a **Cubemap** section in its settings panel and a cross in the preview. Everything the panel writes goes to `sdc.toml` as the matching `cubemap.*` key, so the GUI and the CLI make the same bytes. What each setting does is in [Cubemaps](Cubemaps#settings).
 
-![The panel of a six-face cubemap.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Helpers-RNM-and-Cubemaps/cube-panel.png?raw=true)
+![The panel of a six-face cubemap.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Helpers-RNM-and-Cubemaps/cube-panel.png?raw=true)
 
 **In the Textures column.** The six faces are one item ([Textures column](GUI-Textures-Column)). The size estimate counts all six faces and their mips. A six-file set's settings are written to all six face entries in `sdc.toml`, so the faces keep matching.
 
@@ -91,7 +91,7 @@ A texture whose sub-type is **Cubemap** (under *Other* in the sub-type dropdown)
 
 **Unclear layout.** A single image Tessalith cannot place (a square one with no `cubemap.layout`, say) shows "This image could be several cube layouts: pick one" in the settings panel's *Undecided* box, once the sub-type is confirmed. Pick a layout there: 360° panorama, mirror ball, angular map or single photo (a cross or strip would already have been recognised). It is written for that file only. In the Review tab its row has a **Set layout ▾** menu with the same layouts.
 
-**Cube preview.** The encoded side draws all six faces of the mip on show as one cross (4 by 3 faces), sized like a 2D preview, so a big cube previews at a lower mip. *Face labels* (on by default) names each face. *Heatmap*, *Tile 3×3* and *Pin* are off for a cube ("Not for cubes"), and there is no texel readout.
+**Cube preview.** The encoded side draws all six faces of the mip on show as one cross (4 by 3 faces), sized like a 2D preview, so a big cube previews at a lower mip. *Face labels* (on by default) names each face. *Heatmap* and *Tile 3×3* are off for a cube ("Not for cubes"), and there is no texel readout.
 
 - A six-file set has six source buttons, +X to -Z, over the source side. Each shows the processed face (after turns, flips, sizing and mips), the same picture as its cell in the cross.
 - A single-image cube's source side shows the input file itself (panorama, ball, cross, strip or photo).
@@ -103,4 +103,4 @@ A texture whose sub-type is **Cubemap** (under *Other* in the sub-type dropdown)
 - **Save…** opens the file dialog (Enter never writes), in `<textures folder>\cubemaps` when that folder exists, named `marker_e.dds`.
 - It never overwrites a file Tessalith did not write: it says it kept it and leaves the dialog open, so you can pick another name. The bytes equal what `sdc cubemap-marker` writes.
 
-![The marker cube dialog.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Helpers-RNM-and-Cubemaps/marker-dialog.png?raw=true)
+![The marker cube dialog.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Helpers-RNM-and-Cubemaps/marker-dialog.png?raw=true)

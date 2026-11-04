@@ -4,7 +4,7 @@ Short answers to common questions about Tessalith, for anyone using the GUI or `
 
 ### What is Tessalith, and why is the command line called sdc?
 
-Tessalith is the product name. The GUI is `tessalith.exe` and its window says Tessalith. The command line, config files and folders kept the project's working name: `sdc.exe`, `sdc.toml`, `sdc-project.toml`, `%APPDATA%\sdc`, `%LOCALAPPDATA%\sdc` and the `SDC_*` environment variables. Those are what you type.
+Tessalith is the product name (the GUI is `tessalith.exe`). The command line, config files and folders keep the working name `sdc` ([list](Home#names-you-will-see)).
 
 ### Does it run on Linux or macOS?
 
@@ -13,10 +13,6 @@ No. Tessalith is Windows-only (x86-64, built with MSVC). The GUI also uses Direc
 ### Is there an installer or a prebuilt download?
 
 There is a prebuilt zip, but no installer: unzip it anywhere and run `tessalith.exe` ([Installation](Installation#the-release-zip)).
-
-### Can I save DDS straight from Photoshop, GIMP, Paint.NET or chaiNNer?
-
-Yes, with the optional plugins. They use Tessalith's encoders and rules, so a file saves the same way it would from Tessalith. See [Host plugins](Host-Plugins).
 
 ### Can I edit a mesh (NIF)?
 
@@ -40,7 +36,7 @@ No, not by default ([why, and what to do](Troubleshooting#dds-files-in-the-folde
 
 ### Does it change my source files?
 
-No. Tessalith only writes to the output folder, `sdc.toml`, `sdc-project.toml` (GUI), the manifest under `<output>\_sdc\`, the scan database with its `scan.lock`, the 3D preview's shader cache under `%LOCALAPPDATA%\sdc\shader-cache`, temporary NVTT folders under `%TEMP%`, and its own settings (plus `gui.toml.bad`, a copy of a settings file it could not read). Renaming in the GUI writes aliases; files on disk are never renamed. The one exception: when you click **Generate** in the GUI's **Generate from normal map…** dialog, it writes new `*_generated.png` files next to the set's normal. It never overwrites a file Tessalith did not write, and **Delete generated file…** removes one only after you confirm.
+No. Tessalith writes only the output folder, `sdc.toml`, `sdc-project.toml` (GUI), the manifest under `<output>\_sdc\`, the scan database with its `scan.lock`, the 3D preview's shader cache under `%LOCALAPPDATA%\sdc\shader-cache`, and its own settings (plus `gui.toml.bad`, a copy of a settings file it could not read). Renaming in the GUI writes aliases; files on disk are never renamed. The one exception is **Generate** in the **Generate from normal map…** dialog, which writes new `*_generated.png` files next to the set's normal. It never overwrites a file Tessalith did not write, and **Delete generated file…** removes one only after you confirm.
 
 ### Why BC7 for almost everything?
 
@@ -48,7 +44,7 @@ BC7 keeps the most quality at the same size as BC3. BC4 is used for single-chann
 
 ### How do I get smaller files?
 
-Use the `cs-compact` or `vanilla-compact` preset: BC1 for opaque colour, half size for other maps whose larger side is above 512. Or set `resize = "half"` and `format = "bc1"` yourself where you want them.
+Use the `cs-compact` or `vanilla-compact` preset: BC1 for opaque colour, half size for other maps whose larger side is above 512 (256 for height maps). Or set `resize = "half"` and `format = "bc1"` yourself where you want them.
 
 ```powershell
 sdc convert src --recursive --accept-suggestions high --preset cs-compact
@@ -80,13 +76,9 @@ No. The CLI reads `sdc.toml` but not `sdc-project.toml` or the scan database. Wh
 
 The GUI does, for PBR sets under `cs`, to `<export folder>\PBRNIFPatcher\<name>.json` after a complete export. The CLI does not.
 
-### Does it need NVIDIA Texture Tools?
-
-No. NVTT is an optional encoder for BC7 and BC6H. See [NVTT backend](NVTT-Backend).
-
 ### Which source formats work?
 
-PNG, TGA, TIFF, EXR, HDR, BMP, JPEG, WebP, PSD/PSB (merged image, saved with Maximize Compatibility), and Krita/OpenRaster (merged image). GIMP `.xcf` and Paint.NET `.pdn` are not read; export to PNG or TGA first, or save the DDS straight from GIMP or Paint.NET with the [plugin](Host-Plugins).
+See [input formats](Texture-Types#input-formats). PSD/PSB is read as the merged image, saved with Maximize Compatibility. GIMP `.xcf`, Paint.NET `.pdn`, Krita and OpenRaster files are not read; export to PNG or TGA first.
 
 ### Can I run conversions from a script or another tool?
 
@@ -98,7 +90,7 @@ Do nothing special: `--on-existing if-changed` is the default. It compares each 
 
 ### How do I start an Also export (Vanilla / CM) from scratch?
 
-Delete everything it wrote together: the `<project> PBR`, `<project> Vanilla` and `<project> CM` folders, `<project> conversion-report.md`, the zips and `<project> SHA256SUMS.txt`. The record of the report, zips and sums lives in the PBR folder (`_sdc/also.json`), so deleting only the PBR folder makes the next export keep the old report, zips and sums as files it did not write (exit 1, with a note to delete them). If `also.json` cannot be read, no report, zip or sums file is written; the GUI's Problems row *also.json cannot be read* has **Reset also.json**, which deletes that record, and the next export then treats an old report, zips and sums the same way.
+Delete the `<project> PBR`, `<project> Vanilla` and `<project> CM` folders together.
 
 ### Where are my settings stored?
 
@@ -106,4 +98,4 @@ See the table in [GUI settings](GUI-Settings#where-settings-live).
 
 ### What licence is it under?
 
-See the licence line on [Home](Home) and, for the plugins, [Host plugins](Host-Plugins#licences). The vendored encoder libraries keep their own licences ([vendored files](Installation#ispc-objects)).
+See the licence line on [Home](Home). The vendored encoder libraries keep their own licences ([vendored files](Installation#ispc-objects)).

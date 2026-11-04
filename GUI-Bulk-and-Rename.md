@@ -17,15 +17,15 @@ In the Textures or Sets column:
 
 Helper rows take Ctrl+click and Shift+click; a Shift+click range runs over the tiles, then the helper rows shown, and skips a collapsed Helpers group. Ctrl+A and the arrow keys (with or without Shift) cover tiles only.
 
-Textures and sets are never selected together. The column heading counts the selection, for example "12 selected (4 hidden by filter)". Textures hidden by the search or a filter stay selected and are edited too. Sets work the same way ("2 selected (1 hidden by filter)").
+Textures and sets are never selected together. The column heading counts the selection ("12 selected (4 hidden by filter)"). Entries hidden by the search or a filter stay selected and are edited too.
 
 ### Editing them together
 
 With two or more textures selected, the centre shows their settings in one panel:
 
 - A row whose values differ reads *— mixed*. A row that applies to none of the selection and has no value reads *— not set*, greyed.
-- Picking a value writes it to every selected texture that can take it. Rows you do not touch are never written.
-- A row that some textures cannot take (a field locked for them, or one that does not apply, such as *Normal handling* on a diffuse) says *applies to K of N*. Hover it for the reasons.
+- Picking a value writes it to every selected texture that can take it; rows you do not touch are never written.
+- A row that some textures cannot take (a field locked for them, or one that does not apply, such as *Normal handling* on a diffuse) says *applies to K of N*, with the reasons on hover.
 - After each change, a line reports how many textures were written and why any were skipped.
 - **↺** resets the field on all of them. A reset is not blocked by a lock.
 
@@ -36,16 +36,16 @@ With two or more sets selected, a row of chips picks which of their maps to edit
 Right-clicking a selected tile or set keeps the selection; right-clicking another one selects it alone. The menu offers:
 
 - *Edit settings for N selected*.
-- *Copy settings from <texture> to N selected…*: a checklist of the active (last clicked) texture's own settings, all ticked. Untick what you want to keep. A saved half size is one of the ticks (*Half size*). Textures only; to copy between sets, use *Select members of kind* first.
+- *Copy settings from <texture> to N selected…*: a checklist of the active (last clicked) texture's own settings, all ticked. Untick what you want to keep. Textures only; to copy between sets, use *Select members of kind* first.
 - *Reset all settings for N selected…*: removes their `sdc.toml` entries after asking. Acknowledged warnings are kept. A texture filling a pinned slot is skipped, and the report says so.
 - For sets, *Select members of kind*, which turns the selection into those textures.
 - *Show in Explorer* (one texture selected): opens Explorer with the source file selected. It is greyed out, with the reason, when the file is gone.
 
-![The Copy settings checklist.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Bulk-and-Rename/copy-settings.png?raw=true)
+![The Copy settings checklist.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Bulk-and-Rename/copy-settings.png?raw=true)
 
-![Select members of kind for two selected sets.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Bulk-and-Rename/members-of-kind.png?raw=true)
+![Select members of kind for two selected sets.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Bulk-and-Rename/members-of-kind.png?raw=true)
 
-Every change of this kind is one undo step, and the folder is planned once. A read-only `sdc.toml` takes no bulk change. The Advanced drawer edits one texture at a time.
+Every change of this kind is one undo step, and the folder is planned once. A read-only `sdc.toml` takes no bulk change. The Advanced drawer edits one texture.
 
 ## Renaming
 
@@ -56,9 +56,9 @@ Right-click a texture or a set (or press **F2**) for the rename dialog. It has t
 | **Inputs** | Reads files under corrected names, for a source saved with the wrong name (a normal map without `_n`, or a file in the wrong folder). The name is written to `sdc.toml` as `[inputs."<file>"] as = "<new path>"`. The file on disk is never renamed, and `sdc convert` reads the same alias. The tile shows *read as <name>*. The file keeps its own settings and set membership, whatever name it is read as. *Clear input alias* in the tile menu removes it. |
 | **Outputs** | Gives a set's outputs a new base name. Every output keeps its folder and its suffix (`steel.dds`, `steel_n.dds`, `steel_rmaos.dds`). On a TruePBR set (Community Shaders) this writes the set's PGPatcher **Rename**, so the JSON follows; on any other set it is saved in `sdc-project.toml`. Nothing on disk is renamed, and outputs already exported under the old name stay where they are. |
 
-![The rename dialog in Inputs mode.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Bulk-and-Rename/rename-inputs.png?raw=true)
+![The rename dialog in Inputs mode.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Bulk-and-Rename/rename-inputs.png?raw=true)
 
-![The rename dialog in Outputs mode.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Bulk-and-Rename/rename-outputs.png?raw=true)
+![The rename dialog in Outputs mode.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Bulk-and-Rename/rename-outputs.png?raw=true)
 
 The dialog changes only the base name (the part before `_n`, `_normal` and so on):
 
@@ -67,9 +67,7 @@ The dialog changes only the base name (the part before `_n`, `_normal` and so on
 - In Inputs mode, tick *Whole path* to run them over the folders too, for moving many files to another folder at once. The map suffix and the extension still stay.
 - Untick a row to leave it out.
 
-The table shows each old name, the kind its new name reads as, and the output it writes.
-
-**Apply** is greyed out while a row is red: two files or sets would end up with one name, a name Windows cannot use, a changed file extension, or an output name ending in a map suffix. Amber rows are warnings: a file whose name now reads as another kind of map, or an output that scanned meshes still use under its old name (renaming it leaves those meshes pointing at a file nothing writes). Packed outputs and textures in a pinned slot are skipped in Inputs mode. Apply is one undo step.
+The table shows each old name, the kind its new name reads as, and the output it writes. **Apply** is greyed out while a row is red: two files or sets would end up with one name, a name Windows cannot use, a changed file extension, or an output name ending in a map suffix. Amber rows are warnings: a file whose name now reads as another kind of map, or an output that scanned meshes still use under its old name (those meshes would point at a file nothing writes). Packed outputs and textures in a pinned slot are skipped in Inputs mode. Apply is one undo step.
 
 ### Input name box
 

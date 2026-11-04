@@ -12,8 +12,6 @@ Using it
 - [Project config fields](Project-Config-Fields)
 - [Presets and targets](Presets-and-Targets)
 - [NIF editing](GUI-NIF-Edit)
-- [Host plugins](Host-Plugins)
-- [Plugins compared](Plugins-Compared)
 
 GUI
 
@@ -50,8 +48,8 @@ Concepts
 - [Shaders and height maps](Set-Shaders)
 - [Cubemaps](Cubemaps)
 - [Cubemap sources](Cubemap-Sources)
+- [XPMF profiles](XPMF-Profiles)
 - [Mod scanning](Mod-Scanning)
-- [NVTT backend](NVTT-Backend)
 - [Validation and output](Validation-and-Output)
 - [Research behind the defaults](Research)
 

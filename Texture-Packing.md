@@ -4,9 +4,9 @@ How raw maps such as roughness, metallic and AO pack into the files each shader 
 
 ## Packing raw maps
 
-Raw single-channel maps (from the exporter names above) are not converted on their own. They are packed into the layout the target reads. One source per role is used; if a set has two roughness maps, the first by path wins and the other is reported as `PACK-UNUSED-INPUT`.
+Raw single-channel maps (from the exporter names above) are not converted on their own. They are packed into the layout the target reads. One source per role is used; if a set has two roughness maps, the first by path wins and the other is reported as `PACK-UNUSED-INPUT`. A raw map is read from its red channel; for a map that keeps its value in another channel, set [`channels.grayscale_source`](Project-Config-Fields#channels).
 
-An `_orm` file counts as three raw maps at once: AO from its R channel, roughness from G and metallic from B. Every recipe below that reads roughness, AO or metallic takes them from it. A separate map for the same slot (an `_roughness` next to the `_orm`) wins that slot; an info note, `PACK-ORM-OVERRIDDEN`, says so. The same note says when an `_rfaos` (which has no metallic channel) leaves the `_orm` metallic unused. Slots an `_orm` does not hold (specular, height, fuzz) come from their own maps, the fill, or the default, as usual. So an `_rmaos` built from an `_orm` alone has `packing.fill.specular` in alpha, or 1 when no fill is set.
+An `_orm` file counts as three raw maps at once: AO from its R channel, roughness from G and metallic from B. Every recipe below that reads roughness, AO or metallic takes them from it; a separate map for the same slot (an `_roughness` next to the `_orm`) wins that slot. An `_rfaos` has no metallic channel, so it leaves the `_orm` metallic unused. Slots an `_orm` does not hold (specular, height, fuzz) come from their own maps, the fill, or the default, so an `_rmaos` built from an `_orm` alone has `packing.fill.specular` in alpha, or 1 when no fill is set.
 
 ### Community Shaders (`cs`)
 
@@ -47,7 +47,7 @@ Under `vanilla`, a set whose shader is complex material (picked in the GUI, `--s
 
 `_m` is a BC4 environment mask, built from metallic (else specular) only when one of them exists. Other raw maps are not used (`PACK-UNUSED-INPUT`).
 
-The recipe id of the complex `_m` in events and manifests is `cpm_m`, a name kept from the removed `cpm` target.
+The complex `_m` recipe id in events and manifests is `cpm_m`.
 
 ### Fills and defaults
 
@@ -59,9 +59,9 @@ packing.fill.metallic = 255     # fully metallic
 packing.fill.specular = 128
 ```
 
-or for a whole run with `--fill metallic=255`. In the GUI, set it on the packed output's card in the set editor.
+or for a whole run with `--set packing.fill.metallic=255`. In the GUI, set it on the packed output's card in the set editor.
 
-If a set has both a ready-made packed file (`iron_rmaos.png`) and raw maps for it, the packed file wins and the raw maps are reported (`PACK-CONFLICT`). Set `packing.prefer = "raw"` to build from the raw maps instead. All sources of one recipe must be the same size (`PACK-SIZE-MISMATCH` otherwise). Set `packing.enabled = false` to leave the raw maps alone (`IN-PACKING-INPUT`).
+If a set has both a ready-made packed file (`iron_rmaos.png`) and raw maps for it, the packed file wins and the raw maps are reported (`PACK-CONFLICT`). Set `packing.prefer = "raw"` to build from the raw maps instead. The sources of one recipe may differ in size if they share an aspect ratio: each smaller one is enlarged to the largest (`PACK-SOURCE-RESIZED` names it), and the packed image is then sized like any output. Sources with different aspect ratios fail the recipe (`PACK-SIZE-MISMATCH`). Set `packing.enabled = false` to leave the raw maps alone (`IN-PACKING-INPUT`).
 
 ## Helper textures
 
@@ -78,7 +78,7 @@ A **helper** is a source file that fills one channel of another output of its ow
 
 Fuzz weight and subsurface weight have no file-name term: a file is one only when you set its role.
 
-**Alpha targets.** The colour texture's alpha is a `diffuse`, `pbr_albedo` or `skin_albedo` file of the set (never complex grass, a UI/sky texture or a landscape diffuse); `n.a` is a plain `normal` (so never a PBR `_n`); `f.a` is `pbr_fuzz`, `s.a` `pbr_subsurface`, `cnr.a` `coat_normal`. A target must be planned under the active target: under `vanilla` there is no `_f`, `_s`, `_cnr` or `_rmaos`, so a fuzz-weight helper reads "not used: no _f planned under vanilla". Cubemaps and the outputs of Also export never take a fill. A helper never creates an output, except the packed ones (`_rmaos`, `_rfaos`, `_m`, `_p`), as before.
+**Alpha targets.** The colour texture's alpha is a `diffuse`, `pbr_albedo` or `skin_albedo` file of the set (never complex grass, a UI/sky texture or a landscape diffuse); `n.a` is a plain `normal` (so never a PBR `_n`); `f.a` is `pbr_fuzz`, `s.a` `pbr_subsurface`, `cnr.a` `coat_normal`. A target must be planned under the active target: under `vanilla` there is no `_f`, `_s`, `_cnr` or `_rmaos`, so a fuzz-weight helper reads "not used: no _f planned under vanilla". Cubemaps and the outputs of Also export never take a fill. A helper never creates an output, except the packed ones (`_rmaos`, `_rfaos`, `_m`, `_p`).
 
 **Which data wins.**
 - A **suggested** helper (its role and targets come from its name) fills an alpha only when that alpha is empty in the source: no alpha, fully opaque, or one flat value. A colour PNG with a real alpha keeps it, and the helper reads "not used: x.png already has alpha".
@@ -86,11 +86,11 @@ Fuzz weight and subsurface weight have no file-name term: a file is one only whe
 - Two helpers on one channel: an assigned one beats a suggested one; otherwise the first by path wins, and the other reads "`<target>` is filled by `<winner>`".
 - A value fill (`packing.fill.*`) applies only when no helper fills the channel.
 
-**Sizes.** A suggested alpha fill whose helper is not the target's size is skipped ("512x512, target 1024x1024: sizes differ"). An assigned one fails the target with `PACK-SIZE-MISMATCH`, naming both sizes. Packed channels keep their rule: every source of a recipe must be the same size.
+**Sizes.** A suggested alpha fill whose helper is not the target's size is skipped ("512x512, target 1024x1024: sizes differ"). An assigned one of the same aspect ratio is resized like a packed source, so a helper larger than its colour texture makes that texture larger; one with another aspect ratio fails the target with `PACK-SIZE-MISMATCH`, naming both sizes.
 
-**The fill comes first.** The helper's channel is written into the target before the target is analysed, so alpha policy, format choice, alpha-coverage mips and cutout handling all see the filled alpha, exactly as if the source had carried it. A diffuse that would be BC1 can therefore move to an alpha format. Only the alpha comes from the helper; the target keeps its own bit depth.
+**The fill comes first.** The helper's channel is written into the target before the target is analysed, so alpha policy, format choice, coverage mips and cutout handling see the filled alpha as if the source had carried it. A diffuse that would be BC1 can therefore move to an alpha format. The target keeps its own bit depth.
 
-**Read from and Invert.** `helper.read` picks the helper's channel: `r`, `g`, `b`, `a` or `luma` (Rec. 709 luminance). Unset reads R (or luminance where a recipe already does); A is never picked by itself. `helper.invert = true` flips whatever the channel would otherwise read (one minus the value), for an inverted mask. In a packed channel it flips on top of the recipe's own conversion: a glossiness source feeding roughness (or the reverse) is already inverted, so a gloss map needs `helper.role = "glossiness"` and no Invert; Invert there would write gloss into the roughness channel. An alpha fill has no automatic conversion, so Invert is its only flip. A helper with an explicit read is not reported for colour in a greyscale slot (`CHAN-NOT-GRAY`).
+**Read from and Invert.** `helper.read` picks the helper's channel: `r`, `g`, `b`, `a` or `luma` (Rec. 709 luminance). Unset reads R (or luminance where a recipe already does); A is never picked by itself. `helper.invert = true` flips whatever the channel would otherwise read (one minus the value). In a packed channel it flips on top of the recipe's own conversion: a glossiness source feeding roughness is already inverted, so a gloss map needs `helper.role = "glossiness"` and no Invert. An alpha fill has no automatic conversion, so Invert is its only flip. A helper with an explicit read is not reported for colour in a greyscale slot (`CHAN-NOT-GRAY`).
 
 **Not a helper.** `helper.role = "none"` makes the file an ordinary texture again, converted on its own. Any other `helper.role` makes a file a helper even when its name or sub-type says otherwise. Roles apply to image sources, not DDS files. A file you give a role that has no known suffix (`iron_mask.png`) joins the set of its name without the last `_part` (`iron`) when that set exists.
 
@@ -100,7 +100,7 @@ A helper that fills nothing is reported, never a failure: `PACK-UNUSED-INPUT` (o
 
 In a `cs` PBR set with an `_n` and an `_rmaos` or `_rfaos`, the detail that the normal map loses in each smaller mip is added to the roughness mips, so distant surfaces do not look too shiny. The amount is limited by `mips.bake_clamp`. A `_cnr` bakes its own detail into its coat roughness.
 
-The bake needs both files in the batch, with power-of-two sizes of the same aspect. If not, it is skipped and reported: `SET-MISSING-COMPANION`, `SET-COMPANION-OUTSIDE` (the companion is on disk but not in the batch), `SET-COMPANION-DDS` (the companion only exists as DDS) or `SET-BAKE-RATIO`. A shared `_rmaos` (borrowed by several sets in the GUI) is never baked.
+The bake needs both files in the batch, with power-of-two sizes of the same aspect. If not, it is skipped and reported: `SET-MISSING-COMPANION`, `SET-COMPANION-DDS` or `SET-BAKE-RATIO`. A companion that is only on disk, outside the batch, skips the bake without a message. A shared `_rmaos` (borrowed by several sets in the GUI) is never baked.
 
 ## RNM normal layers
 
@@ -114,14 +114,14 @@ A set can add detail normal maps that are blended into its base normal (`_n`, or
 | detail2 | `_detailnorm2`, `_detail2` | `_detailnormmask2`, `_detail2_mask` | 0.3 |
 | bent | `_bent` | `_bentmask`, `_bent_mask` | 0.35 |
 
-Any of these can be prefixed `n_` or `cnr_` (for example `iron_cnr_bump.png`) to say which base it feeds. Without a prefix it feeds `_n`, or `_cnr` when the set has no `_n`. Override with `rnm.target` on the layer file.
+Any of these can be prefixed `n_` or `cnr_` (for example `iron_cnr_bump.png`) to say which base it feeds. Without a prefix it feeds `_n`, or `_cnr` when the set has no `_n`. Override with `rnm.target` on the layer file. In a landscape set a plain `_detail` or `_detailnorm` file is the set's detail normal, not a layer ([XPMF profiles](XPMF-Profiles#projected-noise-and-detail-normal)).
 
 The blend order is [`rnm.order`](Project-Config-Fields#rnm-normal-layers). The `bent` layer by default weights itself by occlusion read from a raw `_ao` map, the R channel of an `_orm`, or the B channel of `_rmaos`/`_rfaos`; supply normal AO (white = open), Tessalith inverts it.
 
 How the layers are blended (code: `crates/engine/src/rnm/`):
 
 - **Method:** RNM for `_bump`, `_bump2`, `_detailnorm` and `_detailnorm2`. Bump layers are height maps: slopes taken from the mean of RGB become normals first.
-- **Bent:** `_bent` defaults to an AO blend: a renormalised linear mix weighted by strength × (1 − AO)^1.5 × mask. AO comes from `_ao` (R) or `_rmaos`/`_rfaos` (B). With no AO map the weight is uniform and `RNM-AO-MISSING` is reported. `rnm.bent.mode = "detail"` blends it with RNM instead.
+- **Bent:** `_bent` defaults to an AO blend: a renormalised linear mix weighted by strength × (1 − AO)^1.5 × mask. AO comes from `_ao` (R) or `_rmaos`/`_rfaos` (B). With no AO map the weight is uniform. `rnm.bent.mode = "detail"` blends it with RNM instead.
 - **Strength:** it scales the layer's slope (0 is flat, 1 is as authored). A mask's R channel scales it per texel. `rnm.order` moves the layers it lists to the front.
 - **Where:** into the set's `_n` or `_cnr`, after decode and green flip, before mips. Layers are resampled to the base size. Alpha is untouched, so `_cnr` coat roughness passes through. The TruePBR roughness bake reads the blended normal.
 - **Bent default assumption:** the defaults assume `_bent` is a high-to-low mesh bake from the same normal source. It then holds all the detail the normal has, and the mask only reduces the AO strength. When that is not true, mix it differently (see `rnm.bent.mode`).
@@ -135,4 +135,4 @@ Ways to put a detail normal on a base normal, and why RNM is used:
 | Whiteout | Adds xy, multiplies z, renormalise | More detail than UDN | Still approximate on steep bases | Low | Cheap shader blends |
 | RNM (Barré-Brisebois and Hill) | Rotates the detail into the base normal's frame | Detail as seen on the tilted surface; flat inputs leave the other unchanged | None in normal use; needs unit vectors | A little more | Highest quality: baking or high-end shaders |
 
-Settings are in [Project config](Project-Config-Fields#rnm-normal-layers). `sdc inspect` prints one `rnm` line per layer. Codes: `RNM-NO-BASE`, `RNM-IGNORED-EYE` (eye normals are model-space), `RNM-MASK-ORPHAN`, `RNM-LAYER-SHADOWED`, `RNM-AO-MISSING`.
+Settings are in [Project config](Project-Config-Fields#rnm-normal-layers). `sdc inspect` prints one `rnm` line per layer. Codes: `RNM-NO-BASE`, `RNM-IGNORED-EYE` (eye normals are model-space), `RNM-MASK-ORPHAN`, `RNM-LAYER-SHADOWED`.

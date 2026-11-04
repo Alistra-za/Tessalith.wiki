@@ -4,7 +4,7 @@ A map of the GUI (`tessalith.exe`): the main window with its areas numbered, eac
 
 ## Main window
 
-![Tessalith's main window with a folder open: the header on top, the Textures and Sets columns, the settings of the selected texture, the Advanced strip at the right and the bottom panel with its Problems tab. Numbered red markers point at the areas listed below.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Guide/main-window.png?raw=true)
+![Tessalith's main window with a folder open: the header on top, the Textures and Sets columns, the settings of the selected texture, the Advanced strip at the right and the bottom panel with its Problems tab. Numbered red markers point at the areas listed below.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Guide/main-window.png?raw=true)
 
 The picture shows a small made-up mod. The [2D preview](GUI-Preview) is not shown: it replaces the centre when you double-click a tile.
 
@@ -19,7 +19,7 @@ The picture shows a small made-up mod. The [2D preview](GUI-Preview) is not show
 9. **Sets filters** (top of the Sets column). Pills for *Not ready*, *Ready* and *No JSON*, a **Filter ▾** and a search box for sets. See [Sets column](GUI-Sets-Column#filter).
 10. **A set card** (Sets column). A set groups the textures of one material: its shader, a status dot, a warning count and a chip for each slot (D, N, P, RMAOS and so on). Drag a texture onto a card to move it there. See [Sets column](GUI-Sets-Column#set-cards).
 11. **Settings of the selected texture** (centre). Output summary, then the groups Type, Colour, Alpha, Mipmaps and Compression. A texture that needs an answer shows an *Undecided* box above them. Selecting a set shows its recipes instead. See [Texture settings panel](GUI-Texture-Panel#centre).
-12. **Advanced** (right edge). The drawer with tool paths, encoder and interface settings. Click the strip to open it. See [Advanced drawer](GUI-Advanced-Drawer).
+12. **Advanced** (right edge). The drawer with batch, preview and interface settings. Click the strip to open it. See [Advanced drawer](GUI-Advanced-Drawer).
 13. **Bottom panel tabs** (full width, bottom). **Problems** lists every warning with its fix, **Review** joins while an export is reviewed, **Messages** holds this session's notes and **Files** shows an export's progress. Click a tab to open or collapse the panel. See [The bottom panel](GUI-Bottom-Tabs), [Problems](GUI-Problems) and [Review](GUI-Review-and-Export#review).
 
 The line under the header is the [status line](GUI-Main-Window#status-line-and-banner).
@@ -34,9 +34,9 @@ The line under the header is the [status line](GUI-Main-Window#status-line-and-b
 - [Sets column](GUI-Sets-Column): set cards, the Sets filter, moving and reordering sets, slot menus.
 - [Bulk editing and renaming](GUI-Bulk-and-Rename): selecting several, editing them together, the rename dialog and the input name box.
 - [Texture settings panel](GUI-Texture-Panel): the settings of one texture, deciding, BC7 weighting, how edits are written.
-- [Advanced drawer](GUI-Advanced-Drawer): batch, NVTT, preview and interface settings.
+- [Advanced drawer](GUI-Advanced-Drawer): batch, preview and interface settings.
 - [Helpers, RNM layers and cubemaps](GUI-Helpers-RNM-and-Cubemaps): the Helpers group and panel, RNM layers, the cube controls.
-- [The 2D preview](GUI-Preview): source beside encode, readouts, pin and compare.
+- [The 2D preview](GUI-Preview): source beside encode, readouts.
 - [Generate from normal map](GUI-Generate-From-Normal): height, AO and curvature from a normal.
 - [The set editor](GUI-Set-Editor): slot rows, packed channel sources, the shader.
 - [The 3D preview](GUI-Set-Preview-3D): a set on a mesh with Community Shaders.
@@ -44,7 +44,7 @@ The line under the header is the [status line](GUI-Main-Window#status-line-and-b
 - [Set materials](GUI-Set-Materials): the skin, terrain and grass material cards.
 - [The bottom panel, Messages and toasts](GUI-Bottom-Tabs): the panel's tabs and the session log.
 - [Problems](GUI-Problems): every row and its fix button, deciding from the list.
-- [Artist checks](GUI-Artist-Checks): the six checks, overlays, half size.
+- [Artist checks](GUI-Artist-Checks): the four checks, the UV overlay, low detail.
 - [Review and Export](GUI-Review-and-Export): Export, the Review panel, the Files tab.
 - [Also export as Vanilla and CM](GUI-Also-Export): the extra Vanilla and CM folders.
 - [Presets](GUI-Presets): the preset creator.

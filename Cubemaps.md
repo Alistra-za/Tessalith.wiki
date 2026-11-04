@@ -1,14 +1,12 @@
 # Cubemaps
 
-> **Coming in 1.1.0.** This page describes cubemap support in the 1.1.0 release. In 1.0.0, Tessalith refuses cube DDS files.
-
 A cubemap is six square pictures, one for each direction around a point. Skyrim uses them for reflections: the `_e` texture on Environment Map and Eye shaders (NIF slot 4), plus room reflections in caves and temples. Tessalith takes six faces, a cross, a strip, a 360° panorama, a mirror ball, an angular map or a single photo, and writes a correct cube DDS with a full mip chain.
 
 ## Which face is which
 
 Skyrim's world has X pointing east, Y north and Z up. Each face is named after the direction it shows:
 
-![Two diagrams. Seen from above: +Y north is face 2, +X east is face 0, −Y south is face 3, −X west is face 1. Seen from the side: +Z up, the sky, is face 4; −Z down, the ground, is face 5.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/cube-axes.svg?raw=true)
+![Two diagrams. Seen from above: +Y north is face 2, +X east is face 0, −Y south is face 3, −X west is face 1. Seen from the side: +Z up, the sky, is face 4; −Z down, the ground, is face 5.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/cube-axes.svg?raw=true)
 
 | Face | Index | Shows | File suffix |
 |---|---|---|---|
@@ -23,9 +21,9 @@ Skyrim's world has X pointing east, Y north and Z up. Each face is named after t
 
 ### How each face is turned
 
-Each face is a square image, and each edge of that image points somewhere in the world. This was measured in game, and it is plain DirectX cube addressing:
+Each edge of a face image points somewhere in the world. This is plain DirectX cube addressing, measured in game:
 
-![Six coloured squares, one per face, in file order. +X east: top edge points north, left edge points up. −X west: top north, left down. +Y north: top down, left west. −Y south: top up, left west. +Z sky: top north, left west. −Z ground: top north, left east.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/cube-faces.svg?raw=true)
+![Six coloured squares, one per face, in file order. +X east: top edge points north, left edge points up. −X west: top north, left down. +Y north: top down, left west. −Y south: top up, left west. +Z sky: top north, left west. −Z ground: top north, left east.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/cube-faces.svg?raw=true)
 
 Compared with what you would see standing in the middle of the cube, every stored face is mirrored. If your six images are views from the centre (sky at the top for the four side views, north at the top for the sky and ground views), set these per face:
 
@@ -50,12 +48,12 @@ They work on every layout, six separate files included. Faces exported by a cube
 
 ### Inside the file
 
-![The file starts with a header, then +X with all its mips, then −X, +Y, −Y, +Z and −Z, each with all its mips.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/cube-dds-order.svg?raw=true)
+![The file starts with a header, then +X with all its mips, then −X, +Y, −Y, +Z and −Z, each with all its mips.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/cube-dds-order.svg?raw=true)
 
 Tessalith always writes:
 - all six faces;
 - every mip level down to 1×1, built across faces so no seams appear;
-- a UNORM format (BC1, BC3, BC7 or RGBA8). An sRGB tag on a cube is refused.
+- a UNORM format (BC1, BC3, BC7, RGBA8 or RGB8). An sRGB tag on a cube is refused.
 
 ### Colour
 
@@ -117,7 +115,7 @@ Tessalith applies the settings in this order: import, face rotate and flip, yaw,
 
 ### Blur
 
-`cubemap.blur` blurs the cube evenly across the faces, so no seams show. It is a cone blur, not the GGX filter a game engine might use for rough metal. The default is no blur, unless a style sets one or the layout is `photo` (0.6).
+`cubemap.blur` blurs the cube evenly across the faces, so no seams show. It is a cone blur. The default is no blur, unless a style sets one or the layout is `photo` (0.6).
 
 ### HDR sources
 
@@ -127,13 +125,13 @@ An `.hdr` or `.exr` face whose brightest value is above 1 and that has no `cubem
 
 A cube has no mips: `CUBE-NO-MIPS` warns when `mips.levels` is `none` or 1. A cube without mips sparkles and looks pixelated in game.
 
-`sdc inspect` and `sdc validate` flag these broken cube files (as `VAL-HEADER` warnings in `validate`; all but the second fail the file):
+`sdc inspect` and `sdc validate` flag these broken cube files (as `VAL-HEADER` in `validate`, each failing the file):
 - a cube wider than 1 pixel with only one mip (a 1×1 marker is not flagged);
-- a flat 2D texture whose name ends in `_e`, or that sits in `textures\cubemaps\`, where a cube is expected;
+- a flat 2D texture whose name ends in `_e`, or that sits under `textures\cubemaps\` (a `textures` folder directly followed by `cubemaps`), where a cube is expected;
 - a 1×1 cube whose +Y isn't black (Community Shaders shows it as a nearly black static reflection);
 - a cube in an sRGB format.
 
-The second check is a warning in 1.x: a 2D `_e` or `cubemaps\` file passes (exit 0), with the warning. <!-- D:FC7 --> The game reads those files as cubes, so a 2D one is a fault; pass `--strict-cubemaps` to fail it. Failing it by default would break existing use, so it waits for 2.0.
+The second check fails a 2D `_e` or `cubemaps\` file (exit 4), because the game reads those files as cubes. <!-- D:FM22 -->
 
 The messages read:
 

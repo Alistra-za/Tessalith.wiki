@@ -12,21 +12,17 @@ The **◀** on the column heading collapses the column to a thin strip; **▶** 
 
 ## Filters
 
-Above the search box is a row of pills: *Undecided*, *Warnings*, *Failed* and *Not in a set*, each with the number of textures it would show. Hover a pill for what it does. The pill row holds only filters; the Helpers group is not one.
-
-After the pills comes **Filter ▾**. It opens a popup with five combos, and stays open while you use it:
+Above the search box is a row of pills: *Undecided*, *Warnings*, *Failed* and *Not in a set*, each with the number of textures it would show.
+After the pills comes **Filter ▾**, a popup with four combos:
 
 | Combo | Values |
 |---|---|
 | *Sub-type* | *Any*, then the sub-types in the open folder. |
 | *Output format* | *Any*, then the formats in the open folder. |
-| *Encoder* | *Any*, bc7e, rgbcx, ispc for BC6H, NVTT, uncompressed (only those in use). |
 | *Set membership* | *Any*, *In a set*, *Not in a set*. |
 | *Sort* | See [Sort](#sort). |
 
-The button reads **Filter (k) ▾** while k of the four filter combos are set. Sort is not a filter and is not counted.
-
-![The Filter popup.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Textures-Column/filter-popup.png?raw=true)
+The button reads **Filter (k) ▾** while k of the three filter combos are set. Sort is not a filter and is not counted.
 
 All filters and the search box combine: a texture shows only if it passes every one.
 
@@ -50,7 +46,7 @@ The **−** and **+** buttons after **Filter ▾** (hover *Smaller tiles*, *Larg
 - 96 points to start;
 - **+** is greyed out at the top.
 
-A saved size above the top loads as it is. A saved size off the 16-point steps loads as it is and steps from there. Up and Down move by the number of tiles in a row, so they follow the size.
+A saved size above the top, or off the 16-point steps, loads as it is. Up and Down move by the number of tiles in a row.
 
 The filters, the sort and the tile size are remembered in `gui.toml` with the window layout ([GUI settings](GUI-Settings#where-settings-live)).
 
@@ -58,4 +54,4 @@ The filters, the sort and the tile size are remembered in `gui.toml` with the wi
 
 Click selects one tile. Ctrl+click, Shift+click and Ctrl+A select several; see [Bulk editing](GUI-Bulk-and-Rename#selecting-several).
 
-![A texture tile's right-click menu.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Textures-Column/tile-menu.png?raw=true)
+![A texture tile's right-click menu.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Textures-Column/tile-menu.png?raw=true)

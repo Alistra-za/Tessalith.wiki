@@ -2,8 +2,6 @@
 
 How the GUI's dialogs behave: which key does what, how the buttons are laid out, and what each dialog's buttons say. For anyone who wants to know what Enter or Esc will do before pressing it.
 
-## Dialogs
-
 ## Dialog keys
 
 **Esc** is a dialog's Cancel (or Close), and so is a click outside it. The rename dialogs, **Copy settings** and **Fill from names** ignore a click outside, so a stray click cannot lose what you typed or chose.
@@ -19,11 +17,11 @@ In the "changed on disk" dialog Enter closes it without touching the file or you
 
 ## Dialog style
 
-Every dialog is one frame: a title, the question, and a footer of buttons on the right. The footer reads left to right: plain buttons, then the destructive one, then the Enter default.
+Every dialog has a title, the question, and a footer of buttons on the right: plain buttons, then the destructive one, then the Enter default.
 - The Enter default is drawn filled in the accent (teal) colour, so you can see what Enter will press. A dialog where Enter does nothing has no filled button.
 - A destructive button (Don't save, Discard, Delete, Reset, Overwrite, Stop the export) has a red outline and is never the default.
-- Each dialog is as wide as its cap: 420 points, Slot commands 640, the rename dialog 860. A button row too long for that width wraps onto a second row of the same height; the dialog never grows past that.
-- A long file name is cut in the middle in the button labels (**Replace {name}**), and the question above them gives the whole name.
+- A dialog is 420 points wide (Slot commands 640, the rename dialog 860); a long button row wraps onto a second row.
+- A long file name is cut in the middle in the button labels (**Replace {name}**); the question above gives the whole name.
 
 The buttons say what they do:
 
@@ -46,17 +44,17 @@ The buttons say what they do:
 
 Both unsaved-changes dialogs name the files with unsaved changes (`sdc.toml`, `sdc-project.toml`, or both). The automatic types of a plan alone, with no edit of yours, do not ask.
 
-![Unsaved changes, on closing the window.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Dialogs/close-unsaved.png?raw=true)
+![Unsaved changes, on closing the window.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Dialogs/close-unsaved.png?raw=true)
 
-![Unsaved changes, on opening another folder.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Dialogs/open-unsaved.png?raw=true)
+![Unsaved changes, on opening another folder.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Dialogs/open-unsaved.png?raw=true)
 
-![Unsaved changes, on Reload.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Dialogs/reload-unsaved.png?raw=true)
+![Unsaved changes, on Reload.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Dialogs/reload-unsaved.png?raw=true)
 
-![An export is running.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Dialogs/export-running.png?raw=true)
+![An export is running.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Dialogs/export-running.png?raw=true)
 
-![A file changed on disk.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Dialogs/external-change.png?raw=true)
+![A file changed on disk.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Dialogs/external-change.png?raw=true)
 
-![An error.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Dialogs/error-dialog.png?raw=true)
+![An error.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Dialogs/error-dialog.png?raw=true)
 
-![Reset all settings.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Dialogs/reset-all.png?raw=true)
+![Reset all settings.](https://github.com/Alistra-za/Tessalith/blob/release/2.0/docs/img/gui/GUI-Dialogs/reset-all.png?raw=true)
 
