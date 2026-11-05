@@ -36,7 +36,7 @@ No, not by default ([why, and what to do](Troubleshooting#dds-files-in-the-folde
 
 ### Does it change my source files?
 
-No. Tessalith writes only the output folder, `sdc.toml`, `sdc-project.toml` (GUI), the manifest under `<output>\_sdc\`, the scan database with its `scan.lock`, the 3D preview's shader cache under `%LOCALAPPDATA%\sdc\shader-cache`, and its own settings (plus `gui.toml.bad`, a copy of a settings file it could not read). Renaming in the GUI writes aliases; files on disk are never renamed. The one exception is **Generate** in the **Generate from normal map…** dialog, which writes new `*_generated.png` files next to the set's normal. It never overwrites a file Tessalith did not write, and **Delete generated file…** removes one only after you confirm.
+No. Tessalith writes only the output folder, `sdc.toml`, `sdc-project.toml` (GUI), the manifest under `<output>\_sdc\`, the scan database with its `scan.lock`, the 3D preview's shader cache under `%LOCALAPPDATA%\sdc\shader-cache`, and its own settings (plus `gui.toml.bad`, a copy of a settings file it could not read). Renaming in the GUI writes aliases; files on disk are never renamed. The one exception is **Generate** in the **Generate from normal mapâ€¦** dialog, which writes new `*_generated.png` files next to the set's normal. It never overwrites a file Tessalith did not write, and **Delete generated fileâ€¦** removes one only after you confirm.
 
 ### Why BC7 for almost everything?
 

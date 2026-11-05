@@ -8,12 +8,12 @@ One tile per file, with a thumbnail, its name and badges. A DDS input Tessalith 
 
 Helper files (raw AO, metallic, roughness, specular, opacity and other masks, RNM layers) are not tiles. They are rows in the **Helpers** group under the tiles; see [Helper textures](GUI-Helpers-RNM-and-Cubemaps#helper-textures). A cube made of six face files is one item, named `<output name> (6 faces)` ([Cubemaps](GUI-Helpers-RNM-and-Cubemaps#cubemaps)).
 
-The **◀** on the column heading collapses the column to a thin strip; **▶** expands it.
+The **â—€** on the column heading collapses the column to a thin strip; **â–¶** expands it.
 
 ## Filters
 
 Above the search box is a row of pills: *Undecided*, *Warnings*, *Failed* and *Not in a set*, each with the number of textures it would show.
-After the pills comes **Filter ▾**, a popup with four combos:
+After the pills comes **Filter â–¾**, a popup with four combos:
 
 | Combo | Values |
 |---|---|
@@ -22,7 +22,7 @@ After the pills comes **Filter ▾**, a popup with four combos:
 | *Set membership* | *Any*, *In a set*, *Not in a set*. |
 | *Sort* | See [Sort](#sort). |
 
-The button reads **Filter (k) ▾** while k of the three filter combos are set. Sort is not a filter and is not counted.
+The button reads **Filter (k) â–¾** while k of the three filter combos are set. Sort is not a filter and is not counted.
 
 ![The Filter popup.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Textures-Column/filter-popup.png?raw=true)
 
@@ -42,7 +42,7 @@ Ties go by name. The arrow keys, Shift+click ranges and Ctrl+A follow the order 
 
 ## Tile size
 
-The **−** and **+** buttons after **Filter ▾** (hover *Smaller tiles*, *Larger tiles*) step the tiles by 16 points:
+The **âˆ’** and **+** buttons after **Filter â–¾** (hover *Smaller tiles*, *Larger tiles*) step the tiles by 16 points:
 
 - from 64 points up to the thumbnail's own size, which is 128 points at 100 % scaling (fewer on a scaled screen, never below 96); <!-- D:FC13 -->
 - 96 points to start;

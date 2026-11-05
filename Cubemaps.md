@@ -1,21 +1,21 @@
 # Cubemaps
 
-A cubemap is six square pictures, one for each direction around a point. Skyrim uses them for reflections: the `_e` texture on Environment Map and Eye shaders (NIF slot 4), plus room reflections in caves and temples. Tessalith takes six faces, a cross, a strip, a 360° panorama, a mirror ball, an angular map or a single photo, and writes a correct cube DDS with a full mip chain.
+A cubemap is six square pictures, one for each direction around a point. Skyrim uses them for reflections: the `_e` texture on Environment Map and Eye shaders (NIF slot 4), plus room reflections in caves and temples. Tessalith takes six faces, a cross, a strip, a 360Â° panorama, a mirror ball, an angular map or a single photo, and writes a correct cube DDS with a full mip chain.
 
 ## Which face is which
 
 Skyrim's world has X pointing east, Y north and Z up. Each face is named after the direction it shows:
 
-![Two diagrams. Seen from above: +Y north is face 2, +X east is face 0, −Y south is face 3, −X west is face 1. Seen from the side: +Z up, the sky, is face 4; −Z down, the ground, is face 5.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/cube-axes.svg?raw=true)
+![Two diagrams. Seen from above: +Y north is face 2, +X east is face 0, âˆ’Y south is face 3, âˆ’X west is face 1. Seen from the side: +Z up, the sky, is face 4; âˆ’Z down, the ground, is face 5.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/cube-axes.svg?raw=true)
 
 | Face | Index | Shows | File suffix |
 |---|---|---|---|
 | +X | 0 | east | `_posx` or `_px` |
-| −X | 1 | west | `_negx` or `_nx` |
+| âˆ’X | 1 | west | `_negx` or `_nx` |
 | +Y | 2 | north | `_posy` or `_py` |
-| −Y | 3 | south | `_negy` or `_ny` |
+| âˆ’Y | 3 | south | `_negy` or `_ny` |
 | +Z | 4 | **up: the sky** | `_posz` or `_pz` |
-| −Z | 5 | **down: the ground** | `_negz` or `_nz` |
+| âˆ’Z | 5 | **down: the ground** | `_negz` or `_nz` |
 
 **The sky is +Z, not +Y.** Many tools and tutorials for other games put the sky on +Y. In Skyrim, +Y is north.
 
@@ -23,20 +23,20 @@ Skyrim's world has X pointing east, Y north and Z up. Each face is named after t
 
 Each edge of a face image points somewhere in the world. This is plain DirectX cube addressing, measured in game:
 
-![Six coloured squares, one per face, in file order. +X east: top edge points north, left edge points up. −X west: top north, left down. +Y north: top down, left west. −Y south: top up, left west. +Z sky: top north, left west. −Z ground: top north, left east.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/cube-faces.svg?raw=true)
+![Six coloured squares, one per face, in file order. +X east: top edge points north, left edge points up. âˆ’X west: top north, left down. +Y north: top down, left west. âˆ’Y south: top up, left west. +Z sky: top north, left west. âˆ’Z ground: top north, left east.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/cube-faces.svg?raw=true)
 
 Compared with what you would see standing in the middle of the cube, every stored face is mirrored. If your six images are views from the centre (sky at the top for the four side views, north at the top for the sky and ground views), set these per face:
 
 | Face | What to change |
 |---|---|
-| +X east | rotate 90° clockwise, then mirror left-right |
-| −X west | rotate 90° clockwise, then flip top-bottom |
+| +X east | rotate 90Â° clockwise, then mirror left-right |
+| âˆ’X west | rotate 90Â° clockwise, then flip top-bottom |
 | +Y north | flip top-bottom |
-| −Y south | mirror left-right |
+| âˆ’Y south | mirror left-right |
 | +Z sky | mirror left-right |
-| −Z ground | mirror left-right |
+| âˆ’Z ground | mirror left-right |
 
-Both settings are six-entry lists in face order (+X, −X, +Y, −Y, +Z, −Z), on the cube's entry:
+Both settings are six-entry lists in face order (+X, âˆ’X, +Y, âˆ’Y, +Z, âˆ’Z), on the cube's entry:
 
 ```toml
 [files."textures/cubemaps/chrome_e"]
@@ -48,11 +48,11 @@ They work on every layout, six separate files included. Faces exported by a cube
 
 ### Inside the file
 
-![The file starts with a header, then +X with all its mips, then −X, +Y, −Y, +Z and −Z, each with all its mips.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/cube-dds-order.svg?raw=true)
+![The file starts with a header, then +X with all its mips, then âˆ’X, +Y, âˆ’Y, +Z and âˆ’Z, each with all its mips.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/cube-dds-order.svg?raw=true)
 
 Tessalith always writes:
 - all six faces;
-- every mip level down to 1×1, built across faces so no seams appear;
+- every mip level down to 1Ã—1, built across faces so no seams appear;
 - a UNORM format (BC1, BC3, BC7, RGBA8 or RGB8). An sRGB tag on a cube is refused.
 
 ### Colour
@@ -126,9 +126,9 @@ An `.hdr` or `.exr` face whose brightest value is above 1 and that has no `cubem
 A cube has no mips: `CUBE-NO-MIPS` warns when `mips.levels` is `none` or 1. A cube without mips sparkles and looks pixelated in game.
 
 `sdc inspect` and `sdc validate` flag these broken cube files (as `VAL-HEADER` in `validate`, each failing the file):
-- a cube wider than 1 pixel with only one mip (a 1×1 marker is not flagged);
+- a cube wider than 1 pixel with only one mip (a 1Ã—1 marker is not flagged);
 - a flat 2D texture whose name ends in `_e`, or that sits under `textures\cubemaps\` (a `textures` folder directly followed by `cubemaps`), where a cube is expected;
-- a 1×1 cube whose +Y isn't black (Community Shaders shows it as a nearly black static reflection);
+- a 1Ã—1 cube whose +Y isn't black (Community Shaders shows it as a nearly black static reflection);
 - a cube in an sRGB format.
 
 The second check fails a 2D `_e` or `cubemaps\` file (exit 4), because the game reads those files as cubes. <!-- D:FM22 -->

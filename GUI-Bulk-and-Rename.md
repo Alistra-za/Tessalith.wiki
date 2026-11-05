@@ -23,11 +23,11 @@ Textures and sets are never selected together. The column heading counts the sel
 
 With two or more textures selected, the centre shows their settings in one panel:
 
-- A row whose values differ reads *— mixed*. A row that applies to none of the selection and has no value reads *— not set*, greyed.
+- A row whose values differ reads *â€” mixed*. A row that applies to none of the selection and has no value reads *â€” not set*, greyed.
 - Picking a value writes it to every selected texture that can take it; rows you do not touch are never written.
 - A row that some textures cannot take (a field locked for them, or one that does not apply, such as *Normal handling* on a diffuse) says *applies to K of N*, with the reasons on hover.
 - After each change, a line reports how many textures were written and why any were skipped.
-- **↺** resets the field on all of them. A reset is not blocked by a lock.
+- **â†º** resets the field on all of them. A reset is not blocked by a lock.
 
 With two or more sets selected, a row of chips picks which of their maps to edit: *All*, *Diffuse*, *Normal _n*, *RMAOS* and so on. Each chip shows its count, plus *applies to K of N sets* when some sets have no map of that kind.
 
@@ -36,8 +36,8 @@ With two or more sets selected, a row of chips picks which of their maps to edit
 Right-clicking a selected tile or set keeps the selection; right-clicking another one selects it alone. The menu offers:
 
 - *Edit settings for N selected*.
-- *Copy settings from <texture> to N selected…*: a checklist of the active (last clicked) texture's own settings, all ticked. Untick what you want to keep. Textures only; to copy between sets, use *Select members of kind* first.
-- *Reset all settings for N selected…*: removes their `sdc.toml` entries after asking. Acknowledged warnings are kept. A texture filling a pinned slot is skipped, and the report says so.
+- *Copy settings from <texture> to N selectedâ€¦*: a checklist of the active (last clicked) texture's own settings, all ticked. Untick what you want to keep. Textures only; to copy between sets, use *Select members of kind* first.
+- *Reset all settings for N selectedâ€¦*: removes their `sdc.toml` entries after asking. Acknowledged warnings are kept. A texture filling a pinned slot is skipped, and the report says so.
 - For sets, *Select members of kind*, which turns the selection into those textures.
 - *Show in Explorer* (one texture selected): opens Explorer with the source file selected. It is greyed out, with the reason, when the file is gone.
 
@@ -83,15 +83,15 @@ The box works on path segments, the parts between two `/`:
 - A **double-click** selects the segment under the pointer. A **drag** that crosses a `/` selects whole segments; hold **Alt** to select single characters. **Ctrl+A** selects everything.
 - **Ctrl+Left / Ctrl+Right** jump to the previous segment's start or the next segment's end; with **Shift** they extend the selection.
 - A `/` takes two presses of **Backspace** (or **Delete**) to remove: the first highlights it and says "Backspace again to remove the folder separator". A held Backspace stops at a `/`.
-- **Ctrl+Up / Ctrl+Down** list the known names for the segment under the cursor. For a folder, the list shows the folders beside it; those that also hold the rest of the path are marked **✓** ("Has …" on hover) and come first. For the last segment, it shows the textures in that folder. **Up/Down** highlight a row, **Enter** or a click replaces only that segment, and **Esc** closes the list without changing anything. Picking a folder opens the next segment's list at once, with the old name highlighted when the new folder has it; when it doesn't, the closest names come first, nothing is highlighted, and the old name stays. With everything selected, Ctrl+Up/Down opens the ▾ list with every known path, not only those in the name's folder.
-- A name that is no known texture shows its last segment in amber, with "No known texture at …" on hover. You can still use it.
+- **Ctrl+Up / Ctrl+Down** list the known names for the segment under the cursor. For a folder, the list shows the folders beside it; those that also hold the rest of the path are marked **âœ“** ("Has â€¦" on hover) and come first. For the last segment, it shows the textures in that folder. **Up/Down** highlight a row, **Enter** or a click replaces only that segment, and **Esc** closes the list without changing anything. Picking a folder opens the next segment's list at once, with the old name highlighted when the new folder has it; when it doesn't, the closest names come first, nothing is highlighted, and the old name stays. With everything selected, Ctrl+Up/Down opens the â–¾ list with every known path, not only those in the name's folder.
+- A name that is no known texture shows its last segment in amber, with "No known texture at â€¦" on hover. You can still use it.
 
-The **▾** at the right lists the known paths under the folder before the last segment (never those under `textures\pbr\`, which are PGPatcher's outputs), with a filter box (all words must appear). Click one to use it. When that folder has none, use **Ctrl+Down** on a folder in the box, or **Ctrl+A** then **Ctrl+Down** for every path.
+The **â–¾** at the right lists the known paths under the folder before the last segment (never those under `textures\pbr\`, which are PGPatcher's outputs), with a filter box (all words must appear). Click one to use it. When that folder has none, use **Ctrl+Down** on a folder in the box, or **Ctrl+A** then **Ctrl+Down** for every path.
 
-On a TruePBR set in the 2D view, the **Match** box beside the name box picks the slot the ▾ list works on:
+On a TruePBR set in the 2D view, the **Match** box beside the name box picks the slot the â–¾ list works on:
 
-- **Match 1 · Diffuse** is the list above.
-- **Match 2 · Normal _n** to **Match 8 · Subsurface _s** (named as the set editor names the slot, with the key, `match2` and so on, on hover) list the textures the mod scan saw in that slot. A pick sets that slot's match in the PGPatcher JSON and renames nothing.
+- **Match 1 Â· Diffuse** is the list above.
+- **Match 2 Â· Normal _n** to **Match 8 Â· Subsurface _s** (named as the set editor names the slot, with the key, `match2` and so on, on hover) list the textures the mod scan saw in that slot. A pick sets that slot's match in the PGPatcher JSON and renames nothing.
 - Tick **All slots** in the list to see every known texture; a pick still goes to the selected match.
 
 The box starts at the set's lowest unused match (Match 2 for a set whose only match is its own diffuse), or at the one you last chose for that set (`gui.toml` keeps it per project and set), and never moves by itself.

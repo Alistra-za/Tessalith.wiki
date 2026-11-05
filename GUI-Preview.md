@@ -4,7 +4,7 @@ The expanded view of one texture: its source beside the encode Export would writ
 
 ## The 2D preview
 
-Double-click a tile (or a set member), or select it and press **Enter** or **Space**, to expand it into a preview with a Source side and an Encoded side. **Esc** or a double-click in a viewport collapses it again. The preview keys are listed in [Keyboard](GUI-Keyboard#keyboard): **[** and **]** step through the textures in the Textures column's order, **1** to **6** pick the channel buttons, **PageUp** and **PageDown** step through the mips, **L** toggles the lens and **T** the 3×3 tiling.
+Double-click a tile (or a set member), or select it and press **Enter** or **Space**, to expand it into a preview with a Source side and an Encoded side. **Esc** or a double-click in a viewport collapses it again. The preview keys are listed in [Keyboard](GUI-Keyboard#keyboard): **[** and **]** step through the textures in the Textures column's order, **1** to **6** pick the channel buttons, **PageUp** and **PageDown** step through the mips, **L** toggles the lens and **T** the 3Ã—3 tiling.
 
 ![The preview of an encoded texture.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Preview/preview-encoded.png?raw=true)
 
@@ -18,12 +18,12 @@ Double-click a tile (or a set member), or select it and press **Enter** or **Spa
 
 ## Toolbar
 
-Three labelled clusters in one wrapping flow, with only **✕ Close** pinned to the right:
+Three labelled clusters in one wrapping flow, with only **âœ• Close** pinned to the right:
 
 | Cluster | Controls |
 |---|---|
 | **Channels** | RGBA, R, G, B, A and the alpha mask. |
-| **View** | A *Heatmap* of the difference to the source, *Lens*, *Tile 3×3*, the *UV coverage* overlay ([Artist checks](GUI-Artist-Checks#preview-overlay)), *Fit*, *1:1*, and the exposure slider for HDR formats. |
+| **View** | A *Heatmap* of the difference to the source, *Lens*, *Tile 3Ã—3*, the *UV coverage* overlay ([Artist checks](GUI-Artist-Checks#preview-overlay)), *Fit*, *1:1*, and the exposure slider for HDR formats. |
 | **Encode** | *Live encode* and **Encode now**. |
 
 After them come the sRGB / UNORM display and the mip slider. Both panes show the values the file stores, so a source and its encode look alike under either display. HDR formats are tone-mapped for display (`x / (1 + x)` per colour channel, then sRGB), and so are the tiles of stored HDR files.
@@ -34,17 +34,17 @@ Scroll zooms and dragging pans. Readouts under the viewports show the PSNR, alph
 
 ## Readouts and tools
 
-- **Texel readout.** Point at the picture, and the strip under the viewports shows the texel under the cursor: its coordinates at the mip on show, the source and the encoded RGBA as 0–255 and as floats, and the difference per channel with its largest (the channel the heatmap measures).
+- **Texel readout.** Point at the picture, and the strip under the viewports shows the texel under the cursor: its coordinates at the mip on show, the source and the encoded RGBA as 0â€“255 and as floats, and the difference per channel with its largest (the channel the heatmap measures).
   - The numbers are the stored values. The first line says how the view reads them (sRGB-encoded, or linear under UNORM; HDR formats show floats only).
   - A channel button narrows the readout to that channel.
   - For a normal map it also shows both normals as vectors, the encoded one's length and the angle between them in degrees.
-  - A side the preview does not hold (no encode yet, a DDS input's source, a mip above the limit) shows "—". Both sides read the same texel.
-- **Lens** (**L**): a circle 160 points across that follows the cursor and magnifies the view 8× with no smoothing, centred on the texel under the cursor, with a crosshair. It shows in both viewports.
-- **Tile 3×3** (**T**): the picture repeats three by three, to check the seams. Zoom, pan and the readout work on the tiled view; *Fit* fits all nine copies.
-- **Exposure.** For HDR formats (BC6H, RGBA16F) a slider from −8 to +8 EV scales the values by 2^EV before the tone map. It starts at 0 for every texture.
+  - A side the preview does not hold (no encode yet, a DDS input's source, a mip above the limit) shows "â€”". Both sides read the same texel.
+- **Lens** (**L**): a circle 160 points across that follows the cursor and magnifies the view 8Ã— with no smoothing, centred on the texel under the cursor, with a crosshair. It shows in both viewports.
+- **Tile 3Ã—3** (**T**): the picture repeats three by three, to check the seams. Zoom, pan and the readout work on the tiled view; *Fit* fits all nine copies.
+- **Exposure.** For HDR formats (BC6H, RGBA16F) a slider from âˆ’8 to +8 EV scales the values by 2^EV before the tone map. It starts at 0 for every texture.
 - **Heatmap legend.** With the heatmap on, a colour bar under the viewports shows the scale from 0 to the *full scale* (the difference drawn white). A slider sets it from 0.005 to 0.5 (0.1 by default, about 25 codes of 255).
   - The heatmap is made in the background; after a full-scale change the previous one stays on show until the new one lands.
-  - After a mip change the plain image shows instead, because a heatmap of another mip does not fit. The legend label reads "updating…", greyed, until the current heatmap is ready.
+  - After a mip change the plain image shows instead, because a heatmap of another mip does not fit. The legend label reads "updatingâ€¦", greyed, until the current heatmap is ready.
 
 ## Width and the settings strip
 

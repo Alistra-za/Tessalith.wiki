@@ -4,7 +4,7 @@ The panel along the bottom of the window, its tabs, and the short notices (toast
 
 ## The bottom panel
 
-A panel runs along the bottom of the window in both views, full width. Collapsed it is one strip of tab buttons; click a tab to open the panel on it, and click the tab that is showing (or the **▼** at the right, *Collapse the panel*) to collapse it. Drag its top edge to resize.
+A panel runs along the bottom of the window in both views, full width. Collapsed it is one strip of tab buttons; click a tab to open the panel on it, and click the tab that is showing (or the **â–¼** at the right, *Collapse the panel*) to collapse it. Drag its top edge to resize.
 
 | Tab | What it holds |
 |---|---|
@@ -27,7 +27,7 @@ Every note that shows in the status line (the encoding-follows-type note, *Expor
 
 Routine results show as **toasts**: short notices at the bottom right that block nothing, just above the bottom panel when it is open.
 
-- *Saved*, *Export finished: N written, M skipped, K failed*, *Scan finished: …*, *Copied 3D view*, *Picker result ignored* and the *Undid / Redid* note each appear as one.
+- *Saved*, *Export finished: N written, M skipped, K failed*, *Scan finished: â€¦*, *Copied 3D view*, *Picker result ignored* and the *Undid / Redid* note each appear as one.
 - A toast shows for 4 seconds (8 for a warning), or while the pointer is over it.
 - At most 3 are on screen; the rest wait. A newer notice of the same kind replaces the one still waiting.
 

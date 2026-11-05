@@ -13,12 +13,12 @@ A set whose files are all DDS inputs Tessalith does not re-encode (a released mo
 A card's first row has:
 
 - the set's **position number**: its place in the full order, 1 to N (a filter never renumbers it);
-- the **≡** reorder handle;
+- the **â‰¡** reorder handle;
 - the set's name;
-- a status **pill**: a dot plus what the set is ("vanilla", "PBR → JSON", "PBR Landscape" or "skin"). The dot is red when the set blocks export, amber when it is not ready, green when it is ready. Every set has one, including a set you created that has no key yet;
-- at the right, "⚠ n" when the set has problems. It opens the set's problems.
+- a status **pill**: a dot plus what the set is ("vanilla", "PBR â†’ JSON", "PBR Landscape" or "skin"). The dot is red when the set blocks export, amber when it is not ready, green when it is ready. Every set has one, including a set you created that has no key yet;
+- at the right, "âš  n" when the set has problems. It opens the set's problems.
 
-Hover the pill for the long text: what the set writes ("PBR Landscape → CS + PGPatcher JSON", "→ CS JSON", "→ PGPatcher JSON (no CS records yet)", "PBR Landscape (no JSON yet)"), a file with no match, a blocking problem, and the recipe status (run, conflict, disabled, failed) of each packed output.
+Hover the pill for the long text: what the set writes ("PBR Landscape â†’ CS + PGPatcher JSON", "â†’ CS JSON", "â†’ PGPatcher JSON (no CS records yet)", "PBR Landscape (no JSON yet)"), a file with no match, a blocking problem, and the recipe status (run, conflict, disabled, failed) of each packed output.
 
 The **shader** combo under the first row takes the card's whole width. Under it is one **slot chip** per slot of the shader, lettered by the slot's suffix (D, N, RMAOS, P, G, SK, CNR, F, S):
 
@@ -31,7 +31,7 @@ The **shader** combo under the first row takes the card's whole width. Under it 
 
 Right-click a **?** chip for **Remove from set**: it takes that line (an `add`/`remove` path or a borrow) out of `sdc-project.toml` as one undo step. When none of the set's files is left it offers **Delete set** instead. Each such line is also a row in Problems with the same button. A member's own chip has **Remove from set** in its menu too; a borrowed chip uses the slot's **Clear**. While `sdc-project.toml` is read-only they are off, and their hover says why.
 
-Members in no slot follow as plain thumbnails. The open set's card is highlighted. When the column is too narrow to leave the name at least 80 points beside the pill and the "⚠ n" and "ⓘ n" buttons, those move to a second row under the name, so the name is never shown as "…". The "Drop here to start a new set" hint wraps instead of being cut.
+Members in no slot follow as plain thumbnails. The open set's card is highlighted. When the column is too narrow to leave the name at least 80 points beside the pill and the "âš  n" and "â“˜ n" buttons, those move to a second row under the name, so the name is never shown as "â€¦". The "Drop here to start a new set" hint wraps instead of being cut.
 
 The column lays out only the cards on screen, so it stays smooth with hundreds of sets. Tab and a screen reader still reach every card: one scrolled out of view is a stop named "Set {name}, position n of N", and Tab to it scrolls it into view. A context menu or shader list open on a card closes when the card scrolls away, and the scroll bar's thumb changes length as card heights are learned.
 
@@ -41,13 +41,13 @@ Under the heading:
 
 - a *Search sets* box. It matches the set's id or its label (folded like set ids), never its key;
 - the pills *Not ready n*, *Ready n* and *No JSON n*. *Not ready* is every set that is not ready, so Not ready and Ready together count every set. *No JSON* is a set that writes no JSON;
-- **Filter ▾**, which lists *Any* and the shaders. It reads **Filter (1) ▾** while one is chosen.
+- **Filter â–¾**, which lists *Any* and the shaders. It reads **Filter (1) â–¾** while one is chosen.
 
 The filters combine. A filter only hides: the open set and a multi-selection stay selected, the editor and the bulk panel stay, and the heading says "2 selected (1 hidden by filter)".
 
 - **Go to set** from the Problems tab on a hidden set selects it and leaves the filter on. A line under the filter then says "{id} is hidden by the Sets filter", with a **Clear filter** button.
 - When nothing matches, the column says "No sets match the filter (n hidden)" and offers **Clear filter**.
-- Dragging and **Move up** / **Move down** are off while any Sets filter is on: the handle and the two entries are greyed out ("Clear the filter to reorder sets, or use Move to…"). **Move to…** stays on, because it names the target number, and it counts a hidden set it passes.
+- Dragging and **Move up** / **Move down** are off while any Sets filter is on: the handle and the two entries are greyed out ("Clear the filter to reorder sets, or use Move toâ€¦"). **Move toâ€¦** stays on, because it names the target number, and it counts a hidden set it passes.
 - A set you create while a filter is on stays shown until the filter changes; the column says "1 new set shown".
 
 The pills and the shader are remembered in `gui.toml` with the window layout. The search text is not.
@@ -57,17 +57,17 @@ The pills and the shader are remembered in `gui.toml` with the window layout. Th
 - **Drag a texture** from the Textures column onto a set to move it there, or onto empty space to start a new set. Dropping onto a slot that already holds a texture asks **Replace** or **Cancel**. While you drag, a small thumbnail follows the pointer and the tile you took dims; tiles and member chips outline on hover, and more strongly while pressed.
 - **Drop a file from Explorer** on a slot row of the set editor to fill that slot, when the file is a texture of the open folder and its sub-type fits. Files are never copied.
 - **Share** lets a set borrow a texture from another set; **Duplicate** copies it into the set. Both ask before replacing a filled slot. A shared `_rmaos` is never variance-baked ([Variance bake](Texture-Packing#variance-bake)).
-- **Reorder** by dragging the **≡** handle, or with **Move up** / **Move down** in the set's menu. A drag reaches only the cards on screen: the wheel does not scroll during a drag, and the edge does not scroll by itself. For a long move use **Move to…** ([below](#move-to)).
-- **Right-click** a set for its menu: a **Rename** submenu, **Edit match…**, **Remove member**, **Delete set**, **Move up**, **Move down** and **Move to…**, plus share and duplicate. Right-clicking a member that fills a slot opens that [slot's menu](#slot-menus) instead.
-  - The **Rename** submenu has **Rename…** (the set's name), **Rename outputs…** (F2; the files the set writes) and **Rename inputs…** (read the source files under other names); see [Renaming](GUI-Bulk-and-Rename#renaming).
+- **Reorder** by dragging the **â‰¡** handle, or with **Move up** / **Move down** in the set's menu. A drag reaches only the cards on screen: the wheel does not scroll during a drag, and the edge does not scroll by itself. For a long move use **Move toâ€¦** ([below](#move-to)).
+- **Right-click** a set for its menu: a **Rename** submenu, **Edit matchâ€¦**, **Remove member**, **Delete set**, **Move up**, **Move down** and **Move toâ€¦**, plus share and duplicate. Right-clicking a member that fills a slot opens that [slot's menu](#slot-menus) instead.
+  - The **Rename** submenu has **Renameâ€¦** (the set's name), **Rename outputsâ€¦** (F2; the files the set writes) and **Rename inputsâ€¦** (read the source files under other names); see [Renaming](GUI-Bulk-and-Rename#renaming).
   - **Delete set** asks nothing. It is one undo step, and a toast "Deleted set name (N members)" has an **Undo** button, which works while nothing else was done since (otherwise use Undo in the header). The textures stay. Only a set you created can be deleted: an automatic set would regroup from the file names at once. A set whose files are all gone still shows, as missing, so you can delete its entry.
-- **Fill from names…** in a set's menu finds the textures in the set's folder that are named like its diffuse (or the set) plus a suffix the engine knows (`_n`, `_p`, `_g`, `_rmaos`, `_cnr`, `_s`, …, and exporter tails such as `_normal`) and are not in the set yet. A dialog lists each file with the slot it would fill, all ticked. A filled slot says "replaces <file>"; a pinned slot says "locked" and cannot be ticked. **Fill** (or **Enter**) moves the ticked files in as one undo step. **Esc** or **Cancel** closes it; a click outside does nothing.
+- **Fill from namesâ€¦** in a set's menu finds the textures in the set's folder that are named like its diffuse (or the set) plus a suffix the engine knows (`_n`, `_p`, `_g`, `_rmaos`, `_cnr`, `_s`, â€¦, and exporter tails such as `_normal`) and are not in the set yet. A dialog lists each file with the slot it would fill, all ticked. A filled slot says "replaces <file>"; a pinned slot says "locked" and cannot be ticked. **Fill** (or **Enter**) moves the ticked files in as one undo step. **Esc** or **Cancel** closes it; a click outside does nothing.
 
 ![A set card's right-click menu.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Sets-Column/set-card-menu.png?raw=true)
 
 ### Move to
 
-**Move to…** in the set's right-click menu opens a dialog with a box ("Number or name"):
+**Move toâ€¦** in the set's right-click menu opens a dialog with a box ("Number or name"):
 
 - Type a position, and the list shows that one set. Type text, and it lists the sets whose name or label holds it, in order.
 - Up and Down move the highlight. Enter or a click moves the set to the highlighted row's place; moving down takes the target's place, and the target shifts up one. Esc or **Cancel** closes.
@@ -88,7 +88,7 @@ Right-clicking a slot row in the set editor, or a member chip on a card, opens a
   - Pinning the Diffuse slot of an Advanced Skin set also stops the automatic Advanced Skin reading: the diffuse, and packing, read as they would without that shader, unless its sub-type is already written as `skin_albedo`.
   - Pinning or unpinning re-plans, so the cards update. The pin is saved in `sdc-project.toml` and is never written to the PGPatcher JSON.
 - *Keep the original texture* / *Let PGPatcher replace the texture* (hover: "PGPatcher lock: lock_<slot> in the JSON"), on a set that writes a PGPatcher entry (a TruePBR set under Community Shaders). It turns the slot's PGPatcher lock key on or off (`lock_diffuse`, `lock_normal`, `lock_emissive`, `lock_parallax`, `lock_rmaos`, `lock_cnr`, `lock_subsurface`), the same key as in the Texture locks group, as one undo step. PGPatcher then leaves the mesh's own texture in that slot.
-  - The card shows a grey padlock over the dimmed thumbnail, captioned *kept by PGPatcher*. Its hover says "Kept by PGPatcher (lock_<slot>): the mesh's original texture is used here" and, with a mod scan, lists the textures the set's meshes have in that slot ("…" until it is read). The member thumbnail shows a small grey padlock.
+  - The card shows a grey padlock over the dimmed thumbnail, captioned *kept by PGPatcher*. Its hover says "Kept by PGPatcher (lock_<slot>): the mesh's original texture is used here" and, with a mod scan, lists the textures the set's meshes have in that slot ("â€¦" until it is read). The member thumbnail shows a small grey padlock.
   - On a set that writes no PGPatcher entry, a stored lock key shows "lock stored, not written (no PGPatcher entry)".
   - The file is still exported, and Tessalith stops writing its own path for that slot. A slot command (`slotN`) on the same slot still wins in PGPatcher, so a warning says "slotN overrides the lock (PGPatcher applies slotN last)".
   - The cubemap is not offered: PGPatcher's `lock_cubemap` clears that slot (the Texture locks group calls it *Clear cubemap*).

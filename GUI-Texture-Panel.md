@@ -10,7 +10,7 @@ The settings of the selected texture, in groups: Type, Colour, Alpha, Mipmaps, C
 
 | Row | Choices |
 |---|---|
-| Sub-type | Grouped as PBR (Community Shaders), Advanced skin (Community Shaders), Colour maps, Normal maps, Grayscale maps, Packed and data, HDR maps, Other. Only sub-types the current Mode allows are offered, plus the texture's current sub-type. The list opens under the field with a search box and the suggested type on top, the same picker as the Problems tab's **Set type…**. |
+| Sub-type | Grouped as PBR (Community Shaders), Advanced skin (Community Shaders), Colour maps, Normal maps, Grayscale maps, Packed and data, HDR maps, Other. Only sub-types the current Mode allows are offered, plus the texture's current sub-type. The list opens under the field with a search box and the suggested type on top, the same picker as the Problems tab's **Set typeâ€¦**. |
 | Content | sRGB-encoded colour, or Linear data. |
 | DDS tag | _SRGB or UNORM (linear), limited to what the format and Mode allow. |
 | Alpha | The alpha policy ([values](Project-Config-Fields#alpha)). |
@@ -18,11 +18,11 @@ The settings of the selected texture, in groups: Type, Colour, Alpha, Mipmaps, C
 | Coverage, 1-bit alpha, Exact opaque alpha | Auto / On / Off; on or off (BC1 only, [BC1 alpha](Texture-Types#alpha-policies)); on or off. |
 | Normal handling, Normal base level | Renormalise or Renormalise and bake; Renormalise to unit length or Keep as authored. |
 | Mipmaps: Levels, Filter, Edge | Full chain or None (base level only); Box, Tent, Mitchell, Kaiser; Wrap or Clamp. |
-| Format, Effort, BC7 weighting, Perceptual | The block formats plus RGBA8, RGB8, R8, RG8 and (under `cs`) RGBA16F; bc7e effort; Linear, Perceptual, Alpha ×2, ×8 or ×16; on or off (BC1 and BC3 only, [`encoder.perceptual`](Project-Config-Fields#encoder)). |
+| Format, Effort, BC7 weighting, Perceptual | The block formats plus RGBA8, RGB8, R8, RG8 and (under `cs`) RGBA16F; bc7e effort; Linear, Perceptual, Alpha Ã—2, Ã—8 or Ã—16; on or off (BC1 and BC3 only, [`encoder.perceptual`](Project-Config-Fields#encoder)). |
 
 Options a texture cannot use are greyed out, with the reason on hover.
 
-**Output size.** The settings start with a line such as *Output: BC7 · 2048×2048 · 12 mips · 5.3 MiB ≈ VRAM*: the format, the size after any resize, the mip count and the bytes of the whole chain (hover for the exact bytes, the header and the file size). The status line and the bulk panel add *≈ VRAM: selection … · folder …*, the total over the selected textures and over every texture that is, or will be once decided, written. A source whose size cannot be read cheaply (a PSD) has no estimate and counts as "unsized", as does a texture whose size is still being read. A failed size read is tried again once, at the next plan; after that the file stays unsized for the session, and the Messages log says so.
+**Output size.** The settings start with a line such as *Output: BC7 Â· 2048Ã—2048 Â· 12 mips Â· 5.3 MiB â‰ˆ VRAM*: the format, the size after any resize, the mip count and the bytes of the whole chain (hover for the exact bytes, the header and the file size). The status line and the bulk panel add *â‰ˆ VRAM: selection â€¦ Â· folder â€¦*, the total over the selected textures and over every texture that is, or will be once decided, written. A source whose size cannot be read cheaply (a PSD) has no estimate and counts as "unsized", as does a texture whose size is still being read. A failed size read is tried again once, at the next plan; after that the file stays unsized for the session, and the Messages log says so.
 
 **Compression.** For an emissive it shows the `FMT-HDR-SOURCE` reason (why it is BC6H or BC7 sRGB). Effort is locked for the uncompressed formats.
 
@@ -34,7 +34,7 @@ Options a texture cannot use are greyed out, with the reason on hover.
 
 - Ticked, the `_m` alpha is kept as the parallax height. Unticked, the alpha is written as 0 at every mip: complex material stays on and parallax is off.
 - It starts ticked when the source alpha varies, and unticked when the alpha is constant (solid 255, mid grey, 0) or missing.
-- A source without an alpha channel cannot turn it on; the box is greyed out, with the reason on hover. **↺** clears a value set on the texture itself.
+- A source without an alpha channel cannot turn it on; the box is greyed out, with the reason on hover. **â†º** clears a value set on the texture itself.
 - The row is hidden when the alpha is removed (the `_m` alpha is then 255).
 - The same box is under the slot rows in the set editor, on the `_m`'s entry, and the bulk panel lists it for a selection of complex `_m` textures.
 
@@ -44,7 +44,7 @@ Options a texture cannot use are greyed out, with the reason on hover.
 
 - When the meshes decided the texture's alpha meaning, the meshes whose alpha property gave that answer are marked **decided alpha** (for blend, every blending mesh; for cutout, the meshes testing at the threshold used).
 - The list is read in the background, starts once the selection has stayed on the texture for 150 ms, shows 200 meshes then "and N more", and is read again after a scan. A failed read shows its error in the list.
-- **Show in Meshes**, under the list, switches to the Meshes view on **Any mod** with the search and chips cleared and a **Uses <texture> ✕** chip. The chip's **✕** clears it, and the selected mesh stays selected.
+- **Show in Meshes**, under the list, switches to the Meshes view on **Any mod** with the search and chips cleared and a **Uses <texture> âœ•** chip. The chip's **âœ•** clears it, and the selected mesh stays selected.
 
 ### BC7 weighting against BC3
 
@@ -54,13 +54,13 @@ Options a texture cannot use are greyed out, with the reason on hover.
 |---|---|---|
 | **Linear** (the default) | Every channel weighs the same. | Clears `encoder.perceptual` and `encoder.bc7_weights`; over an inherited value from `sdc.toml` or a rule, writes `perceptual = false` and `bc7_weights = "linear"`. |
 | **Perceptual** | bc7e's own weights. Greyed out on anything but colour without data alpha. | `perceptual = true` |
-| **Alpha ×2**, **Alpha ×8**, **Alpha ×16** | Alpha error counts 2, 8 or 16 times. ×8 is an alternative to BC3 for delicate alpha; ×16 suits a `_n` with specular in alpha. | `bc7_weights` (and `perceptual = false` over an inherited perceptual) |
+| **Alpha Ã—2**, **Alpha Ã—8**, **Alpha Ã—16** | Alpha error counts 2, 8 or 16 times. Ã—8 is an alternative to BC3 for delicate alpha; Ã—16 suits a `_n` with specular in alpha. | `bc7_weights` (and `perceptual = false` over an inherited perceptual) |
 
 One pick is enough even when the texture's own value hid an inherited one: once the plan shows what was underneath, the override is written in the same undo step. The reset clears both keys. Changing the format away from BC7 drops the texture's own weighting. In the Advanced drawer the row is greyed out, with the same reasons, where the panel hides it. The bulk editor has the same row: Perceptual skips the textures it is locked for, and *Copy settings* carries a Perceptual pick.
 
-![Grouped bar chart of mean RGB and alpha PSNR for BC3 and the BC7 weightings on three texture classes. On colour with smooth alpha, Alpha ×8 gives 51.40 dB alpha against 47.24 for BC3 and keeps 46.60 dB RGB against 41.00. On a normal map or packed rmaos with specular in alpha, BC3 keeps the highest alpha, and BC7 alpha rises with the weight.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/bc7-alpha-weights.svg?raw=true)
+![Grouped bar chart of mean RGB and alpha PSNR for BC3 and the BC7 weightings on three texture classes. On colour with smooth alpha, Alpha Ã—8 gives 51.40 dB alpha against 47.24 for BC3 and keeps 46.60 dB RGB against 41.00. On a normal map or packed rmaos with specular in alpha, BC3 keeps the highest alpha, and BC7 alpha rises with the weight.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/bc7-alpha-weights.svg?raw=true)
 
-For colour with smooth alpha, Alpha ×8 beats BC3 on alpha and keeps 5.6 dB more RGB. For specular in the alpha of a normal map or an `_rmaos`, BC3 still has the highest alpha; BC7 closes the gap as the weight rises, and keeps the better RGB or normals. The "w4" row was measured but is not a dropdown option. Full results: [BC7 alpha weights](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/bc7e-tuning.md#bc7-alpha-weights-against-bc3-2026-10-21).
+For colour with smooth alpha, Alpha Ã—8 beats BC3 on alpha and keeps 5.6 dB more RGB. For specular in the alpha of a normal map or an `_rmaos`, BC3 still has the highest alpha; BC7 closes the gap as the weight rises, and keeps the better RGB or normals. The "w4" row was measured but is not a dropdown option. Full results: [BC7 alpha weights](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/bc7e-tuning.md#bc7-alpha-weights-against-bc3-2026-10-21).
 
 ## Deciding
 
@@ -71,7 +71,7 @@ A texture that still needs an answer has an **amber border**: a Medium or Low su
 | Question | Controls |
 |---|---|
 | What kind of texture is this? | A sub-type dropdown and **Confirm**. |
-| What does the alpha channel mean? | One line, "Alpha: Cutout (proposed) — confirm", and an **Alpha type** dropdown already set to the proposed type. Pick the type you want, or pick the shown one to confirm it. <!-- D:FM35 --> |
+| What does the alpha channel mean? | One line, "Alpha: Cutout (proposed) â€” confirm", and an **Alpha type** dropdown already set to the proposed type. Pick the type you want, or pick the shown one to confirm it. <!-- D:FM35 --> |
 | An info line "IN-GREEN-UNSTATED" on a plain `_normal` | The map is converted as DirectX. Press *Treat as OpenGL (flip green)* if it is an OpenGL map; an OpenGL file then shows *Green: OpenGL (flipped)* with a *Treat as DirectX* button that undoes it. |
 | A blocking warning | **Acknowledge for this texture**. |
 
@@ -94,7 +94,7 @@ The Alpha row then reads *from the meshes that use this texture*. A texture with
 
 Any field in the centre column can be changed. The change goes into `sdc.toml` as a `[files."<path>"]` entry, keyed by the file's path relative to the folder holding `sdc.toml`. Packed outputs are keyed without an extension, for example `landscape/rock01_rmaos`.
 
-**After an edit** the folder is planned in two steps: a quick plan of the sets the edit touches shows the change, then the whole plan lands behind it. Until the quick plan lands, the centre column's edit controls and the fix buttons in Problems and Review are greyed out ("Wait for the plan to finish"). These wait for the whole plan instead: set edits, the preset, the Mode, settings, per-file changes that move files between sets or change a set's outputs (a helper role, a PBR member's sub-type, a packing recipe, re-encoding a DDS), and any edit made before such an edit's whole plan has landed. <!-- D:FL6 --> Export blocks come from the whole plan, so their fix buttons stay greyed ("Being rechecked") until it lands. While it runs, the status line reads "· planning…" after the counts, and **Export** waits for it, then checks again ([Review and export](GUI-Review-and-Export#review)).
+**After an edit** the folder is planned in two steps: a quick plan of the sets the edit touches shows the change, then the whole plan lands behind it. Until the quick plan lands, the centre column's edit controls and the fix buttons in Problems and Review are greyed out ("Wait for the plan to finish"). These wait for the whole plan instead: set edits, the preset, the Mode, settings, per-file changes that move files between sets or change a set's outputs (a helper role, a PBR member's sub-type, a packing recipe, re-encoding a DDS), and any edit made before such an edit's whole plan has landed. <!-- D:FL6 --> Export blocks come from the whole plan, so their fix buttons stay greyed ("Being rechecked") until it lands. While it runs, the status line reads "Â· planningâ€¦" after the counts, and **Export** waits for it, then checks again ([Review and export](GUI-Review-and-Export#review)).
 
 The GUI writes only `target`, `preset`, the `[files.*]` tables and `[inputs.*]` aliases. Comments, ordering, rules and every other table in your `sdc.toml` stay byte for byte as they were. Per-texture `[files]` entries sit above preset and config rules and analysis, and below any `--set` on the command line, so `sdc convert <folder>` honours them ([Project config](Project-Config#files)).
 

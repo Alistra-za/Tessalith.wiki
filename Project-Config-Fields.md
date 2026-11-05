@@ -2,13 +2,13 @@
 
 Every `sdc.toml` field with its values, default and meaning. A lookup page: how settings layer, rules and `[files]` are on [Project config](Project-Config).
 
-Every field can be set in `[defaults]`, `[subtypes.<id>]`, a rule's `overrides`, a `[files]` entry, or with `--set`. Defaults are the built-in base preset's; a sub-type or preset may change them, as noted.
+Every field can be set in `[defaults]`, `[subtypes.<id>]`, a rule's `overrides`, a `[files]` entry, or with `--set`, except `subtype`, `target`, `category` and `resize_reference` (see `subtype` below). Defaults are the built-in base preset's; a sub-type or preset may change them, as noted.
 
 ## Type and colour
 
 | Field | Values | Default | Notes |
 |---|---|---|---|
-| `subtype` | a sub-type id | from the file name | Refused in a `subtype:` scoped `--set`. In `[defaults]` and `[subtypes]` it is accepted but has no effect. |
+| `subtype` | a sub-type id | from the file name | Refused in a `subtype:` scoped `--set`. In `[defaults]` and `[subtypes]` it is a load error, as are `target`, `category` and `resize_reference` there. |
 | `color.content` | `srgb`, `linear` | `linear`; `srgb` for colour sub-types | What the pixels mean. Affects mip filtering. On a `cubemap` it stays `srgb` but means the game's `pow(c, 1.6)` curve, not the sRGB curve. |
 | `color.tag` | `srgb`, `unorm`, `n/a` | `unorm`; `srgb` for PBR colour under `cs`; `n/a` for HDR | The DDS format's `_SRGB` flag. `n/a` for BC6H and RGBA16F. See [Presets and targets](Presets-and-Targets#srgb-tagging). |
 
@@ -60,8 +60,8 @@ Every texture with mips is written at a power-of-two size, before `resize` appli
 
 | Field | Values | Default | Notes |
 |---|---|---|---|
-| `encoder.effort` | `ultrafast`, `veryfast`, `fast`, `basic`, `veryslow`, `slowest`, `max` | `veryslow` | bc7e quality level. `max` is the patch-0002 level from the [bc7e tuning study](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/bc7e-tuning.md), at 2.7 to 2.9× the time of `veryslow`. For BC6H, `ultrafast` and `veryfast` map to veryfast and `veryslow` to veryslow; `slowest` and `max` both use a peak-preserving veryslow that keeps small, very bright highlights (a sun) near their source brightness. A BC6H texture with no effort set anywhere but the built-in defaults uses `slowest`; set `veryslow` for the plain mode. <!-- D:FM43 --> |
-| `encoder.perceptual` | `true`, `false` | `false` | Perceptual error metric for BC1, BC3 and BC7: BC7 uses bc7e's own weights; BC1 and BC3's colour block weight red, green and blue error by Rec.709 luma (54, 183, 19 of 256), which keeps luma detail at some cost in colour (on 93 real textures about +0.7 dB luma PSNR and −0.3 dB RGB PSNR, [measurements](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/encoder-benchmark.md#luma-weighted-bc1-error-2026-10-31)). Other formats ignore it. Allowed only on colour sub-types whose alpha policy is not `data`; anywhere else it is an error (`FMT-PERCEPTUAL-DATA`). `vanilla-quality` turns it on for `diffuse` and `glow` (BC1, BC3 and BC7; it drops out where the alpha is `data`), and `vanilla-compact` also for its BC1 colour maps. <!-- D:FM43 --> |
+| `encoder.effort` | `ultrafast`, `veryfast`, `fast`, `basic`, `veryslow`, `slowest`, `max` | `veryslow` | bc7e quality level. `max` is the patch-0002 level from the [bc7e tuning study](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/bc7e-tuning.md), at 2.7 to 2.9Ã— the time of `veryslow`. For BC6H, `ultrafast` and `veryfast` map to veryfast and `veryslow` to veryslow; `slowest` and `max` both use a peak-preserving veryslow that keeps small, very bright highlights (a sun) near their source brightness. A BC6H texture with no effort set anywhere but the built-in defaults uses `slowest`; set `veryslow` for the plain mode. <!-- D:FM43 --> |
+| `encoder.perceptual` | `true`, `false` | `false` | Perceptual error metric for BC1, BC3 and BC7: BC7 uses bc7e's own weights; BC1 and BC3's colour block weight red, green and blue error by Rec.709 luma (54, 183, 19 of 256), which keeps luma detail at some cost in colour (on 93 real textures about +0.7 dB luma PSNR and âˆ’0.3 dB RGB PSNR, [measurements](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/encoder-benchmark.md#luma-weighted-bc1-error-2026-10-31)). Other formats ignore it. Allowed only on colour sub-types whose alpha policy is not `data`; anywhere else it is an error (`FMT-PERCEPTUAL-DATA`). `vanilla-quality` turns it on for `diffuse` and `glow` (BC1, BC3 and BC7; it drops out where the alpha is `data`), and `vanilla-compact` also for its BC1 colour maps. <!-- D:FM43 --> |
 | `encoder.bc7_weights` | `linear`, `alpha2`, `alpha8`, `alpha16` | unset | BC7 linear error weights for bc7e (R, G, B, A): `linear` 1,1,1,1, the same encode as unset (use it to override an inherited weighting for one file); `alpha2` 1,1,1,2; `alpha8` 1,1,1,8 (an alternative to BC3 for delicate alpha); `alpha16` 1,1,1,16 (a `_n` with specular in alpha). Unset encodes as `linear` and is not written to profiles or manifests. `encoder.perceptual = true` wins over it. On another format, or with perceptual on, it has no effect and raises `ENC-WEIGHTS-IGNORED`. The GUI's *BC7 weighting* row edits both fields. |
 | `encoder.bc1_alpha` | `true`, `false` | `false` | BC1 with 1-bit alpha for `cutout`, `blend` and `cutout_blend` ([BC1 alpha](Texture-Types#alpha-policies)). Ignored by other formats. |
 | `encoder.bc45_search_radius` | `default`, `max`, `fast` | `default` | BC4/BC5 endpoint search. `max` searches a radius of 10, `fast` a radius of 4. |
@@ -109,21 +109,21 @@ These apply to the `cubemap` sub-type (`_e` files and files under a `cubemaps` f
 | `cubemap.style` | `vanilla_metal`, `room`, `eye`, `hd` | unset | Fills the keys below that nothing else set: `vanilla_metal` 32 px, BC1, blur 0.6, saturation 0.8; `room` 128 px, BC1, blur 0.35; `eye` 256 px, BC7, blur 0.35; `hd` 512 px, BC7, blur 0.1. |
 | `cubemap.layout` | `faces`, `hcross`, `vcross`, `hstrip`, `vstrip`, `equirect`, `mirror_ball`, `angular`, `photo` | from the image shape | How each layout is detected: [Cubemap sources](Cubemap-Sources#ways-to-make-one). `faces` is six separate files. A cube DDS must leave it unset. |
 | `cubemap.face_size` | a power of two, 4 to 4096 | one source cell rounded to a power of two, at most 4096 | Face edge in pixels ([source cell per layout](Cubemap-Sources#face-size)). |
-| `cubemap.yaw` | −360 to 360 | 0 | Turns the cube about world up, in degrees. Positive is clockwise seen from above, the way Skyrim headings turn: 90 moves east to south. |
+| `cubemap.yaw` | âˆ’360 to 360 | 0 | Turns the cube about world up, in degrees. Positive is clockwise seen from above, the way Skyrim headings turn: 90 moves east to south. |
 | `cubemap.mirror` | `true`, `false` | `false` | Swaps world east and west. |
-| `cubemap.face_rotate` | six of 0, 90, 180, 270 | `[0, 0, 0, 0, 0, 0]` | Clockwise turn per face, in the order +X, −X, +Y, −Y, +Z, −Z. Applied before the flip. Works on every layout. |
+| `cubemap.face_rotate` | six of 0, 90, 180, 270 | `[0, 0, 0, 0, 0, 0]` | Clockwise turn per face, in the order +X, âˆ’X, +Y, âˆ’Y, +Z, âˆ’Z. Applied before the flip. Works on every layout. |
 | `cubemap.face_flip` | six of `"none"`, `"h"`, `"v"` | all `"none"` | `h` mirrors left-right, `v` flips top-bottom. |
-| `cubemap.vcross_negz_rotate` | `true`, `false` | `true` | Turn a vertical cross's bottom cell (−Z) by 180°. Other layouts ignore it. |
+| `cubemap.vcross_negz_rotate` | `true`, `false` | `true` | Turn a vertical cross's bottom cell (âˆ’Z) by 180Â°. Other layouts ignore it. |
 | `cubemap.blur` | 0 to 1 | none (0), the style's, or 0.6 for `photo` | Cone blur across the faces. A `photo` layout blurs at 0.6 unless you set this. |
-| `cubemap.exposure` | −10 to 10 | 0 | Stops, in linear light. 1 doubles the light. |
-| `cubemap.brightness` | −1 to 1 | 0 | Added to each channel, on the game curve. |
-| `cubemap.contrast` | −1 to 1 | 0 | Scales around mid-grey by (1 + contrast), on the game curve. |
+| `cubemap.exposure` | âˆ’10 to 10 | 0 | Stops, in linear light. 1 doubles the light. |
+| `cubemap.brightness` | âˆ’1 to 1 | 0 | Added to each channel, on the game curve. |
+| `cubemap.contrast` | âˆ’1 to 1 | 0 | Scales around mid-grey by (1 + contrast), on the game curve. |
 | `cubemap.midtones` | 0.1 to 10 | 1 | A power curve on the game curve: above 1 brightens the mid-tones, below 1 darkens them, 1 is off. |
 | `cubemap.saturation` | 0 to 2 | 1 | 0 is grey. |
 | `cubemap.tint` | `[R, G, B]`, each 0 to 255 | unset | Each channel is multiplied by its value / 255, on the game curve (255, 255, 255 changes nothing). |
 | `cubemap.highlight_clamp` | 1 or more | unset | Soft-compresses brightness so that this linear level becomes full white; lower values are also pulled down a little, and hue is kept. For HDR sources. |
 | `cubemap.ground_fill` | `"gradient"` or `[R, G, B]`, each 0 to 255 | unset (no fill) | Replaces everything below `cubemap.horizon`. `"gradient"` starts from the colour at the horizon and darkens it to half at straight down. A colour is read as code values on the game curve (`pow(c, 1.6)`), not sRGB. Unset means no fill, and `horizon` alone does nothing. |
-| `cubemap.horizon` | −45 to 45 | 0 | Horizon elevation in degrees: 0 is level, positive is above it. Read only with `ground_fill`. |
+| `cubemap.horizon` | âˆ’45 to 45 | 0 | Horizon elevation in degrees: 0 is level, positive is above it. Read only with `ground_fill`. |
 
 The order the cube is built in is in [Cubemaps](Cubemaps#order-of-work).
 

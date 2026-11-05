@@ -50,18 +50,18 @@ While a text field has the keyboard (the search box, a name, a number), the shor
 | Preview | [ | Previous texture |
 | Preview | ] | Next texture |
 | Preview | L | Magnifier lens on or off |
-| Preview | T | Tile the picture 3×3 on or off |
+| Preview | T | Tile the picture 3Ã—3 on or off |
 | Preview | 1 | Show RGBA |
 | Preview | 2 | Show R |
 | Preview | 3 | Show G |
 | Preview | 4 | Show B |
 | Preview | 5 | Show A |
-| Preview | 6 | Show the α-mask |
+| Preview | 6 | Show the Î±-mask |
 | Preview | PageUp | Larger mip |
 | Preview | PageDown | Smaller mip |
 | Sets | F2 | Rename the outputs of the selected sets, or the inputs of the selected textures |
 | 3D preview | Home | Recentre the 3D view (as a double-click) |
-| 3D preview | V | Next 3D debug view (Lit, Albedo, Normals, …) |
+| 3D preview | V | Next 3D debug view (Lit, Albedo, Normals, â€¦) |
 | 3D preview | Ctrl+Shift+C | Copy the 3D view as an image |
 | JSON editor | F8 | Next error in the PGPatcher JSON editor |
 | JSON editor | Shift+F8 | Previous error in the PGPatcher JSON editor |
