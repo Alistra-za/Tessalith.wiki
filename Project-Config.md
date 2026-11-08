@@ -222,7 +222,7 @@ vanilla = "Iron Armour SE"
 brightness = 0.9
 ```
 
-"Also export as" Vanilla and Complex material (CM): besides the PBR (cs) export, write a vanilla folder and a CM folder converted from the PBR sets. Project `sdc.toml` only: a user config with `[export]` is rejected. Needs the `cs` target. The GUI writes this table (Review's *Also export as* column and Advanced â†’ *Also export recipe*); `sdc convert` reads it (see [CLI Reference](CLI-Reference#sdc-convert)). Unknown keys are an error. A value out of range is an error when an Also export runs, naming the key (for example `export.legacy.brightness = 2: must be between 0 and 1.5`).
+"Also export as" Vanilla and Complex material (CM): besides the PBR (cs) export, write a vanilla folder and a CM folder converted from the PBR sets. Project `sdc.toml` only: a user config with `[export]` is rejected. Needs the `cs` target. The GUI writes this table (Review's *Also export as* column and Advanced → *Also export recipe*); `sdc convert` reads it (see [CLI Reference](CLI-Reference#sdc-convert)). Unknown keys are an error. A value out of range is an error when an Also export runs, naming the key (for example `export.legacy.brightness = 2: must be between 0 and 1.5`).
 
 | Key | Default | Meaning |
 |---|---|---|
@@ -230,21 +230,21 @@ brightness = 0.9
 | `skip` | `[]` | Set ids (as `--set set:<id>` names them) left out of Vanilla and CM. |
 | `names.pbr`, `names.vanilla`, `names.cm` | `<project> PBR`, `<project> Vanilla`, `<project> CM` | The folder names. `<project>` is the opened folder's name (the CLI: the input folder's). Must be usable folder names, not a Windows device name, and all three different. |
 
-`[export.legacy]` is the recipe (all numbers are fractions of the stored value; "gloss" is 1 âˆ’ roughness):
+`[export.legacy]` is the recipe (all numbers are fractions of the stored value; "gloss" is 1 − roughness):
 
 | Key | Default | Range | Meaning |
 |---|---|---|---|
-| `brightness` | 0.9 | 0â€“1.5 | Diffuse = brightness Ã— albedo Ã— lerp(1, AO, AO strength). |
-| `ao_strength` | 0.5 | 0â€“1 | How much AO darkens an object's diffuse. |
-| `ao_strength_landscape` | 0.3 | 0â€“1 | The same for a PBR Landscape set. |
-| `curves_opacity` | 0.4 | 0â€“1 | Opacity of a `_curves` map's soft light and a `_cavity` map's multiply on the diffuse. |
-| `metal_darken` | 0.3 | 0â€“1 | The vanilla diffuse's factor at full metal (lerp(1, this, metal)). Landscape has no metal. |
-| `spec_scale` | 0.66 | 0â€“2 | `_n` alpha = spec_scale Ã— gloss Ã— AO Ã— the metal boost, clamped to 1. |
-| `spec_metal_boost` | 2.0 | 1â€“3 | The `_n` alpha boost at full metal. |
-| `landscape_spec` | 2.5 | 0â€“5 | A landscape `_n` alpha is multiplied by this before the clamp (no metal boost). |
-| `cm_dielectric_env` | 0 | 0â€“1 | CM `_m` R = gloss Ã— max(metal, this). 0 = no env on non-metals; 0.35 is the spec's option. |
+| `brightness` | 0.9 | 0–1.5 | Diffuse = brightness × albedo × lerp(1, AO, AO strength). |
+| `ao_strength` | 0.5 | 0–1 | How much AO darkens an object's diffuse. |
+| `ao_strength_landscape` | 0.3 | 0–1 | The same for a PBR Landscape set. |
+| `curves_opacity` | 0.4 | 0–1 | Opacity of a `_curves` map's soft light and a `_cavity` map's multiply on the diffuse. |
+| `metal_darken` | 0.3 | 0–1 | The vanilla diffuse's factor at full metal (lerp(1, this, metal)). Landscape has no metal. |
+| `spec_scale` | 0.66 | 0–2 | `_n` alpha = spec_scale × gloss × AO × the metal boost, clamped to 1. |
+| `spec_metal_boost` | 2.0 | 1–3 | The `_n` alpha boost at full metal. |
+| `landscape_spec` | 2.5 | 0–5 | A landscape `_n` alpha is multiplied by this before the clamp (no metal boost). |
+| `cm_dielectric_env` | 0 | 0–1 | CM `_m` R = gloss × max(metal, this). 0 = no env on non-metals; 0.35 is the spec's option. |
 | `keep_metal_brightness` | `false` | | The CM folder gets its own diffuses without the metal darkening ([CM folder](Set-Shaders#also-export-as-vanilla-and-cm)). |
-| `keep_metal_strength` | 1.0 | 0â€“1 | How much of the metal darkening Keep metal brightness undoes. |
+| `keep_metal_strength` | 1.0 | 0–1 | How much of the metal darkening Keep metal brightness undoes. |
 
 What each folder's files hold is in [Also export as Vanilla and CM](Set-Shaders#also-export-as-vanilla-and-cm). The GUI keeps the folders' location in `sdc-project.toml` as `[project] also_location` (by default the export folder); the CLI writes them under `-o`.
 

@@ -8,13 +8,13 @@ Picking the right format and colour space for a texture moves quality by 5 to 15
 
 ## Encoders
 
-- BC7: on the only independent multi-encoder benchmark (Aras PranckeviÄius, 2020), bc7e "slow" averaged 47.40 dB luma PSNR against 46.28 dB for ISPC TC "slow", at about 10 times the speed. Local runs put bc7e level 5 within Â±0.03 dB of level 6 at 0.22 against 0.28 s/Mpix, and level 4 below level 3 on gradients. Drove: bc7e at `veryslow` (level 5) as the default; level 4 is not offered.
-- BC7 `max` (bc7e with patch 0002) beat `veryslow` on a 150-texture Skyrim sample: +0.18 dB RGB on diffuse, +0.037Â° on normal maps and +0.24 dB on alpha, at 2.7 to 2.9 times the time. Drove: `max` is an opt-in effort level.
+- BC7: on the only independent multi-encoder benchmark (Aras Pranckevičius, 2020), bc7e "slow" averaged 47.40 dB luma PSNR against 46.28 dB for ISPC TC "slow", at about 10 times the speed. Local runs put bc7e level 5 within ±0.03 dB of level 6 at 0.22 against 0.28 s/Mpix, and level 4 below level 3 on gradients. Drove: bc7e at `veryslow` (level 5) as the default; level 4 is not offered.
+- BC7 `max` (bc7e with patch 0002) beat `veryslow` on a 150-texture Skyrim sample: +0.18 dB RGB on diffuse, +0.037° on normal maps and +0.24 dB on alpha, at 2.7 to 2.9 times the time. Drove: `max` is an opt-in effort level.
 - DirectXTex/texconv was the weakest BC7 encoder at every setting. Compressonator is unmaintained, never uses BC7 modes 4/5 and writes BC7 headers with required flags missing. Drove: neither encodes; texconv is a test oracle only.
 - BC1: all tested encoders fell within 0.66 dB of each other, with rgbcx level 18 on top (38.47 dB). Drove: rgbcx 18 for BC1 and BC3. When BC3 is picked is in the [encoder benchmark](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/encoder-benchmark.md).
 - BC1 selectors scored against NVIDIA and AMD decoding together (rgbcx `cBC1Dual`) beat the Ideal target for every one of 93 textures on both vendors, at 1.6 times the encode time ([numbers](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/encoder-benchmark.md#bc1-dual-nvidia-and-amd-scored-together-2026-11-02-note-fm17)). Drove: BC1 and BC3 colour always use it; there is no decoder setting.
 - Perceptual (luma-weighted) error raised normal-map angular error by 37%, and cost 1.6 dB on packed data and 2.7 to 3.5 dB when alpha carries data. Drove: `encoder.perceptual` is off by default and locked off except for colour maps whose alpha is not data.
-- RDO only trades quality for smaller archives (42.25 dB fell to 39.51 dB at Î» = 1 in one published run) and never reduces GPU memory. Drove: no RDO.
+- RDO only trades quality for smaller archives (42.25 dB fell to 39.51 dB at λ = 1 in one published run) and never reduces GPU memory. Drove: no RDO.
 - A scalar C++ port of bc7e (spike S4) was slower and less exact. Drove: bc7e ships as prebuilt objects.
 
 ## Formats and Skyrim conventions
@@ -30,17 +30,17 @@ Picking the right format and colour space for a texture moves quality by 5 to 15
 - Stray alpha in a source costs about 1 dB on real images and up to 17 dB on smooth ones. Drove: the `remove` policy drops the alpha channel before any mip or encode step.
 - Even with alpha removed, bc7e decoded 254 instead of 255 on 28% of pixels of RGB-only input (ISPC 15%, texconv 2.4%), because its mode 6 picks the shared p-bit for RGB alone. Forcing 255 costs 0.5 to 1.0 dB RGB on average (spike S5). On 28 real `_m` files encoded without the fix, 7 had 40% or more of their alpha off 255 (spike S6). Drove: exact-opaque alpha is on by default only for `_m` and env masks, where CS, ENB and PGPatcher read the alpha. Turning it off on a BC7 `_m` needs an explicit acknowledgement.
 - A RenderDoc read of the Community Shaders lighting shader (spike S8) gave the complex-material gate: the smallest mip's alpha must be below 251/255, with a separate rule for grey env masks. Drove: the `_m` margin check warns at 247 and applies the shader's grey rule; near-opaque source alpha uses the same 251 cut-off.
-- Box-filtered alpha thins out alpha-tested foliage at distance. Coverage-preserving mips (CastaÃ±o's method, also behind AlphaBloom's Auto Coverage) keep the share of texels that pass the alpha test the same at every level. Drove: Tessalith's solver passes exactly mip 0's share at every level, splits ties in a Bayer order and keeps remapped texels two codes clear of the threshold so BC7 cannot flip them. Default threshold 127.
+- Box-filtered alpha thins out alpha-tested foliage at distance. Coverage-preserving mips (Castaño's method, also behind AlphaBloom's Auto Coverage) keep the share of texels that pass the alpha test the same at every level. Drove: Tessalith's solver passes exactly mip 0's share at every level, splits ties in a Bayer order and keeps remapped texels two codes clear of the threshold so BC7 cannot flip them. Default threshold 127.
 
 ## Mips
 
-- Gamma-encoded averaging, overshoot and ringing decide the mip filter ([mipmaps and alpha](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/mipmaps-and-alpha.md)). No published PSNR benchmark of mip filters for game textures exists. Drove: box stays the default for everything, colour is filtered in linear light, and Kaiser is fixed at width 3, Î± 4 (the NVIDIA Texture Tools wiki found larger radii ring).
+- Gamma-encoded averaging, overshoot and ringing decide the mip filter ([mipmaps and alpha](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/mipmaps-and-alpha.md)). No published PSNR benchmark of mip filters for game textures exists. Drove: box stays the default for everything, colour is filtered in linear light, and Kaiser is fixed at width 3, α 4 (the NVIDIA Texture Tools wiki found larger radii ring).
 - Building every level from the previous one cost tent 1.1 to 2.7 dB and Mitchell 0.8 to 1.8 dB against a direct Lanczos-8 reference. Drove: tent, Mitchell and Kaiser build each level directly from mip 0; box stays recursive, where it is exact.
 
 ## Normal maps
 
-- Averaging unit normals shortens them, and the lost length is exactly the variance the mip throws away. Unity HDRP, The Order: 1886 and Call of Duty: WWII convert it to extra GGX roughness and renormalise the stored normal. Drove: every normal level is renormalised, and in a TruePBR set the variance goes into roughness with a vMF fit, Îº = (3L âˆ’ LÂ³)/(1 âˆ’ LÂ²), clamped at t = 0.25 (HDRP's `NORMALMAP_HIGHEST_VARIANCE`).
-- Quantisation noise alone on a flat normal map lifts zero roughness at lower mips ([mipmaps and alpha](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/mipmaps-and-alpha.md)). Drove: a noise floor at L = 0.999 that adds no variance (about a 2Â° tilt).
+- Averaging unit normals shortens them, and the lost length is exactly the variance the mip throws away. Unity HDRP, The Order: 1886 and Call of Duty: WWII convert it to extra GGX roughness and renormalise the stored normal. Drove: every normal level is renormalised, and in a TruePBR set the variance goes into roughness with a vMF fit, κ = (3L − L³)/(1 − L²), clamped at t = 0.25 (HDRP's `NORMALMAP_HIGHEST_VARIANCE`).
+- Quantisation noise alone on a flat normal map lifts zero roughness at lower mips ([mipmaps and alpha](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/mipmaps-and-alpha.md)). Drove: a noise floor at L = 0.999 that adds no variance (about a 2° tilt).
 
 ## BC4/BC5 search radius
 
@@ -49,44 +49,44 @@ Picking the right format and colour space for a texture moves quality by 5 to 15
 
 ## Encoder measurements
 
-The data behind the README charts, drawn by `tools/readme-charts.py`. "â€”" means not measured; "n/a" means the encoder has no such format.
+The data behind the README charts, drawn by `tools/readme-charts.py`. "—" means not measured; "n/a" means the encoder has no such format.
 
 ### BC7: GPU and CPU encoders, speed and quality
 
-Î” is against bc7e u6, in dB. "Real" means real textures.
+Δ is against bc7e u6, in dB. "Real" means real textures.
 
-| Encoder | Speed (s/Mpix) | Î” RGB (real) | Î” (real alpha) |
+| Encoder | Speed (s/Mpix) | Δ RGB (real) | Δ (real alpha) |
 |---|--:|--:|--:|
-| NVTT Normal (GPU) / texconv GPU | 0.03â€“0.09 | âˆ’1.4 / âˆ’1.8 | âˆ’0.75 / âˆ’2.8 |
-| ISPC basic | 0.11 | âˆ’0.75 | âˆ’0.69 |
-| bc7e u4 | 0.12 | âˆ’0.39 | âˆ’0.36 |
-| bc7e u5 | 0.22 | +0.01 | âˆ’0.03 |
+| NVTT Normal (GPU) / texconv GPU | 0.03–0.09 | −1.4 / −1.8 | −0.75 / −2.8 |
+| ISPC basic | 0.11 | −0.75 | −0.69 |
+| bc7e u4 | 0.12 | −0.39 | −0.36 |
+| bc7e u5 | 0.22 | +0.01 | −0.03 |
 | bc7e u6 | 0.28 | 0 | 0 |
-| bc7e maxâ€¡ | ~0.6 | +0.15 | +0.04 |
-| ISPC slow | 0.30 | âˆ’0.59 | âˆ’0.67 |
-| NVTT Production/Highest | ~14 | âˆ’0.32 | âˆ’0.37 |
-| texconv CPU (-bc x) | ~16â€“20 | âˆ’1.6 | âˆ’2.4 |
-| Compressonator q1.0 | ~33 | âˆ’0.16 | âˆ’1.50 |
+| bc7e max‡ | ~0.6 | +0.15 | +0.04 |
+| ISPC slow | 0.30 | −0.59 | −0.67 |
+| NVTT Production/Highest | ~14 | −0.32 | −0.37 |
+| texconv CPU (-bc x) | ~16–20 | −1.6 | −2.4 |
+| Compressonator q1.0 | ~33 | −0.16 | −1.50 |
 
 NVIDIA Texture Tools 3 is not part of Tessalith; its rows are a reference.
 
-â€¡ `max` is opt-in (`encoder.effort = "max"`). Its Î” comes from the same bench round as the other rows (7 colour textures, 4 with alpha). On the 92 colour textures of bench round 3 it gains +0.19 dB RGB and beats u6 on all 92; on the 96 with smooth alpha it gains +0.12 dB premultiplied. It takes 2.7 times the time of u5 (`veryslow`) in the [bc7e tuning](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/bc7e-tuning.md) runs, about 0.6 s/Mpix on this table's scale.
+‡ `max` is opt-in (`encoder.effort = "max"`). Its Δ comes from the same bench round as the other rows (7 colour textures, 4 with alpha). On the 92 colour textures of bench round 3 it gains +0.19 dB RGB and beats u6 on all 92; on the 96 with smooth alpha it gains +0.12 dB premultiplied. It takes 2.7 times the time of u5 (`veryslow`) in the [bc7e tuning](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/bc7e-tuning.md) runs, about 0.6 s/Mpix on this table's scale.
 
 ### BC7: bc7e u5 against the other CPU encoders at maximum settings
 
 | Measure | bc7e -u5 | NVTT 3 Production | Compressonator q1.0 | Intel ISPC slow | texconv -bc x |
 |---|--:|--:|--:|--:|--:|
-| Real colour textures (Î” dB) | +0.03 | âˆ’0.27 | âˆ’0.16â€  | âˆ’0.44 | âˆ’1.47 |
-| Smooth gradients, synthetic (Î” dB) | 0.00 | +3.86 | +3.21 | +0.73 | âˆ’6.89 |
-| Real decals, smooth alpha (Î” dB) | âˆ’0.02 | âˆ’0.06 | âˆ’1.50â€  | âˆ’0.58 | âˆ’2.04 |
-| Packed data maps (RGB PSNR, dB) | 41.22 | 41.58 | â€”â€  | 41.20 | 40.38 |
-| Normal maps (mean angle error) | 1.77Â° | 1.71Â° | â€”â€  | 1.79Â° | 2.19Â° |
+| Real colour textures (Δ dB) | +0.03 | −0.27 | −0.16† | −0.44 | −1.47 |
+| Smooth gradients, synthetic (Δ dB) | 0.00 | +3.86 | +3.21 | +0.73 | −6.89 |
+| Real decals, smooth alpha (Δ dB) | −0.02 | −0.06 | −1.50† | −0.58 | −2.04 |
+| Packed data maps (RGB PSNR, dB) | 41.22 | 41.58 | —† | 41.20 | 40.38 |
+| Normal maps (mean angle error) | 1.77° | 1.71° | —† | 1.79° | 2.19° |
 | Opaque input decoded with alpha 254 | 28%* | 0% | 1.1% | 15% | 2.4% |
 | Time per megapixel | 0.22 s | ~14 s | ~33 s | 0.30 s | ~20 s |
 
 \* An optional patch (mode 6 p-bit override, exact opaque) is for when alpha 254 is not acceptable.
 
-â€  Compressonator q1.0 was measured on the original 4â€“7 images only. On those images it was 0.15 dB behind NVTT on packed data and 0.27Â° behind on normals. Its alpha-254 and timing rows are from the original run.
+† Compressonator q1.0 was measured on the original 4–7 images only. On those images it was 0.15 dB behind NVTT on packed data and 0.27° behind on normals. Its alpha-254 and timing rows are from the original run.
 
 ### Other formats: best encoders per format
 
@@ -98,13 +98,13 @@ NVIDIA Texture Tools 3 is not part of Tessalith; its rows are a reference.
 | BC3 cutout alpha (alpha PSNR, dB) | 50.30 | 45.73 | 49.13 | 49.31 | 47.43 |
 | BC4 masks (PSNR, dB) | 49.10 | 47.13 | 49.02 | 48.65 | 46.83 |
 | BC5 normals (RG PSNR, dB) | 47.16 | 45.32 | 47.16 | 46.87 | 45.51 |
-| BC5 normals (mean angle error) | 1.89Â° | 1.99Â° | 1.90Â° | 1.90Â° | 1.98Â° |
-| BC6H HDR (multi-exposure PSNR, dB) | n/a | 50.38 | 48.00 | â€”â€  | 49.62 |
-| BC6H brightest highlight kept (worst image) | n/a | 22% | 94% | 29%â€  | 29% |
+| BC5 normals (mean angle error) | 1.89° | 1.99° | 1.90° | 1.90° | 1.98° |
+| BC6H HDR (multi-exposure PSNR, dB) | n/a | 50.38 | 48.00 | —† | 49.62 |
+| BC6H brightest highlight kept (worst image) | n/a | 22% | 94% | 29%† | 29% |
 
 Each row has its own image set, so compare encoders within a row, not across rows; the README chart plots each row against Tessalith's encoder. BC1 to BC5 are bench round 3 (93 colour textures, 96 with smooth alpha, 95 cutouts, 93 masks, 93 normal maps), scored the way GPUs decode: BC1 on the NVIDIA and AMD models, BC3 alpha, BC4 and BC5 rounding to nearest. The rgbcx column is Tessalith's patched build: BC1 Dual endpoints ([BC1 Dual rescore](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/encoder-benchmark.md#bc1-dual-rescore-2026-11-04)) and the wider BC4 block search above. Its BC3 colour half in this table is the Ideal-model encode, not Dual. On BC6H the texconv GPU path is slower than ISPC (0.41 against 0.19 s/Mpix) and 2.2 dB lower in mPSNR (4 HDR images).
 
-â€  Original 4 HDRIs only; Compressonator's mPSNR there was 1.2 dB below ISPC.
+† Original 4 HDRIs only; Compressonator's mPSNR there was 1.2 dB below ISPC.
 
 ## Studies
 

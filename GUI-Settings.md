@@ -40,7 +40,7 @@ Tessalith keeps what it learned about each image (its size, alpha, statistics an
 
 ## When something goes wrong
 
-- A background job that crashes shows an "internal error in â€¦" dialog, and the window keeps running.
+- A background job that crashes shows an "internal error in …" dialog, and the window keeps running.
 - A failed plan or export shows its error in a dialog and in the status line.
 
 See also [Troubleshooting](Troubleshooting).

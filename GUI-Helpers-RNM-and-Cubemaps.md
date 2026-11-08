@@ -11,10 +11,10 @@ A helper fills one channel of another output of its set and is never written as 
 Under the tiles, the Textures column has a **Helpers (n)** heading and one compact row per helper, sorted by set, then name. <!-- D:FB12 --> A row shows:
 
 - a small thumbnail and the file name;
-- where it goes: **â†’ <targets>** (for example *â†’ iron_rmaos R, iron alpha*), or **not used**. Hover for the full list or the reason (for example "iron.png already has alpha", "512x512, target 1024x1024: sizes differ", "no colour texture planned under vanilla", "rmaos.b is filled by iron_ao.png");
-- the role chip (*Ambient occlusion*, *Opacity*, *Detail normal*, â€¦). A role you set by hand shows as an amber chip with a pencil, **âœŽ Opacity**.
+- where it goes: **→ <targets>** (for example *→ iron_rmaos R, iron alpha*), or **not used**. Hover for the full list or the reason (for example "iron.png already has alpha", "512x512, target 1024x1024: sizes differ", "no colour texture planned under vanilla", "rmaos.b is filled by iron_ao.png");
+- the role chip (*Ambient occlusion*, *Opacity*, *Detail normal*, …). A role you set by hand shows as an amber chip with a pencil, **✎ Opacity**.
 
-Click the **Helpers (n)** heading (â–¾ open, â–¸ collapsed) to collapse or open the group. It is open by default, the choice is saved in `gui.toml`, and there is no heading when the project has no helpers.
+Click the **Helpers (n)** heading (▾ open, ▸ collapsed) to collapse or open the group. It is open by default, the choice is saved in `gui.toml`, and there is no heading when the project has no helpers.
 
 - Collapsing is not a filter: **Clear filters** leaves it alone.
 - Select all and the arrow keys never reach collapsed rows, and a Shift+click range skips them. A helper that stays selected inside a collapsed group is counted in the heading ("2 selected (1 in the collapsed Helpers group)").
@@ -26,7 +26,7 @@ Click a row to open its panel.
 
 ### The helper panel
 
-The centre shows the helper's name, a link back to its set, and the same "fills to â€¦ / not used: â€¦" line. Every control writes the helper file's own `[files]` entry in `sdc.toml` as one undo step, and the folder is planned again. With `sdc.toml` read-only, the controls are greyed out with the reason on hover.
+The centre shows the helper's name, a link back to its set, and the same "fills to … / not used: …" line. Every control writes the helper file's own `[files]` entry in `sdc.toml` as one undo step, and the folder is planned again. With `sdc.toml` read-only, the controls are greyed out with the reason on hover.
 
 ![The panel of a helper texture.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Helpers-RNM-and-Cubemaps/helper-panel.png?raw=true)
 
@@ -34,7 +34,7 @@ The centre shows the helper's name, a link back to its set, and the same "fills 
   - **Not a helper** (first in the list) makes it an ordinary texture: it becomes a tile and is converted on its own (`helper.role = "none"`).
   - Any other role makes it a helper of that kind even if its name says otherwise (`helper.role = "<role>"`). Picking the guessed role also writes it, which makes it count as set by hand: an assigned helper replaces what the channel holds, a guessed one only fills an empty channel.
   - **Reset** (only when set by hand) goes back to the name's guess.
-- **Fills.** One line per channel the helper fills, each with a **âœ•** (*Stop filling <target>*), then **Add target**. Once the list is yours, every target in it is listed, including one that could not be filled.
+- **Fills.** One line per channel the helper fills, each with a **✕** (*Stop filling <target>*), then **Add target**. Once the list is yours, every target in it is listed, including one that could not be filled.
   - **Add target** lists the channels the engine would accept in this set: a planned colour texture's alpha, the `_n`, `_f`, `_s` or `_cnr` alpha, and the packed channels.
   - While the list is the engine's suggestion, the hint reads *suggested*. Removing or adding a target writes the whole list as yours (`helper.fills = [...]`). Removing the last one writes an empty list, and the row then reads "not used: no targets chosen". **Reset** returns to the suggestion.
   - `_cnr` alpha (coat roughness) is never suggested; add it here if your roughness map is meant for the coat.
@@ -89,18 +89,18 @@ A texture whose sub-type is **Cubemap** (under *Other* in the sub-type dropdown)
 - A value in `sdc.toml` outside the engine's range is shown as it is, with the engine's message in red under the row. Tessalith never changes it; fix it in the box or in the file.
 - Colours are raw 0 to 255 codes, not gamma-converted. A drag or colour pick writes once, when you let go.
 
-**Unclear layout.** A single image Tessalith cannot place (a square one with no `cubemap.layout`, say) shows "This image could be several cube layouts: pick one" in the settings panel's *Undecided* box, once the sub-type is confirmed. Pick a layout there: 360Â° panorama, mirror ball, angular map or single photo (a cross or strip would already have been recognised). It is written for that file only. In the Review tab its row has a **Set layout â–¾** menu with the same layouts.
+**Unclear layout.** A single image Tessalith cannot place (a square one with no `cubemap.layout`, say) shows "This image could be several cube layouts: pick one" in the settings panel's *Undecided* box, once the sub-type is confirmed. Pick a layout there: 360° panorama, mirror ball, angular map or single photo (a cross or strip would already have been recognised). It is written for that file only. In the Review tab its row has a **Set layout ▾** menu with the same layouts.
 
-**Cube preview.** The encoded side draws all six faces of the mip on show as one cross (4 by 3 faces), sized like a 2D preview, so a big cube previews at a lower mip. *Face labels* (on by default) names each face. *Heatmap* and *Tile 3Ã—3* are off for a cube ("Not for cubes"), and there is no texel readout.
+**Cube preview.** The encoded side draws all six faces of the mip on show as one cross (4 by 3 faces), sized like a 2D preview, so a big cube previews at a lower mip. *Face labels* (on by default) names each face. *Heatmap* and *Tile 3×3* are off for a cube ("Not for cubes"), and there is no texel readout.
 
 - A six-file set has six source buttons, +X to -Z, over the source side. Each shows the processed face (after turns, flips, sizing and mips), the same picture as its cell in the cross.
 - A single-image cube's source side shows the input file itself (panorama, ball, cross, strip or photo).
 - A set that cannot be built shows the engine's reason in the encoded pane, for example "faces differ in size" (the code is not shown).
 
-**Make marker cubeâ€¦** in **Export to â–¾** (**More â–¾** with no project open) opens a small dialog for a 1Ã—1 dynamic-cubemap marker. It works with or without a project open.
+**Make marker cube…** in **Export to ▾** (**More ▾** with no project open) opens a small dialog for a 1×1 dynamic-cubemap marker. It works with or without a project open.
 
 - **Colour** is raw codes ([how they are read](Cubemap-Sources#dynamic-marker)). **Roughness** is optional (the *Set roughness* tick): ticked, it starts at 0.5; unticked, the alpha is 255. The alpha it will store is shown under the controls.
-- **Saveâ€¦** opens the file dialog (Enter never writes), in `<textures folder>\cubemaps` when that folder exists, named `marker_e.dds`.
+- **Save…** opens the file dialog (Enter never writes), in `<textures folder>\cubemaps` when that folder exists, named `marker_e.dds`.
 - It never overwrites a file Tessalith did not write: it says it kept it and leaves the dialog open, so you can pick another name. The bytes equal what `sdc cubemap-marker` writes.
 
 ![The marker cube dialog.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Helpers-RNM-and-Cubemaps/marker-dialog.png?raw=true)

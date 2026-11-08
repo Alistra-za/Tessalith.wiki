@@ -83,7 +83,7 @@ Every warning has a code and a severity:
 | `DIM-NPOT` | warning | A texture with `mips.levels = "none"` keeps a side that is not a power of two (textures with mips are [resized to one](Project-Config-Fields#format-and-size)). | |
 | `DIM-SMALL` | blocking | A side is under 4 pixels. A cube face under 4 is also `CFG-INVALID`, which can't be acknowledged. | Resize, or acknowledge (not for a cube). |
 | `DIM-FLOW-SMALL` | warning | A `_flow` map is 32 px or smaller; Community Shaders ignores it. | Use 64 px or more. |
-| `DIM-RESIZED` | info | The input was resized, for example `1000x600 â†’ 1024x512`. | |
+| `DIM-RESIZED` | info | The input was resized, for example `1000x600 → 1024x512`. | |
 | `DIM-TOO-LARGE` | error | A side is too large ([limit](Texture-Types#input-formats)). | Downscale the source. |
 | `RESIZE-NO-REFERENCE` | info | [`resize_relative_to`](Project-Config-Fields#format-and-size) names a slot the set has no map in, or more than one, so `resize` was applied to the texture's own size. The message names the slot. | Add the map, pick a slot the set fills, or set `self`. |
 
@@ -109,7 +109,7 @@ Every warning has a code and a severity:
 
 | Code | Severity | Meaning | Fix |
 |---|---|---|---|
-| `VAL-HEADER` | error | The written header fails the header rules. On `sdc validate`, also a cube with no mips, a 1Ã—1 cube with a non-black +Y, a cube in an sRGB format, or a 2D file named `_e` or under `textures\cubemaps\` (each fails the file; see [Validation and output](Validation-and-Output#cube-checks)). | Report it as a bug, or fix the cube. |
+| `VAL-HEADER` | error | The written header fails the header rules. On `sdc validate`, also a cube with no mips, a 1×1 cube with a non-black +Y, a cube in an sRGB format, or a 2D file named `_e` or under `textures\cubemaps\` (each fails the file; see [Validation and output](Validation-and-Output#cube-checks)). | Report it as a bug, or fix the cube. |
 | `VAL-MIP-ERROR` | warning | A mip's PSNR is below 30 dB. | Check the source, raise the effort, or accept. |
 | `VAL-ALPHA-GUARANTEE` | error | Decoded opaque alpha is below the encoder's guarantee. | Report it as a bug. |
 | `VAL-COVERAGE` | warning | Cutout coverage drifted more than 2 points on a mip. | Adjust the threshold. |
@@ -158,7 +158,7 @@ Every warning has a code and a severity:
 
 ### Artist checks
 
-These come from the GUI's artist checks, plus `CHK-LOW-DETAIL`, which convert measures only when the GUI asks. They only warn: they never block an export or change "ready", and each has a switch in Advanced â†’ Checks. The CLI raises none of them.
+These come from the GUI's artist checks, plus `CHK-LOW-DETAIL`, which convert measures only when the GUI asks. They only warn: they never block an export or change "ready", and each has a switch in Advanced → Checks. The CLI raises none of them.
 
 | Code | Severity | Meaning | Fix |
 |---|---|---|---|
@@ -171,10 +171,10 @@ These come from the GUI's artist checks, plus `CHK-LOW-DETAIL`, which convert me
 
 ### Generated maps
 
-These concern the `*_generated.png` files the GUI's **Generate from normal mapâ€¦** writes.
+These concern the `*_generated.png` files the GUI's **Generate from normal map…** writes.
 
 | Code | Severity | Meaning | Fix |
 |---|---|---|---|
 | `GEN-REPLACED` | info | A generated file was skipped on purpose because a real map for the same slot is in the set. | Nothing; the real map wins. Delete the generated file if you no longer want it. |
-| `GEN-STALE` | info | GUI only: the generated file's normal, height neutral or shader changed since it was made. | **Regenerateâ€¦**, or ignore. |
+| `GEN-STALE` | info | GUI only: the generated file's normal, height neutral or shader changed since it was made. | **Regenerate…**, or ignore. |
 | `GEN-AO` | info | A packed `_rmaos` takes its blue channel from a generated AO (replaces `PACK-DEFAULTED`). | Nothing; a baked AO is better if you have one. |

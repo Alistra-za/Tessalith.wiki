@@ -62,7 +62,7 @@ A file with an error from validation is still written. It is reported as `ok ...
 
 ### Cube checks
 
-`sdc inspect` lists four cube header issues (no mips, a 1Ã—1 marker with a lit +Y, an `_SRGB` format, a 2D file where a cube is expected), and `sdc validate` fails the file with `VAL-HEADER` for each. A cube is judged on all six faces, and each message names the face and mip. Rules and messages: [Cubemaps](Cubemaps#checks).
+`sdc inspect` lists four cube header issues (no mips, a 1×1 marker with a lit +Y, an `_SRGB` format, a 2D file where a cube is expected), and `sdc validate` fails the file with `VAL-HEADER` for each. A cube is judged on all six faces, and each message names the face and mip. Rules and messages: [Cubemaps](Cubemaps#checks).
 
 ### The BC1 encode target
 

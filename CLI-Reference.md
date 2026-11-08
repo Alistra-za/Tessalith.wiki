@@ -8,7 +8,7 @@
 | [`inspect`](#sdc-inspect) | Show the plan for images, or the header and alpha statistics of DDS files. Writes nothing. |
 | [`validate`](#sdc-validate) | Check existing DDS files against a target's rules. |
 | [`presets`](#sdc-presets) | List and show presets; print JSON schemas. |
-| [`cubemap-marker`](#sdc-cubemap-marker) | Write the 1Ã—1 dynamic-cubemap marker DDS. |
+| [`cubemap-marker`](#sdc-cubemap-marker) | Write the 1×1 dynamic-cubemap marker DDS. |
 
 `sdc --version` prints the version, then the version of each linked encoder, one per line. `sdc --help` and `sdc <subcommand> --help` print the built-in help. The help text calls the program "Skyrim SE/AE DDS converter (working name)"; that is Tessalith.
 
@@ -55,7 +55,7 @@ Files decided by a rule, a `--set`, a `[files]` entry or a set shader are not af
 |---|---|
 | `field=value` | Every file. |
 | `subtype:<id>.field=value` | Every file of that sub-type. Cannot set `subtype`, `reencode`, `rnm.target` or `helper.*`. |
-| `file:<glob>.field=value` | Files matching the glob. The only form for `helper.role`, `helper.fills`, `helper.read` and `helper.invert`: an unscoped `--set helper.role=ao` is refused ("helper.role is set per file: use file:<glob>.helper.role=<â€¦>"), since it would make every image a helper. |
+| `file:<glob>.field=value` | Files matching the glob. The only form for `helper.role`, `helper.fills`, `helper.read` and `helper.invert`: an unscoped `--set helper.role=ao` is refused ("helper.role is set per file: use file:<glob>.helper.role=<…>"), since it would make every image a helper. |
 | `set:<set id>.shader=<shader>` | Picks the shader of a texture set. Only `shader` can be set this way. The set id is what `inspect` prints after `set` (the output folder relative to the output root, plus the lower-case base name). An id with no `/` matches every set with that base name. An id that names no set gives `SET-EDIT-STALE`. |
 
 Values are parsed as TOML literals (`true`, `127`, `0.5`); anything that is not a valid literal is taken as a string, so you can write `format=bc1` without quotes. A misspelt field or sub-type is an error, never ignored.
@@ -296,7 +296,7 @@ sdc presets schema all --out schemas
 sdc cubemap-marker [--color <R,G,B>] [--roughness <0..1>] -o <file.dds>
 ```
 
-Writes the 1Ã—1 dynamic-cubemap marker that Community Shaders and ENB read as "reflect the live scene". The file is 152 bytes: a six-face RGBA8 cube with the colour on +X and every other face black. See [Cubemaps](Cubemap-Sources#dynamic-marker).
+Writes the 1×1 dynamic-cubemap marker that Community Shaders and ENB read as "reflect the live scene". The file is 152 bytes: a six-face RGBA8 cube with the colour on +X and every other face black. See [Cubemaps](Cubemap-Sources#dynamic-marker).
 
 | Flag | Default | Meaning |
 |---|---|---|

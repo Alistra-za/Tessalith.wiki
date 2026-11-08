@@ -82,7 +82,7 @@ Other things the checks look at:
 
 ## Generated height maps
 
-The GUI can integrate a set's normal map into a height map (**Generate from normal mapâ€¦**). The result is an ordinary source file next to the normal:
+The GUI can integrate a set's normal map into a height map (**Generate from normal map…**). The result is an ordinary source file next to the normal:
 
 | File | Used as |
 |---|---|
@@ -95,7 +95,7 @@ The GUI can integrate a set's normal map into a height map (**Generate from norm
 - **Two ranges:** 0.5 is "no shift" (Parallax, PBR, complex material, landscape); 1.0 is "no shift" for PBR multilayer with inner-layer parallax, where white is the top and nothing is raised.
 - **A real map always wins.** A real `_p`, `_height` or other height source for the same slot makes the generated file skipped with `GEN-REPLACED` (Info), never `IN-DUPLICATE` or `PACK-CONFLICT`. An earlier export of the generated `_p` sitting in the input folder is not a rival.
 - A `_p` wins the shader auto-pick, so a default set becomes Parallax and PGPatcher patches its meshes; on a TruePBR set the `parallax` key turns on by itself.
-- `GEN-STALE` (Info, GUI only) marks a generated file whose normal, neutral or shader changed since; it shows on the slot row's hover and as a Problems warning with **Regenerateâ€¦** ([Generate from normal map](GUI-Generate-From-Normal)).
+- `GEN-STALE` (Info, GUI only) marks a generated file whose normal, neutral or shader changed since; it shows on the slot row's hover and as a Problems warning with **Regenerate…** ([Generate from normal map](GUI-Generate-From-Normal)).
 - **Generated AO** holds raw visibility (1 = open), with no strength baked in. A real `_ao` wins over it, and so does a pre-packed `_rmaos`/`_rfaos` image whose blue channel already holds AO (or one beside a loose roughness, metallic, specular or `_orm`). A pre-packed image whose blue is flat white gets the generated AO in B, with R, G and A kept from the image. It is written at the size of the set's other `_rmaos` sources, so the packed `_rmaos` has one size, and `GEN-AO` (Info) replaces `PACK-DEFAULTED` for blue. A baked AO is better: a generated one misses the broad cavity shading a bake gives. If the set's normal has an RNM bent layer, the bent layer is weighted by this AO too, so the normal map changes.
 - **Generated curvature** is the Laplacian of the same height, smoothed by a Gaussian of 2 texels at the solve size (up to 1024 px), stored 0.5-centred with peaks bright. It is written at the set's albedo size, because Also export's soft light reads both, and only for sets Also export derives (PBR, PBR landscape and PBR grass on `cs`, with an albedo and no DDS member). A real `_curves` or `_curvature` wins over it (`_cavity` is another map). A plain export does not use it.
 
@@ -109,12 +109,12 @@ A complex-grass texture is one image twice as tall as it is wide, with power-of-
 
 ## Also export as Vanilla and CM
 
-With `[export] also` (see [Project Config](Project-Config#export)), a cs export also writes a Vanilla folder and a Complex material (CM) folder. Each PBR set (by its shader in the PBR export) is converted from its albedo, `_n`, `_rmaos` (or raw roughness, metallic and AO maps) and `_p`; every other texture is copied from the PBR folder, or encoded when the copy would differ. The values below use the `[export.legacy]` defaults; gloss is 1 âˆ’ roughness.
+With `[export] also` (see [Project Config](Project-Config#export)), a cs export also writes a Vanilla folder and a Complex material (CM) folder. Each PBR set (by its shader in the PBR export) is converted from its albedo, `_n`, `_rmaos` (or raw roughness, metallic and AO maps) and `_p`; every other texture is copied from the PBR folder, or encoded when the copy would differ. The values below use the `[export.legacy]` defaults; gloss is 1 − roughness.
 
 | Shader | Vanilla folder | CM folder |
 |---|---|---|
-| PBR | `<name>.dds` diffuse = 0.9 Ã— albedo Ã— lerp(1, AO, 0.5) Ã— lerp(1, 0.3, metal); `_n` = the normal, alpha = 0.66 Ã— gloss Ã— AO Ã— lerp(1, 2, metal); env `_m` = metal Ã— gloss when the meshes use the environment-map shader (needs a Meshes scan) | `_m`: R = gloss Ã— metal, G = gloss (at least 5/255), B = metal, A = `_p` height (5/255â€“250/255, 0 without a `_p`); with Keep metal brightness, also a diffuse without the metal darkening |
-| PBR Landscape | landscape diffuse with AO strength 0.3 and no metal factor, alpha = the `_p`; landscape `_n`, alpha = 2.5 Ã— 0.66 Ã— gloss Ã— AO; the set's `_p` (for Terrain Helper) | `_m` with R = B = 0 |
+| PBR | `<name>.dds` diffuse = 0.9 × albedo × lerp(1, AO, 0.5) × lerp(1, 0.3, metal); `_n` = the normal, alpha = 0.66 × gloss × AO × lerp(1, 2, metal); env `_m` = metal × gloss when the meshes use the environment-map shader (needs a Meshes scan) | `_m`: R = gloss × metal, G = gloss (at least 5/255), B = metal, A = `_p` height (5/255–250/255, 0 without a `_p`); with Keep metal brightness, also a diffuse without the metal darkening |
+| PBR Landscape | landscape diffuse with AO strength 0.3 and no metal factor, alpha = the `_p`; landscape `_n`, alpha = 2.5 × 0.66 × gloss × AO; the set's `_p` (for Terrain Helper) | `_m` with R = B = 0 |
 | PBR grass | the converted diffuse only | the complex-grass stack (diffuse on top, `_n` below) |
 
 - **Install** Vanilla alone, or CM on top of Vanilla. With Keep metal brightness off, the CM folder holds only `_m` files (plus the complex-grass stack of each PBR grass set). Files an earlier export left in the folders are kept and listed as "not written by this export" (the GUI's export notes, the command line's stderr); delete them yourself.

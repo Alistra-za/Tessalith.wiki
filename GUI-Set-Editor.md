@@ -23,7 +23,7 @@ What the Material tab holds depends on the set: the [PGPatcher settings](GUI-PGP
 Each PGPatcher slot is one row, in slot order, so there are at most 8: Diffuse, Normal, Emissive _g (or Skin _sk), Height, RMAOS, **Coat normal / Fuzz (slot 7)**, Subsurface. Only the slots the set's shader can use are shown. A filled slot the shader cannot use stays, with an amber outline, and its title says why on hover. The cubemap slot has no row; set it with a slot command.
 
 - A Landscape or PBR Landscape set also has **Projected noise** and **Detail normal** rows. They are not PGPatcher slots ([XPMF profiles](XPMF-Profiles#projected-noise-and-detail-normal)).
-- Slot 7 holds the set's `_cnr` or `_f`, whichever it has. With both, the row shows the conflict in red (PGPatcher has one slot 7), lists both files with a âœ• each to take one out of the set, and export warns "_cnr and _f both use slot 7". Its slot commands, file drop and PGPatcher lock (`lock_cnr`) are slot 7's. The same holds for a set with both a `_g` and an `_sk` on slot 3.
+- Slot 7 holds the set's `_cnr` or `_f`, whichever it has. With both, the row shows the conflict in red (PGPatcher has one slot 7), lists both files with a ✕ each to take one out of the set, and export warns "_cnr and _f both use slot 7". Its slot commands, file drop and PGPatcher lock (`lock_cnr`) are slot 7's. The same holds for a set with both a `_g` and an `_sk` on slot 3.
 - A `_coat` map fills the Subsurface row, which then reads **Coat colour + strength**: its alpha is the coat strength and is kept.
 - A complex material `_m` (packed or loose) has no row. Its **Enable parallax** box sits under the rows, with a packed `_m`'s fill rows ([Texture settings panel](GUI-Texture-Panel#centre)).
 - When RNM normal layers are active, the normal row has an outline in the accent colour (teal); see [RNM normal layers](GUI-Helpers-RNM-and-Cubemaps#rnm-normal-layers).
@@ -35,15 +35,15 @@ A row has these columns:
 | *Slot* | The title; weak when the slot is empty; a lock when pinned. |
 | Thumbnail | Click selects, double-click expands. The PGPatcher lock padlock and its hover are on it. |
 | *File* | The name cut to fit (the full name and size on hover), and under it the dimensions and file size. |
-| *Format* | The format dropdown (format and tag together, one undo step). An empty slot shows **Assignâ€¦** here, which opens the slot menu, headed by the slot's name ("Emissive / Skin (slot 3)"). A packed output's recipe and fills sit under the dropdown. |
+| *Format* | The format dropdown (format and tag together, one undo step). An empty slot shows **Assign…** here, which opens the slot menu, headed by the slot's name ("Emissive / Skin (slot 3)"). A packed output's recipe and fills sit under the dropdown. |
 | *Flags* | Small toggles, each with a hover: **Match on this** (Diffuse, Normal: PGPatcher applies the entry to meshes with this exact texture in this slot; see [Matching](GUI-PGPatcher-JSON#pgpatcher-settings)) and **Opaque** (Diffuse: strips alpha, so the diffuse is fully opaque). |
 | *Status* | A dot: green ready, amber a warning or decision, red blocks. Its hover gives the reason, such as "borrowed from X", "not used by the shader" or "RNM, 2 layers". |
 
-![The menu Assignâ€¦ opens on an empty slot.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Set-Editor/assign-menu.png?raw=true)
+![The menu Assign… opens on an empty slot.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Set-Editor/assign-menu.png?raw=true)
 
 While a set is selected, the Textures and Sets columns give the centre at least 540 px, down to their own minimums.
 
-**Slot commandsâ€¦** on a row offers *From this set*, *Path*, *Clear* and *Pin slot N* (the sdc pin), each one undo step. *From this set* is off, with "This set has no file for this slot", when the set has none. Right-click on a row opens the full [slot menu](GUI-Sets-Column#slot-menus), which also has *From another set*, the pin and the PGPatcher lock.
+**Slot commands…** on a row offers *From this set*, *Path*, *Clear* and *Pin slot N* (the sdc pin), each one undo step. *From this set* is off, with "This set has no file for this slot", when the set has none. Right-click on a row opens the full [slot menu](GUI-Sets-Column#slot-menus), which also has *From another set*, the pin and the PGPatcher lock.
 
 ## Packed channel sources
 
@@ -63,8 +63,8 @@ A file dropped on a slot row fills that slot, as one undo step, when it is a tex
 
 ## Shader
 
-The set's **Shader** dropdown lists the shaders the current Mode offers. The pick reads "(auto)" when Tessalith chose it, and "(fallback)" when the shader you asked for does not exist under the current Mode and `default` stands in. **Auto** clears your choice. Warnings (a missing or unused map, an unavailable shader) show on the set card's **âš  n** button. A scanned mod's meshes decide the auto pick unless a PBR or skin member, a complex `_m` or a `_p` does. How each shader is picked and what it changes is in [Set shaders](Set-Shaders#set-shaders).
+The set's **Shader** dropdown lists the shaders the current Mode offers. The pick reads "(auto)" when Tessalith chose it, and "(fallback)" when the shader you asked for does not exist under the current Mode and `default` stands in. **Auto** clears your choice. Warnings (a missing or unused map, an unavailable shader) show on the set card's **⚠ n** button. A scanned mod's meshes decide the auto pick unless a PBR or skin member, a complex `_m` or a `_p` does. How each shader is picked and what it changes is in [Set shaders](Set-Shaders#set-shaders).
 
 ## Path pickers
 
-The â–¾ beside the input name box, and the â–¾ beside a match path or a mesh path in the [JSON editor](GUI-PGPatcher-JSON#the-json-editor), open a list of known paths with a filter box. It closes on a pick, on Esc, or on a click outside.
+The ▾ beside the input name box, and the ▾ beside a match path or a mesh path in the [JSON editor](GUI-PGPatcher-JSON#the-json-editor), open a list of known paths with a filter box. It closes on a pick, on Esc, or on a click outside.

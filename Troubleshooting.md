@@ -45,7 +45,7 @@ Or rename the file `_normalgl`, `_normaldx` or `_n` (`_n` means DirectX). Nothin
 
 ### A texture is black under torchlight
 
-Look for `CHK-GREEN-GUESS` on its normal map (the â“˜ badge on the set card, or the texture's settings panel). A normal map whose green channel points the wrong way lights from the wrong side. The check reads the map's slopes and says it "looks OpenGL"; it is a hint, weak on straight ridges. If it is right, press **Treat as OpenGL (flip green)**, or set `channels.green_convention = "opengl"` on the file. A `CHK-Z-SIGN` row on the same map means its blue channel points the wrong way too.
+Look for `CHK-GREEN-GUESS` on its normal map (the ⓘ badge on the set card, or the texture's settings panel). A normal map whose green channel points the wrong way lights from the wrong side. The check reads the map's slopes and says it "looks OpenGL"; it is a hint, weak on straight ridges. If it is right, press **Treat as OpenGL (flip green)**, or set `channels.green_convention = "opengl"` on the file. A `CHK-Z-SIGN` row on the same map means its blue channel points the wrong way too.
 
 ### Dark seams at a distance
 
@@ -81,7 +81,7 @@ Raw maps are packed only under the target that reads them. Under `vanilla`, only
 
 ### My opacity map is not used
 
-An `_opacity` file (or a mask you gave the role Opacity) fills the alpha of its set's colour texture. Its GUI row, in the Helpers group under the tiles, says "â†’ <texture> alpha" when it is used and "not used" with the reason when it is not; on the command line the reason is the `PACK-UNUSED-INPUT` message. The reasons, and what to do:
+An `_opacity` file (or a mask you gave the role Opacity) fills the alpha of its set's colour texture. Its GUI row, in the Helpers group under the tiles, says "→ <texture> alpha" when it is used and "not used" with the reason when it is not; on the command line the reason is the `PACK-UNUSED-INPUT` message. The reasons, and what to do:
 
 | Reason | Why | Fix |
 |---|---|---|
@@ -113,7 +113,7 @@ It needs the Windows system font Segoe UI (`segoeui.ttf`) and says so if it is m
 
 ### The 3D preview shows plain textures
 
-What the PGPatcher simulation needs is in [What it assumes](GUI-Set-Preview-3D#what-it-assumes). If "Community Shaders not found" shows, use **Shader folderâ€¦** to point at your Community Shaders mod folder.
+What the PGPatcher simulation needs is in [What it assumes](GUI-Set-Preview-3D#what-it-assumes). If "Community Shaders not found" shows, use **Shader folder…** to point at your Community Shaders mod folder.
 
 ### Leftover .sdc-*.tmp files
 
@@ -131,13 +131,13 @@ A hard abort can leave temporary files in the output folders ([atomic writes](Va
 | `--allow <X>: unknown code` | A misspelt code. |
 | `--set '<s>': unknown field '<f>'` | A misspelt field name. |
 | `--set '<s>': unknown sub-type '<id>'` | A misspelt sub-type. |
-| `--set '<s>': a sub-type scope cannot set the sub-type` | `subtype:<id>.subtype=â€¦`. |
+| `--set '<s>': a sub-type scope cannot set the sub-type` | `subtype:<id>.subtype=…`. |
 | `--set '<s>': reencode takes true or false` | |
 | `--set '<s>': a set scope sets only `shader`` | `set:<id>.<anything but shader>`. |
 | `--subtype <id> is unavailable under <Target> (CFG-UNAVAILABLE)` | `validate` with a sub-type the target lacks. |
 | `unknown preset '<id>'` | A preset id that is not loaded. |
 | `preset inheritance cycle at '<id>'` | Presets whose `base` chain loops. |
-| `<file>: config schema_version N is newer than this sdc supports (1)` | A config written by a newer version. A preset gives `preset schema_version N is newer â€¦`. |
+| `<file>: config schema_version N is newer than this sdc supports (1)` | A config written by a newer version. A preset gives `preset schema_version N is newer …`. |
 | `<file>: <key>: removed in 2.0; <fix>` | A key or value that Tessalith 2.0 no longer reads (for example `subtype = "rfaos"`: use `skin_rfaos`). The text names the key and what to write; `--set` gives the same text. The file is read-only in the GUI until fixed. <!-- D:FM10 --> |
 | `[files] is only valid in a project sdc.toml, not in <path>` | `[files]` or `[inputs]` in the user config. |
 | `schema all needs --out <dir>` | |

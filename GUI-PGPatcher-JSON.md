@@ -22,7 +22,7 @@ A PBR set under `cs` has the settings PGPatcher reads in the set editor's **Mate
 | CS PBR records | Community Shaders' PBR texture set and material object blocks ([Set materials](GUI-Set-Materials#community-shaders-pbr-records)). |
 | Advanced TruePBR settings | Path contains, Mesh path contains, Rename; UV and cubemap (Smooth angle, Auto UV, UV scale, Cubemap path); vertex colours and depth; Texture locks. Starts closed. |
 
-A **PGPatcher JSON editorâ€¦** button beside the Material tab opens the [JSON editor](#the-json-editor).
+A **PGPatcher JSON editor…** button beside the Material tab opens the [JSON editor](#the-json-editor).
 
 **Headers.** A header shows the group title and, right-aligned, its value: Subsurface Off / Standard / Foliage, Coat / Emissive / Glint / Fuzz "on" (or "off" while the card is kept, below), NiAlphaProperty "set" or "off", Matching "2 matches" or an amber "matches nothing", CS PBR records "N records".
 
@@ -44,16 +44,16 @@ A **PGPatcher JSON editorâ€¦** button beside the Material tab opens the [JSO
 - A project that stores both shows "Standard + Foliage (conflict)" and is not rewritten until you pick a mode.
 - Export asks first on a conflict, on Foliage for a set whose scanned meshes are not Tree Anim, and on Standard for a set whose scanned meshes are Tree Anim (these two need a scan).
 
-**Numbers.** Numbers cannot go below 0, and strengths, weights and opacities stay within 0â€“1. A typed value outside the range is clamped, and the box says "clamped to â‰¥ 0" or "clamped to 0â€“1". A value hand-edited in `sdc-project.toml` shows as it is, with the same note, and the JSON gets it clamped. The glint log density has no limit. Keys whose useful values span a wide range (displacement, emissive scale, specular levels) speed up as their value grows.
+**Numbers.** Numbers cannot go below 0, and strengths, weights and opacities stay within 0–1. A typed value outside the range is clamped, and the box says "clamped to ≥ 0" or "clamped to 0–1". A value hand-edited in `sdc-project.toml` shows as it is, with the same note, and the JSON gets it clamped. The glint log density has no limit. Keys whose useful values span a wide range (displacement, emissive scale, specular levels) speed up as their value grows.
 
 **Colours.** Every colour input has a swatch that opens a colour square and a `#RRGGBB` box (the `#` is optional, case is ignored). The box commits on Enter or focus loss; invalid text gets a red outline and is not applied.
 
 - Beside a TruePBR swatch (the coat colour included) are three number boxes, one float per channel (3 decimals) from 0 to 10. <!-- D:AG133 --> A channel above 1.0 is real (fuzz colour 1.25 is common).
-- The swatch and the hex box show the colour clamped to 1.0, and write 0â€“1 values only when you change the colour through them, so opening the colour square and closing it leaves a stored 1.25 alone. The JSON gets the value as stored (0.08 stays 0.08).
-- A colour saved as 0â€“255 whole numbers reads as value/255 and is written unchanged until you edit it.
+- The swatch and the hex box show the colour clamped to 1.0, and write 0–1 values only when you change the colour through them, so opening the colour square and closing it leaves a stored 1.25 alone. The JSON gets the value as stored (0.08 stays 0.08).
+- A colour saved as 0–255 whole numbers reads as value/255 and is written unchanged until you edit it.
 - Switching **Fuzz** on starts from colour 0.08, 0.08, 0.08 and weight 1.
 
-**Reset** (â†º) returns one field to its default. There is no whole-set reset; *Reset all settings for N selectedâ€¦* clears the selected textures' own entries.
+**Reset** (↺) returns one field to its default. There is no whole-set reset; *Reset all settings for N selected…* clears the selected textures' own entries.
 
 PGPatcher's own `default` block is fixed: you cannot edit defaults. Each entry writes `emissive`, `parallax` and `subsurface` only when on, and omits the three numbers when unset or equal to the fixed value.
 
@@ -61,9 +61,9 @@ PGPatcher's own `default` block is fixed: you cannot edit defaults. Each entry w
 
 **Matching** lists the exact texture paths the entry matches. The entry applies when any of them matches. The diffuse path is on by default.
 
-- **+** adds a row for slot 3 to 8. A slot that holds a texture starts from the set's path for it; any other slot starts empty and says "this row matches nothing until a path is entered" (an empty row is not written to the JSON). **Ã—** removes a row.
+- **+** adds a row for slot 3 to 8. A slot that holds a texture starts from the set's path for it; any other slot starts empty and says "this row matches nothing until a path is entered" (an empty row is not written to the JSON). **×** removes a row.
 - A set that matches nothing is left out of the JSON, and Export asks first.
-- A renamed set has one match: it says "renamed: matches by diffuse (PGPatcher rename needs match_diffuse)", and its entry is written as `match_diffuse` + `rename`, with no `match1`â€“`match8`. **+**, **Match on this** and the JSON editor's Match entries are greyed out while it has its one match, with the reason on hover. Extra rows from before the rename stay, say "not written", and Export asks about them. Path contains is treated the same way: a renamed set takes none, and one already there is not written and is marked so.
+- A renamed set has one match: it says "renamed: matches by diffuse (PGPatcher rename needs match_diffuse)", and its entry is written as `match_diffuse` + `rename`, with no `match1`–`match8`. **+**, **Match on this** and the JSON editor's Match entries are greyed out while it has its one match, with the reason on hover. Extra rows from before the rename stay, say "not written", and Export asks about them. Path contains is treated the same way: a renamed set takes none, and one already there is not written and is marked so.
 
 **Rename** (Advanced TruePBR settings) takes a new file name only, no folders. The outputs keep the matched texture's folder under `textures\pbr\` and take the new name, and Tessalith writes it to the JSON next to the matched diffuse as `match_diffuse`, the key PGPatcher renames from. If matches point at different textures and Rename is empty, a warning says the output prefix depends on which one hits first: edit the match paths so they point at the same texture.
 
@@ -71,12 +71,12 @@ PGPatcher's own `default` block is fixed: you cannot edit defaults. Each entry w
 
 The collapsible **NiAlphaProperty** group holds the schema's `alphaprop_*` keys, which set the alpha blending and alpha testing of the shape in the NIF. A key that is off is not written, and each key that is set has a **reset** button.
 
-- **Override flags** writes `alphaprop_flags`. The controls under it (Enable blending, Source and Destination blend mode, Enable testing, Test function) compose the number as NifSkope does, and "= 4844" shows it with an **edit raw** box (0â€“65535; anything else is outlined red and not written). Switching it on starts at 4844: testing on, Greater, Src Alpha / Inv Src Alpha, blending off.
+- **Override flags** writes `alphaprop_flags`. The controls under it (Enable blending, Source and Destination blend mode, Enable testing, Test function) compose the number as NifSkope does, and "= 4844" shows it with an **edit raw** box (0–65535; anything else is outlined red and not written). Switching it on starts at 4844: testing on, Greater, Src Alpha / Inv Src Alpha, blending off.
 - **No sorter (no effect in Skyrim SE)** comes last. A RenderDoc capture showed the game draws a blended shape in its stored triangle order whether bit 13 is set or not, so it is kept only so a stored value round-trips; Tessalith never sets it.
-- **Alpha test threshold** writes `alphaprop_thresh` (0â€“255, starts at 128).
+- **Alpha test threshold** writes `alphaprop_thresh` (0–255, starts at 128).
 - **Create NiAlphaProperty if missing** gives shapes without one a new property. Without it, the flags and threshold change only shapes that already have one, and Export warns about that.
 - **Delete NiAlphaProperty** removes the property and wins over the other alpha keys of the entry: they are greyed, and Export warns if any is set.
-- A hand-edited `4844.0` reads as 4844. A negative, fractional or too large value shows an amber "stored â€¦ is not valid" note (the key counts as set, and the first edit replaces it).
+- A hand-edited `4844.0` reads as 4844. A negative, fractional or too large value shows an amber "stored … is not valid" note (the key counts as set, and the first edit replaces it).
 
 The JSON editor lists the same keys.
 
@@ -90,7 +90,7 @@ After a complete export, Export writes `<export folder>\PBRNIFPatcher\<name>.jso
 
 ## The JSON editor
 
-Open it with **PGPatcher JSON editorâ€¦** in the header's **Export to â–¾** menu (**More â–¾** with no project open), the **PGPatcher JSON editorâ€¦** button beside the Material tab, or the command palette. It shows the whole PGPatcher JSON as a tab of the centre column, with **Pop out**, **Dock** and **Close** as the preset creator has ([Presets](GUI-Presets#presets)): one entry per TruePBR set, then the delete sections. A popped-out editor is a window titled "PGPatcher JSON â€” Tessalith". Advanced skin sets have no entry.
+Open it with **PGPatcher JSON editor…** in the header's **Export to ▾** menu (**More ▾** with no project open), the **PGPatcher JSON editor…** button beside the Material tab, or the command palette. It shows the whole PGPatcher JSON as a tab of the centre column, with **Pop out**, **Dock** and **Close** as the preset creator has ([Presets](GUI-Presets#presets)): one entry per TruePBR set, then the delete sections. A popped-out editor is a window titled "PGPatcher JSON — Tessalith". Advanced skin sets have no entry.
 
 ![The JSON editor.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-PGPatcher-JSON/json-editor.png?raw=true)
 
@@ -99,7 +99,7 @@ Its top field, **JSON name:**, is the JSON's file name (by default the folder na
 - Each PBR set's entry is a pill with its title, output prefix and **Show** (selects the set and brings its editor to the front), then its keys as small pills with the same controls as the Material tab's groups. A key whose feature is off reads "kept, not used". Each entry has a **Collapse** / **Expand** button.
 - **+ key** adds any schema key. Keys Tessalith does not know are shown in amber and kept as written; they can be removed.
 - A texture match pill picks how it matches: *Match: exact, slot N (diffuse)* (`matchN`) or *path contains*. A set's own diffuse path reads *derived from the set*. A lock key reads *Keep the original texture (PGPatcher won't replace it): diffuse* (`lock_diffuse`, shown on hover).
-- The **â–¾** [path picker](GUI-Set-Editor#path-pickers) on a match lists the scan's textures for that slot, or every known texture path. The *mesh path contains* pill (`nif_filter`) has a picker of folders that hold scanned meshes. Without a scan, the pickers list only the project's own paths.
+- The **▾** [path picker](GUI-Set-Editor#path-pickers) on a match lists the scan's textures for that slot, or every known texture path. The *mesh path contains* pill (`nif_filter`) has a picker of folders that hold scanned meshes. Without a scan, the pickers list only the project's own paths.
 - **+ Add a delete section** adds an entry that belongs to no set and makes PGPatcher delete the shapes it matches, for example a vanilla glow shape the PBR base shape replaces. Sections are saved as `[[pgp_sections]]` in `sdc-project.toml` (keys `match1` to `match8`, `path_contains`, `nif_filter`) and written with `delete: true` after every set's entry. A section with no texture match is not written.
 - A delete section that hits one of your sets (by exact match on the set's texture, or `path_contains` in its diffuse path) strikes that set's pill through, outlines it amber and warns. The set editor shows the same warning, with a button to the editor.
 - The header reads "N errors, M warnings". Errors are what blocks Export (a red line under the entry they belong to); warnings are what Export asks about (an amber line). A problem that belongs to no entry (the JSON name, a set that matches nothing) is listed in a **General** box at the top.
