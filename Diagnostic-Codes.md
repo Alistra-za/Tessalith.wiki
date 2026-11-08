@@ -17,7 +17,7 @@ Every warning has a code and a severity:
 
 | Code | Severity | Meaning | Fix |
 |---|---|---|---|
-| `IN-DUPLICATE` | blocking | Two inputs would write one output, or two outputs land on one path (for example two packed outputs after a raw map moved to another set). The first keeps the path. | Exclude or rename one, or change an output path. |
+| `IN-DUPLICATE` | blocking | Two inputs would write one output (two raw maps of one name write nothing, so they are not counted), or two outputs land on one path (for example two packed outputs after a raw map moved to another set). The first keeps the path. | Exclude or rename one, or change an output path. |
 | `IN-DDS-SKIPPED` | info | A DDS input is not re-encoded by default. | Use the source, or set `reencode = true`. |
 | `IN-PACKING-INPUT` | warning | A raw map is not packed because its recipe is off (`packing.enabled = false`). | Enable packing, or give the file a sub-type. |
 | `IN-GREEN-UNSTATED` | info | A plain `_normal`/`_nrm`/`_norm` does not state its green convention; it was converted as DirectX. | Set `channels.green_convention = "opengl"` if it is an OpenGL map. |
@@ -100,7 +100,7 @@ Every warning has a code and a severity:
 |---|---|---|---|
 | `SET-MISSING-COMPANION` | info | A PBR set lacks `_n` or a roughness member, an `_msn` lacks `_s`, or a `_flow` lacks `_n`. | Add it, or ignore. |
 | `SET-COMPANION-DDS` | warning | The companion exists only as DDS, so there is no bake. | Supply the source, or opt the DDS in. |
-| `SET-BAKE-RATIO` | warning | `_n` and the roughness member are not powers of two with one aspect; bake off. | Resize. |
+| `SET-BAKE-RATIO` | warning | No longer raised: every size pair bakes. An `allow` list naming it still loads. | Nothing. |
 | `SET-EDIT-STALE` | info | A set edit or `set:` override names a set or file that does not exist. | Fix or remove it. |
 | `SUG-LOW-CONFIDENCE` | blocking | A sub-type or alpha meaning is unconfirmed. | Confirm it, or `--accept-suggestions high` for High ones. |
 | `SUG-CONTRADICTION` | warning | The content contradicts the suffix. | Confirm or change the sub-type. |

@@ -15,19 +15,19 @@ A card's first row has:
 - the set's **position number**: its place in the full order, 1 to N (a filter never renumbers it);
 - the **≡** reorder handle;
 - the set's name;
-- a status **pill**: a dot plus what the set is ("vanilla", "PBR → JSON", "PBR Landscape" or "skin"). The dot is red when the set blocks export, amber when it is not ready, green when it is ready. Every set has one, including a set you created that has no key yet;
+- a status **pill**: a dot plus what the set is ("vanilla", "PBR → JSON", "PBR, no JSON" for a PBR set without a PBR albedo, "PBR Landscape" or "skin"). The dot is red when the set blocks export, amber when it is not ready, green when it is ready. Every set has one, including a set you created that has no key yet;
 - at the right, "⚠ n" when the set has problems. It opens the set's problems.
 
 Hover the pill for the long text: what the set writes ("PBR Landscape → CS + PGPatcher JSON", "→ CS JSON", "→ PGPatcher JSON (no CS records yet)", "PBR Landscape (no JSON yet)"), a file with no match, a blocking problem, and the recipe status (run, conflict, disabled, failed) of each packed output.
 
-The **shader** combo under the first row takes the card's whole width. Under it is one **slot chip** per slot of the shader, lettered by the slot's suffix (D, N, RMAOS, P, G, SK, CNR, F, S):
+The **shader** combo under the first row takes the card's whole width. Under it is one **slot chip** per slot of the shader, lettered by the slot's suffix (D, N, RMAOS, P, G, SK, CNR, F, S); on an Advanced skin set the RMAOS chip, like that slot's title everywhere in the GUI, reads RFAOS: <!-- D:HE1 -->
 
 | Chip | Meaning |
 |---|---|
 | Thumbnail with the letter | A filled slot: the member's 32-point thumbnail. Click selects, double-click expands, drag moves it, right-click opens the [slot menu](#slot-menus). |
 | Dim box with the letter | An empty slot. |
 | Amber outline | Borrowed from another set (hover says which). It cannot be dragged out. |
-| Red **?** | A file the set expects that no file matches. |
+| Red **?** | A borrow whose set is gone, a set whose files are gone, or a named file that exists but isn't a texture this project reads. A deleted file's line clears itself, with an Info line in Messages. |
 
 Right-click a **?** chip for **Remove from set**: it takes that line (an `add`/`remove` path or a borrow) out of `sdc-project.toml` as one undo step. When none of the set's files is left it offers **Delete set** instead. Each such line is also a row in Problems with the same button. A member's own chip has **Remove from set** in its menu too; a borrowed chip uses the slot's **Clear**. While `sdc-project.toml` is read-only they are off, and their hover says why.
 
@@ -62,6 +62,7 @@ The pills and the shader are remembered in `gui.toml` with the window layout. Th
   - The **Rename** submenu has **Rename…** (the set's name), **Rename outputs…** (F2; the files the set writes) and **Rename inputs…** (read the source files under other names); see [Renaming](GUI-Bulk-and-Rename#renaming).
   - **Delete set** asks nothing. It is one undo step, and a toast "Deleted set name (N members)" has an **Undo** button, which works while nothing else was done since (otherwise use Undo in the header). The textures stay. Only a set you created can be deleted: an automatic set would regroup from the file names at once. A set whose files are all gone still shows, as missing, so you can delete its entry.
 - **Fill from names…** in a set's menu finds the textures in the set's folder that are named like its diffuse (or the set) plus a suffix the engine knows (`_n`, `_p`, `_g`, `_rmaos`, `_cnr`, `_s`, …, and exporter tails such as `_normal`) and are not in the set yet. A dialog lists each file with the slot it would fill, all ticked. A filled slot says "replaces <file>"; a pinned slot says "locked" and cannot be ticked. **Fill** (or **Enter**) moves the ticked files in as one undo step. **Esc** or **Cancel** closes it; a click outside does nothing.
+- **Map to texture set record…** writes the set's files where a plugin's record points ([below](#texture-set-records)).
 
 ![A set card's right-click menu.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Sets-Column/set-card-menu.png?raw=true)
 
@@ -76,11 +77,34 @@ The pills and the shader are remembered in `gui.toml` with the window layout. Th
 
 The moved set scrolls into view and keeps the selection.
 
+## Texture set records
+
+**Map to texture set record…** in a set's menu ties the set to a texture set record (`TXST`) of your plugins, so its files are written where the plugin points. It is greyed with "Scan your mods first" until a [scan](Mod-Scanning) with texture set records is available, and for a PGPatcher PBR set on Community Shaders ("PGPatcher PBR sets name their outputs in the JSON; use Rename outputs"). A mapped set's menu has **Change record…** and **Remove record mapping**, which puts the outputs back on their default names. <!-- D:HG8 -->
+
+- **The picker** lists the scan's winning records by EDID, with FormID, plugin and colour path; when an override wins, the winning plugin follows the defining one. Typed words must all appear in the EDID, plugin, FormID or colour path. Up and Down move the highlight. A picked row lists each of the set's files with the path it will write, or "keeps its own path". **Map** stores the mapping; Enter does not, and neither does a click outside. **Cancel** or Esc closes with nothing changed. <!-- D:HG8 -->
+- **The record is keyed by plugin and FormID**, not EDID, which a plugin may repeat. The FormID is the plugin's own without its first two digits (`0x05000814` is `0x814`), and the plugin is the one that defines the record, so an override in another plugin finds the same record. <!-- D:HG8 -->
+- **Where it is stored.** `[sets.txst]` in `sdc-project.toml` holds the key, the EDID and a copy of the record's paths, so a new scan never moves an output by itself. Mapping to another record, or removing the mapping, turns every cleared fill back on.
+- **The card** shows `Record: Arch_skinbody_elf (0x814, Arch_Resources.esp)`; its hover lists `slotN: path`, adding "(from the record)" where the set writes none itself.
+
+A file in a slot the record names is written at the record's path, ahead of **Rename outputs**. A file with no slot in the record (`_wet`, `_detail_n`, a slot the record leaves empty) keeps its path, and no type or format changes. A record path outside the project's `textures/` folder, or not `.dds`, is never written. Two sets writing one record path give the duplicate-output row, so each needs its own record. A file already at a record's path that Tessalith did not write is kept and reported as `OUT-UNKNOWN-EXISTING` until you delete it or choose overwrite ([how](Validation-and-Output#re-runs-and-if-changed)). <!-- D:HG5,HG6 -->
+
+An empty slot of a mapped set reads one of three ways:
+
+| Row | Meaning |
+|---|---|
+| Amber, borrowed | The record's path is written by another set in the project. Nothing is added to `sdc-project.toml`, and one `_n` is written. A skin set that takes its normal this way also takes that set's `_wet` and `_detail_n`. <!-- D:HG7 --> |
+| Grey **From record: body_s.dds** | No set writes the path. The slot counts as supplied: no missing-map warning, and the file is not checked. |
+| **empty** | The record names nothing for the slot. |
+
+A file the set has, an explicit borrow and a pin win over a fill. A record's colour map is never borrowed. **Clear** on a filled slot turns the fill off, and its missing-map warning returns; **From {set}** in the slot's menu turns it back on, or **Use the record's slot** once no set writes that path. <!-- D:HG7,HG9 -->
+
+After a scan, a mapped set whose stored paths differ from the record's winning copy gets a Problems row "Record {EDID} changed" with **Use new paths**. A record missing from a non-empty scan gets an Info row, and the mapping stays; an empty scan says nothing. <!-- D:HG8 --> `sdc convert` does not read `sdc-project.toml`, so it has no mappings or fills: an `_rfaos` bakes without the shared normal, and a shared set's maps type as `normal` and `backlight_tint`.
+
 ## Slot menus
 
 Right-clicking a slot row in the set editor, or a member chip on a card, opens a menu for that slot:
 
-- The slot commands *From this set*, *Path* and *Clear*. Each is one undo step.
+- The slot commands *From this set*, *Path* and *Clear*. Each is one undo step. On a borrowed slot, *From this set* and *Clear* both drop the borrow and any slot command stored with it. <!-- D:HC7 -->
 - *From another set*: links the slot to a map of another set. The link writes that map's output path when it has one (a TruePBR set's packed output), otherwise the `textures\...` path its export writes (the source's folder with the output's name, so `leaf_normal.png` links as `leaf_n.dds`). A map with neither is greyed out, so a link never points at nothing. A link needs the same slot kind, so the shared slots (glow / skin_sk, coat / fuzz) never offer the other kind.
 - *Pin this slot (always use this file)* / *Unpin this slot* (hover: "Pinned slots refuse other files (sdc.toml pin)"). A pinned slot shows a lock icon and keeps its fill in Tessalith; the Slot commands window has a box per slot named *Pin slot N (always use this file)*, with "locked" on hover.
   - It refuses a drag in or out and the slot commands. Bulk edits skip it with the reason *slot locked*, or *slot locked in <set>* when the fill is borrowed from another set.

@@ -23,7 +23,7 @@ Each set is made for one Skyrim shader. The shader decides which maps the set sh
 | `landscape` | diffuse, `_n` | |
 | `complex_grass` | the complex-grass texture | |
 
-A missing required map gives `SHADER-MISSING-MAP`; a member the shader does not use gives `SHADER-EXTRA-MAP`. Both are warnings, and extra members still convert.
+A missing required map gives `SHADER-MISSING-MAP`; a member the shader does not use gives `SHADER-EXTRA-MAP`. Both are warnings, and extra members still convert. The GUI drops the first for a map that a scanned mesh or texture set record already fills beside the set's diffuse.
 
 ### How the shader is picked
 
@@ -60,7 +60,7 @@ In the GUI, a format or tag the new type does not allow is reset ([Encoding foll
 
 ### Gloss bake for a complex `_m` (opt-in)
 
-The gloss bake can also feed a complex-material `_m`'s green channel (glossiness). It is off by default. Set `mips.normal = "renormalize_bake"` (the GUI's *Normal handling: Renormalise and bake*) on the set's `_n` to turn it on: every smaller mip of the `_m` gets the detail its normal map loses, so distant surfaces shimmer less. Mip 0 is unchanged unless the normal is larger than the `_m`. The `_n` must meet the bake's conditions ([Variance bake](Texture-Packing#variance-bake)); otherwise the `_m` is written unbaked. The setting lives in `sdc.toml`, so the CLI writes the same bytes. A project with this value already set on a vanilla `_n` gets a changed complex `_m` on the next export.
+The gloss bake can also feed a complex-material `_m`'s green channel (glossiness). It is off by default. Set `mips.normal = "renormalize_bake"` (the GUI's *Normal handling: Renormalise and bake*) on the set's `_n` to turn it on: every smaller mip of the `_m` gets the detail its normal map loses, so distant surfaces shimmer less. Mip 0 is unchanged. The `_n` must meet the bake's conditions ([Variance bake](Texture-Packing#variance-bake)); otherwise the `_m` is written unbaked. The setting lives in `sdc.toml`, so the CLI writes the same bytes. A project with this value already set on a vanilla `_n` gets a changed complex `_m` on the next export.
 
 ## Height maps and the artist checks
 
