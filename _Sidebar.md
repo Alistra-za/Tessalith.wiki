@@ -15,6 +15,7 @@ Making textures
 Community Shaders materials
 
 - [PGPatcher settings and the JSON](GUI-PGPatcher-JSON)
+- [Specular reference (F0 by material)](Specular-Reference)
 - [PBR Landscape, Advanced skin, grass, XPMF and CS PBR records](PBR-Landscape)
 
 Checking before release
