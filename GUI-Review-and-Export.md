@@ -35,7 +35,7 @@ Use these when you're tuning one set and don't want to wait for the whole mod, o
 
 Review opens in the bottom panel, not a dialog, for a blocker, an undecided texture, a PGPatcher JSON edited outside Tessalith, or pending NIF edits. It doesn't lock the window: keep editing and its lists update. It never exports by itself, even when you decide the last texture, and Enter does nothing there. Its **Export** is the only way out.
 
-![The Review tab.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/gui/GUI-Review-and-Export/review-tab.png?raw=true)
+![The Review tab.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Review-and-Export/review-tab.png?raw=true)
 
 - **Blockers** (red) have **Go to set** or their own button. A missing export folder, a missing preset (**Choose preset…**) and a read-only `sdc.toml` count as blockers. <!-- D:FP8 --> Export stays greyed with the reason ("Fix 2 blockers first").
 - **Undecided** rows carry the same buttons as Problems, and **Accept all suggestions**: [Deciding from the list](GUI-Problems#deciding-from-the-list). Warnings aren't listed here; they are Problems rows and never hold back Export.

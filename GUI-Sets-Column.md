@@ -10,7 +10,7 @@ Under it is one chip per slot of the shader, lettered by the slot's suffix. On a
 
 A set whose files are all DDS inputs Tessalith doesn't re-encode, such as a released mod's, is listed as "vanilla" with empty slots and no JSON entry. **Re-encode this file** on its diffuse makes it a full set.
 
-![A set card's right-click menu.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/gui/GUI-Sets-Column/set-card-menu.png?raw=true)
+![A set card's right-click menu.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Sets-Column/set-card-menu.png?raw=true)
 
 The card's right-click menu holds **Export set** ([Exporting part of the project](GUI-Review-and-Export#exporting-part-of-the-project); with two or more sets selected it reads **Export n sets**), **Rename**, **Edit match…** ([PGPatcher settings and the JSON](GUI-PGPatcher-JSON#matching)), **Remove member**, **Delete set**, **Move to group** ([Groups](#groups)), **Move up**, **Move down**, **Move to…**, and **Map to target…** (**Change mapping…** once mapped; [Set editor](GUI-Set-Editor#mapping-to-a-target)). Right-clicking a member that fills a slot opens that slot's menu instead: [Slot menus](GUI-Set-Editor#slot-menus). The **Rename** submenu is [Renaming](GUI-Bulk-and-Rename#renaming).
 

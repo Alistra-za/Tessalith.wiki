@@ -6,7 +6,7 @@ For modders making `_e` environment maps (the Environment Map and Eye shaders, N
 
 Skyrim's world has X pointing east, Y north and Z up. Each face is named after the direction it shows:
 
-![Two diagrams. Seen from above: +Y north is face 2, +X east is face 0, −Y south is face 3, −X west is face 1. Seen from the side: +Z up, the sky, is face 4; −Z down, the ground, is face 5.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/cube-axes.svg?raw=true)
+![Two diagrams. Seen from above: +Y north is face 2, +X east is face 0, −Y south is face 3, −X west is face 1. Seen from the side: +Z up, the sky, is face 4; −Z down, the ground, is face 5.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/cube-axes.svg?raw=true)
 
 | Face | Index | Shows | File suffix |
 |---|---|---|---|
@@ -66,7 +66,7 @@ Tessalith never guesses a face. These are `CUBE-FACES` errors, and the faces are
 
 ### Crosses and strips
 
-![Four layouts. Horizontal cross: +Y north on top; −X west, +Z sky, +X east, −Z ground across the middle; −Y south below. Vertical cross: the same, with −Z ground at the bottom, turned 180°. Horizontal strip and vertical strip: +X, −X, +Y, −Y, +Z, −Z in order.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/cube-layouts.svg?raw=true)
+![Four layouts. Horizontal cross: +Y north on top; −X west, +Z sky, +X east, −Z ground across the middle; −Y south below. Vertical cross: the same, with −Z ground at the bottom, turned 180°. Horizontal strip and vertical strip: +X, −X, +Y, −Y, +Z, −Z in order.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/cube-layouts.svg?raw=true)
 
 4:3 is a horizontal cross, 3:4 a vertical cross, 6:1 a horizontal strip, 1:6 a vertical strip. The match is exact, and cell positions are the ones texassemble uses. Cells are read as stored faces; Tessalith never moves a face to another cell.
 
@@ -81,7 +81,7 @@ Like any DDS it is skipped (`IN-DDS-SKIPPED`) unless you set `reencode = true` o
 
 ### Dynamic marker
 
-![Six one-pixel faces. +X holds a colour with roughness in alpha; +Y and every other face is black.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/cube-marker.svg?raw=true)
+![Six one-pixel faces. +X holds a colour with roughness in alpha; +Y and every other face is black.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/cube-marker.svg?raw=true)
 
 Community Shaders and ENB read a 1×1 cube whose +Y is black as "reflect the live scene" instead of a picture (a dynamic cubemap). In Community Shaders the +X pixel then sets the reflection's colour (RGB) and roughness (alpha). For ENB, PGPatcher already applies a dynamic cubemap with every feature ENB supports.
 
@@ -89,7 +89,7 @@ Community Shaders and ENB read a 1×1 cube whose +Y is black as "reflect the liv
 
 On the command line: [CLI reference](CLI-Reference#cubemaps-from-the-command-line).
 
-![The marker cube dialog.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/gui/Cubemaps/marker-dialog.png?raw=true)
+![The marker cube dialog.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/Cubemaps/marker-dialog.png?raw=true)
 
 If your cube looks right in game, you can stop here.
 
@@ -97,7 +97,7 @@ If your cube looks right in game, you can stop here.
 
 Each edge of a face image points somewhere in the world. This is plain DirectX cube addressing, measured in game:
 
-![Six coloured squares, one per face, in file order. +X east: top edge points north, left edge points up. −X west: top north, left down. +Y north: top down, left west. −Y south: top up, left west. +Z sky: top north, left west. −Z ground: top north, left east.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/cube-faces.svg?raw=true)
+![Six coloured squares, one per face, in file order. +X east: top edge points north, left edge points up. −X west: top north, left down. +Y north: top down, left west. −Y south: top up, left west. +Z sky: top north, left west. −Z ground: top north, left east.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/cube-faces.svg?raw=true)
 
 Compared with standing in the middle of the cube, every stored face is mirrored. If your six images are views from the centre (sky at the top for the four side views, north at the top for sky and ground), set these per face:
 
@@ -160,7 +160,7 @@ The default is one source cell rounded to a power of two, at most 4096 ([`cubema
 
 A texture whose sub-type is **Cubemap** (under *Other* in the sub-type dropdown) gets a **Cubemap** section in its settings panel with the **Source**, **Orientation**, **Colour grade** and **Look** groups. Everything it writes goes to `sdc.toml` as the matching `cubemap.*` key.
 
-![The panel of a six-face cubemap.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/gui/Cubemaps/cube-panel.png?raw=true)
+![The panel of a six-face cubemap.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/Cubemaps/cube-panel.png?raw=true)
 
 - A six-file set is one item in the Textures column; its settings are written to all six face entries so the faces keep matching.
 - Colours are raw 0 to 255 codes, not gamma-converted.

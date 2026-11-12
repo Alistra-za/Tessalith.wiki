@@ -29,7 +29,7 @@ Notice:
 
 Start `tessalith.exe`, click **Open folder…** and pick `C:\Work\IronPlate`, or drag the folder onto the window. Nothing is written yet. **Mode** (in the Presets tab) should read `cs`.
 
-![The start screen with two recent folders.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/gui/GUI-Main-Window/start-screen.png?raw=true)
+![The start screen with two recent folders.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Main-Window/start-screen.png?raw=true)
 
 ### Settle the undecided textures
 
@@ -37,13 +37,13 @@ A tile with an amber border is undecided: Tessalith won't guess what it is. The 
 
 Answer what the centre column asks: a sub-type dropdown and **Confirm**, the alpha dropdown and **Confirm**, **Treat as OpenGL (flip green)** for a normal map's green channel, or **Acknowledge for this texture** for a blocking warning. Each answer is written to `sdc.toml` as a `[files]` entry. The three raw maps are rows in the **Helpers** group under the tiles, showing → ironplate_rmaos. They feed the `_rmaos` and need no answer.
 
-![The texture settings of a fern texture in the demo project.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/gui/GUI-Texture-Panel/texture-panel.png?raw=true)
+![The texture settings of a fern texture in the demo project.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Texture-Panel/texture-panel.png?raw=true)
 
 ### Check the set
 
 Click `ironplate` in the Sets column. **Shader** should read `pbr` (auto). TruePBR settings are optional, and **Matching** stays on the diffuse path.
 
-![The set editor for a set in the demo project.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/gui/GUI-Set-Editor/set-editor.png?raw=true)
+![The set editor for a set in the demo project.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Set-Editor/set-editor.png?raw=true)
 
 ### Export
 
@@ -51,7 +51,7 @@ Click `ironplate` in the Sets column. **Shader** should read `pbr` (auto). TrueP
 2. Optional: in the JSON editor (**Export to ▾ → PGPatcher JSON editor…**), set **JSON name:**, the name of the PGPatcher JSON. It defaults to the folder name.
 3. Press **Export**. If Review opens first, something is undecided or blocking: fix it or tick it there, then press Review's **Export** ([Review and Export](GUI-Review-and-Export)).
 
-![The Review tab in the demo project.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/gui/GUI-Review-and-Export/review-tab.png?raw=true)
+![The Review tab in the demo project.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Review-and-Export/review-tab.png?raw=true)
 
 You get the DDS tree, plus `<export folder>\PBRNIFPatcher\<name>.json` for every PBR set that exported completely.
 

@@ -6,7 +6,7 @@ For anyone with one texture selected who wants to change how it encodes, or to a
 
 The centre column groups a texture's settings as Type, Alpha, Mipmaps and Compression. Each value says where it came from, for example "from sdc.toml", "suggested" or "from the meshes that use this texture". A line at the top gives the output format, size, mip count and VRAM; greyed options carry their reason on hover.
 
-![The settings of a fern texture.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/gui/GUI-Texture-Panel/texture-panel.png?raw=true)
+![The settings of a fern texture.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Texture-Panel/texture-panel.png?raw=true)
 
 ## Changing a setting
 
@@ -41,7 +41,7 @@ Every row writes one key of the texture's `[files]` entry. The values each key t
 | **Perceptual** | bc7e's own weights. Greyed on anything but colour without data alpha. | `perceptual = true` |
 | **Alpha ×2**, **×8**, **×16** | Alpha error counts 2, 8 or 16 times. | `bc7_weights` |
 
-I'd reach for ×8 as the alternative to BC3 on delicate alpha, because it keeps more RGB than BC3 does. ×16 suits a `_n` with specular in its alpha. The measurements are in [Research](Research) ([BC7 alpha weights](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/research/bc7e-tuning.md#bc7-alpha-weights-against-bc3-2026-10-21)).
+I'd reach for ×8 as the alternative to BC3 on delicate alpha, because it keeps more RGB than BC3 does. ×16 suits a `_n` with specular in its alpha. The measurements are in [Research](Research) ([BC7 alpha weights](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/bc7e-tuning.md#bc7-alpha-weights-against-bc3-2026-10-21)).
 
 ## Deciding
 
@@ -91,7 +91,7 @@ Unsaved edits put a dot in the window title until you **Save** (**Ctrl+S**); Exp
 
 The drawer at the right edge holds what isn't per texture or is rarely needed: the preset inspector ([Presets and targets](Presets-and-Targets)), **Live encode**, a few advanced texture fields, the artist checks ([Texture types](Texture-Types#artist-checks)), the **Analysis cache limit** ([Installation](Installation#where-tessalith-keeps-its-files)), the Also export recipe ([Set shaders and Also export](Set-Shaders#also-export-as-vanilla-and-cm)) and **Unmatched [files] entries**, with **Remove**, for entries that name no file. It edits one texture at a time, also with several selected. With a set open in 2D it is the set editor's last tab.
 
-![The Advanced drawer with the preset inspector.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/gui/GUI-Texture-Panel/advanced-drawer.png?raw=true)
+![The Advanced drawer with the preset inspector.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Texture-Panel/advanced-drawer.png?raw=true)
 
 ### Resize and size floor
 

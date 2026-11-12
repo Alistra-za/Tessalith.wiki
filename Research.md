@@ -1,23 +1,23 @@
 # Research behind the defaults
 
-For modders who ask why Tessalith picked a format, encoder or filter. One bullet per choice: what was measured, what it decided, and a link to the numbers in [docs/research](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/research/README.md). The newest bench is round 3, with the BC1 Dual rescore of 2026-11-04; each research page gives the date and build it measured.
+For modders who ask why Tessalith picked a format, encoder or filter. One bullet per choice: what was measured, what it decided, and a link to the numbers in [docs/research](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/README.md). The newest bench is round 3, with the BC1 Dual rescore of 2026-11-04; each research page gives the date and build it measured.
 
 ## What matters most
 
-- Picking the right format and colour space moves quality by 5 to 15 dB, and a semantic mistake (wrong tag, lost alpha data) breaks the texture ([why](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/research/encoder-benchmark.md#the-format-matters-more-than-the-encoder)).
+- Picking the right format and colour space moves quality by 5 to 15 dB, and a semantic mistake (wrong tag, lost alpha data) breaks the texture ([why](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/encoder-benchmark.md#the-format-matters-more-than-the-encoder)).
 - The top BC7 encoders sit within 0.16 to 0.32 dB of each other, so the encoder matters less than the format.
 
 ## Why these encoders?
 
-- **BC7:** bc7e at `veryslow` (level 5) is the default. In the only independent multi-encoder benchmark (Aras Pranckevičius, 2020) bc7e "slow" beat ISPC TC "slow" by 1.1 dB at about 10 times the speed. Locally, level 5 is within ±0.03 dB of level 6 at 0.22 against 0.28 s/Mpix. Level 4 isn't offered: it lost to level 3 on gradients ([bc7e tuning](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/research/bc7e-tuning.md)).
+- **BC7:** bc7e at `veryslow` (level 5) is the default. In the only independent multi-encoder benchmark (Aras Pranckevičius, 2020) bc7e "slow" beat ISPC TC "slow" by 1.1 dB at about 10 times the speed. Locally, level 5 is within ±0.03 dB of level 6 at 0.22 against 0.28 s/Mpix. Level 4 isn't offered: it lost to level 3 on gradients ([bc7e tuning](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/bc7e-tuning.md)).
 - **BC7 `max`:** an opt-in level. On 150 Skyrim textures it gained 0.18 dB RGB on diffuse and 0.24 dB on alpha over `veryslow`, at 2.7 to 2.9 times the time.
 - **BC7 alpha weights:** a weighted BC7 can stand in for BC3 on data maps whose alpha matters ([the setting](GUI-Texture-Panel#bc7-weighting-against-bc3)).
 
-![Grouped bar chart of mean RGB and alpha PSNR for BC3 and the BC7 weightings on three texture classes. On colour with smooth alpha, Alpha ×8 gives 51.40 dB alpha against 47.24 for BC3 and keeps 46.60 dB RGB against 41.00. On a normal map or packed rmaos with specular in alpha, BC3 keeps the highest alpha, and BC7 alpha rises with the weight.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/bc7-alpha-weights.svg?raw=true)
+![Grouped bar chart of mean RGB and alpha PSNR for BC3 and the BC7 weightings on three texture classes. On colour with smooth alpha, Alpha ×8 gives 51.40 dB alpha against 47.24 for BC3 and keeps 46.60 dB RGB against 41.00. On a normal map or packed rmaos with specular in alpha, BC3 keeps the highest alpha, and BC7 alpha rises with the weight.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/bc7-alpha-weights.svg?raw=true)
 
 - **texconv and Compressonator don't encode.** texconv was the weakest BC7 encoder at every setting, and Compressonator is unmaintained and writes BC7 headers with required flags missing. texconv is the test oracle only.
 - **BC1 and BC3:** rgbcx level 18 led BC1 (38.47 dB, all encoders within 0.66 dB).
-- **BC1 Dual:** rgbcx scores BC1 selectors against NVIDIA and AMD decoding together. It beat the Ideal target on all 93 textures on both vendors at 1.6 times the encode time, so BC1 and BC3 colour always use it and there's no decoder setting ([numbers](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/research/encoder-benchmark.md#bc1-dual-nvidia-and-amd-scored-together-2026-11-02-note-fm17)). <!-- D:FM17 -->
+- **BC1 Dual:** rgbcx scores BC1 selectors against NVIDIA and AMD decoding together. It beat the Ideal target on all 93 textures on both vendors at 1.6 times the encode time, so BC1 and BC3 colour always use it and there's no decoder setting ([numbers](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/encoder-benchmark.md#bc1-dual-nvidia-and-amd-scored-together-2026-11-02-note-fm17)). <!-- D:FM17 -->
 - **The format picks the encoder:** rgbcx for BC1, BC3, BC4 and BC5, ISPC for BC6H, bc7e for BC7. Uncompressed formats run none. <!-- D:FM15 -->
 - **Perceptual weighting is off,** and locked off except for colour maps whose alpha isn't data. It raised normal-map angular error by 37% and cost 1.6 dB on packed data.
 - **No RDO.** It only shrinks archives (42.25 dB fell to 39.51 dB at λ = 1 in one published run) and never reduces GPU memory.
@@ -34,11 +34,11 @@ For modders who ask why Tessalith picked a format, encoder or filter. One bullet
 - **Stray alpha is removed before mips.** It costs about 1 dB on real images and up to 17 dB on smooth ones.
 - **Exact opaque is on by default for `_m` and env masks only.** bc7e decoded 254 instead of 255 on 28% of pixels of RGB-only input (spike S5), and 7 of 28 real `_m` files had 40% or more of their alpha off 255 (spike S6). CS, ENB and PGPatcher read that alpha. Forcing 255 costs 0.5 to 1.0 dB RGB on average.
 - **The complex-material gate is 251/255.** A RenderDoc read of the CS lighting shader (spike S8) showed the smallest mip's alpha must stay below 251/255. The `_m` margin check warns at 247.
-- **Cutout mips keep coverage.** Box-filtered alpha thins out foliage at distance. Castaño's coverage-preserving method keeps the share of texels that pass the alpha test the same at every level. Default threshold 127 ([method](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/research/mipmaps-and-alpha.md)).
+- **Cutout mips keep coverage.** Box-filtered alpha thins out foliage at distance. Castaño's coverage-preserving method keeps the share of texels that pass the alpha test the same at every level. Default threshold 127 ([method](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/mipmaps-and-alpha.md)).
 
 ## Why these mip filters?
 
-- **Box is the default,** colour is filtered in linear light, and Kaiser is fixed at width 3, α 4: larger radii ring ([mip filters](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/research/mipmaps-and-alpha.md)). No published PSNR benchmark of mip filters for game textures exists.
+- **Box is the default,** colour is filtered in linear light, and Kaiser is fixed at width 3, α 4: larger radii ring ([mip filters](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/mipmaps-and-alpha.md)). No published PSNR benchmark of mip filters for game textures exists.
 - **Tent, Mitchell and Kaiser build every level from mip 0.** Chaining them cost 0.8 to 2.7 dB against a direct Lanczos-8 reference. Box stays recursive, where that's exact.
 
 ## Why renormalise normal mips?
@@ -49,6 +49,6 @@ For modders who ask why Tessalith picked a format, encoder or filter. One bullet
 ## Why the BC4/BC5 search?
 
 - Upstream rgbcx modelled BC4 decoding with floored interpolants while GPUs round to nearest, so a wider search could make results worse. Tessalith's rgbcx rounds like the decoder.
-- rgbcx anchored BC4's 6-value mode on the block's minimum and maximum. A wider block search in the vendored rgbcx gains 3.2 dB on cutout alpha at about twice the BC4 search time ([BC4-family encoding](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/research/bc4-family.md)). <!-- D:FJ1,FJ2 -->
+- rgbcx anchored BC4's 6-value mode on the block's minimum and maximum. A wider block search in the vendored rgbcx gains 3.2 dB on cutout alpha at about twice the BC4 search time ([BC4-family encoding](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/bc4-family.md)). <!-- D:FJ1,FJ2 -->
 
-The encoder tables behind the README charts are in [encoder-benchmark](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/research/encoder-benchmark.md).
+The encoder tables behind the README charts are in [encoder-benchmark](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/encoder-benchmark.md).

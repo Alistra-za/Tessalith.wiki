@@ -4,7 +4,7 @@ A map of the GUI (`tessalith.exe`) for anyone who just opened it, plus the keys,
 
 ## The main window
 
-![Tessalith's main window with a folder open: the header on top, the Textures and Sets columns, the settings of the selected texture, the Advanced strip at the right and the bottom panel with its Problems tab. Numbered red markers point at the areas listed below.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/gui/GUI-Guide/main-window.png?raw=true)
+![Tessalith's main window with a folder open: the header on top, the Textures and Sets columns, the settings of the selected texture, the Advanced strip at the right and the bottom panel with its Problems tab. Numbered red markers point at the areas listed below.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Guide/main-window.png?raw=true)
 
 The picture shows a small made-up mod. Double-clicking a tile replaces the centre with the 2D preview: see [Previews](Previews).
 

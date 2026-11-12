@@ -6,7 +6,7 @@ For anyone getting a folder ready to export: the bottom panel's **Problems** tab
 
 Rows come blockers first, then undecided textures, then warnings, then checks and info rows.
 
-![The Problems tab.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/gui/GUI-Problems/problems-tab.png?raw=true)
+![The Problems tab.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Problems/problems-tab.png?raw=true)
 
 | Dot | Meaning |
 |---|---|

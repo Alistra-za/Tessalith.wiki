@@ -6,7 +6,7 @@ For anyone opening a first folder: how it opens, what the header does and how to
 
 Click **Open folder** on the start screen, choose **Open > Open folder…**, pick one from **Recent** (the last 10), or drag a folder onto the window. A dropped file opens the folder that holds it. Tessalith reads the folder recursively and plans the conversion. Nothing is written to your textures.
 
-![The start screen with two recent folders.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/gui/GUI-Main-Window/start-screen.png?raw=true)
+![The start screen with two recent folders.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Main-Window/start-screen.png?raw=true)
 
 The columns and the Advanced drawer appear once a folder is open, and the widths you dragged come back.
 
@@ -28,7 +28,7 @@ When the rejected value came from a GUI edit, that edit is the top **Undo** step
 
 **Export to ▾** holds the export folder, saved per project in `sdc-project.toml`. With none chosen it reads **Export to: not chosen ▾** and Review blocks the export: a project never takes over the folder you picked for another mod. <!-- D:FB1 -->
 
-![The Export to menu.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/gui/GUI-Main-Window/export-to-menu.png?raw=true)
+![The Export to menu.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Main-Window/export-to-menu.png?raw=true)
 
 The menu also holds **Open export folder**, the checkable **Also export as Vanilla** and **Also export as Complex material** ([Set shaders and Also export](Set-Shaders#also-export-as-vanilla-and-cm)) and, under `cs`, **PGPatcher JSON editor…** ([PGPatcher settings and the JSON](GUI-PGPatcher-JSON#the-json-editor)). With no project open it is a plain **More ▾**.
 

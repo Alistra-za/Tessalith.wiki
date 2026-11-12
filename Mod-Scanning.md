@@ -19,7 +19,7 @@ Your own choices in `sdc.toml` win over scan evidence.
 
 The scan source is behind the **MO2…** button in the header, on both the Textures and the Meshes view. **Scan** starts it, **Cancel** stops it.
 
-![The MO2… popup.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/gui/Mod-Scanning/mo2-popup.png?raw=true)
+![The MO2… popup.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/Mod-Scanning/mo2-popup.png?raw=true)
 
 ### An MO2 instance
 
@@ -47,7 +47,7 @@ Tessalith finds PGPatcher's output folder by its marker files: `ParallaxGen_Diff
 
 The **Meshes** tab shows what the scan found. **Scan details** on the scan row lists what the last scan found, with any notes (missing mod folders, archive notes, meshes that failed to read).
 
-![The Meshes view with no mesh selected.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/gui/Mod-Scanning/meshes-view.png?raw=true)
+![The Meshes view with no mesh selected.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/Mod-Scanning/meshes-view.png?raw=true)
 
 ### Finding a mesh
 

@@ -100,7 +100,7 @@ Every control writes the helper file's own `[files]` entry in `sdc.toml` as one 
 
 Under the tiles, the Textures column has a **Helpers (n)** group, one compact row per helper. <!-- D:FB12 --> A row shows **→ targets** or **not used**; hover for the reason. A role you set shows as an amber **✎** chip. Tick **Helper** under any tile's Sub-type and pick a role to turn that texture into a helper. The set card's channel rows edit the same `helper.fills` ([Set editor](GUI-Set-Editor#packed-channel-sources)).
 
-![The panel of a helper texture.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/gui/Texture-Packing/helper-panel.png?raw=true)
+![The panel of a helper texture.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/Texture-Packing/helper-panel.png?raw=true)
 
 A helper that fills nothing is reported (`PACK-UNUSED-INPUT`, or `IN-PACKING-INPUT` with packing off), never a failure. The next re-run re-encodes an output when its helper, or the helper's read or invert, changes.
 

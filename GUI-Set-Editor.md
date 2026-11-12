@@ -6,7 +6,7 @@ For anyone filling a material set's slots, wiring packed channels, or pointing a
 
 Select a set and the centre column shows its heading row (the input name box, [Bulk editing and renaming](GUI-Bulk-and-Rename#input-name-box); the **Match** box on a TruePBR set; **2D | 3D**, see [Previews](Previews)), then the slot rows, then two tabs. **Material** (**Set** on a vanilla set) holds the PGPatcher settings ([PGPatcher settings and the JSON](GUI-PGPatcher-JSON#whats-on-the-material-tab)) or a material card ([Advanced skin](PBR-Landscape#advanced-skin), [PBR Landscape](PBR-Landscape)). **Advanced** has the same sections as the [Advanced drawer](GUI-Texture-Panel#advanced-drawer).
 
-![The set editor.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/gui/GUI-Set-Editor/set-editor.png?raw=true)
+![The set editor.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Set-Editor/set-editor.png?raw=true)
 
 ## Slot rows
 
@@ -32,7 +32,7 @@ Right-click a slot row, or a member chip on a card.
 
 **Slot commands…** on a row is the same list plus *Pin slot N*.
 
-![The menu of the RMAOS row in the set editor.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/gui/GUI-Set-Editor/slot-menu.png?raw=true)
+![The menu of the RMAOS row in the set editor.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Set-Editor/slot-menu.png?raw=true)
 
 ## Packed channel sources
 

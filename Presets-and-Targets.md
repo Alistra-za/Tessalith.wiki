@@ -46,7 +46,7 @@ Every built-in preset has one rule: any file under an `interface` or `sky` folde
 
 **Presets…** (the last entry of the header's **Preset** menu) opens the preset creator as a tab of the centre column. <!-- D:FB7 --> It edits the files in `%APPDATA%\sdc\presets\`, so you never write TOML by hand unless you want to. **TOML preview** shows exactly what **Save preset** writes.
 
-![The Presets tab.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/gui/Presets-and-Targets/presets-tab.png?raw=true)
+![The Presets tab.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/Presets-and-Targets/presets-tab.png?raw=true)
 
 - **Built-in presets are read-only.** **Duplicate** makes an editable copy.
 - **One row per sub-type**, in two families: **PBR / Community Shaders** and **Vanilla**. Open a row for its Compression, Resize & mips, Alpha, Channel remap and Packing fills. Each field hints the base's value; **↺** drops your change.

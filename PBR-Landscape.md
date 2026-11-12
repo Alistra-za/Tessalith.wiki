@@ -6,7 +6,7 @@ This page is for terrain, projected-material (snow, ash), skin and grass authors
 
 Under the `cs` target, a PBR set gets the **PBR Landscape** shader on its own when it sits under `textures\landscape\`, has a `landscape` folder in its path, or has a Community Shaders texture-set block. Trees, grass and mountains under that folder count too, so pick **PBR** in the Shader list for anything that isn't terrain. The set converts exactly like a PBR set; only the cards change. Its maps are the albedo (a landscape diffuse fills it too), `_n`, and optionally `_rmaos` and `_p`.
 
-![The PBR Landscape card.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/gui/PBR-Landscape/landscape-card.png?raw=true)
+![The PBR Landscape card.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/PBR-Landscape/landscape-card.png?raw=true)
 
 - **Also write into the PGPatcher JSON** follows the scan until you click it: after a scan it's ticked either way, with "Used by N meshes" when meshes that aren't LOD use the diffuse, and with a note (an info row in [Problems](GUI-Problems)) when none do yet. **Back to auto** returns it to the scan. A set whose colour map is a landscape diffuse rather than a PBR albedo has no PGPatcher entry; the box is off and says how to change that.
 - The card edits the same texture set and material object blocks as [CS PBR records](#cs-pbr-records), with a **Shared** section for the glint parameters so one edit writes both.
@@ -33,7 +33,7 @@ For authors of skin textures for Community Shaders: Advanced skin sets, the `.cs
 
 The set editor shows an **Advanced skin (Community Shaders)** card instead of the TruePBR settings: your skin textures, then the Community Shaders skin settings.
 
-![The Advanced skin card of a body set.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/gui/PBR-Landscape/skin-card.png?raw=true)
+![The Advanced skin card of a body set.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/PBR-Landscape/skin-card.png?raw=true)
 
 A setting you haven't touched is not set and stores nothing, so Community Shaders uses its own default. Presets, defaults and rules never fill these, and sets don't inherit from each other, because a skin material is one author's decision for one body. Bulk edit doesn't touch them. A value outside its range blocks the export with a red Problems row; it is never clamped.
 
