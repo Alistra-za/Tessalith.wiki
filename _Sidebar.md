@@ -6,7 +6,7 @@
 
 Making textures
 
-- [Texture types and naming](Texture-Types)
+- [Texture types, naming and normal maps](Texture-Types)
 - [Packing PBR maps and helpers](Texture-Packing)
 - [Set shaders and Also export](Set-Shaders)
 - [Cubemaps](Cubemaps)
@@ -15,8 +15,7 @@ Making textures
 Community Shaders materials
 
 - [PGPatcher settings and the JSON](GUI-PGPatcher-JSON)
-- [Skin and Advanced skin](Skin)
-- [PBR Landscape, grass, XPMF and CS PBR records](PBR-Landscape)
+- [PBR Landscape, Advanced skin, grass, XPMF and CS PBR records](PBR-Landscape)
 
 Checking before release
 

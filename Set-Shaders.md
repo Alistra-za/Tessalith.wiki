@@ -1,6 +1,6 @@
 # Set shaders and Also export
 
-For modders converting whole materials: which shader a set is made for, what maps it needs, and how to ship one PBR mod as Vanilla and Complex material (CM) versions too. Grass, landscape and skin cards have their own pages: [PBR Landscape](PBR-Landscape) and [Skin](Skin).
+For modders converting whole materials: which shader a set is made for, what maps it needs, and how to ship one PBR mod as Vanilla and Complex material (CM) versions too. Grass, landscape and skin cards have their own page: [Community Shaders materials](PBR-Landscape).
 
 ## Which maps each shader needs
 
