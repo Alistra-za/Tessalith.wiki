@@ -4,57 +4,46 @@
 - [Installation](Installation)
 - [Getting started](Getting-Started)
 
-Using it
+Making textures
 
-- [CLI reference](CLI-Reference)
-- [GUI guide](GUI-Guide)
-- [Project config](Project-Config)
-- [Project config fields](Project-Config-Fields)
+- [Texture types and naming](Texture-Types)
+- [Packing PBR maps and helpers](Texture-Packing)
+- [Set shaders and Also export](Set-Shaders)
+- [Cubemaps](Cubemaps)
 - [Presets and targets](Presets-and-Targets)
-- [NIF editing](GUI-NIF-Edit)
 
-GUI
+Community Shaders materials
 
+- [PGPatcher settings and the JSON](GUI-PGPatcher-JSON)
+- [Skin and Advanced skin](Skin)
+- [PBR Landscape, grass, XPMF and CS PBR records](PBR-Landscape)
+
+Checking before release
+
+- [Previews (2D and 3D)](Previews)
+
+The GUI
+
+- [GUI guide](GUI-Guide)
 - [Main window](GUI-Main-Window)
-- [GUI settings](GUI-Settings)
-- [Dialogs](GUI-Dialogs)
-- [Textures column](GUI-Textures-Column)
-- [Sets column](GUI-Sets-Column)
-- [Bulk editing and renaming](GUI-Bulk-and-Rename)
 - [Texture settings](GUI-Texture-Panel)
-- [Advanced drawer](GUI-Advanced-Drawer)
-- [Helpers, RNM, cubemaps](GUI-Helpers-RNM-and-Cubemaps)
-- [2D preview](GUI-Preview)
-- [Generate from normal](GUI-Generate-From-Normal)
-- [Set editor](GUI-Set-Editor)
-- [3D preview](GUI-Set-Preview-3D)
-- [PGPatcher JSON](GUI-PGPatcher-JSON)
-- [Set materials](GUI-Set-Materials)
-- [Bottom panel](GUI-Bottom-Tabs)
+- [Sets column](GUI-Sets-Column)
+- [Set editor and texture set records](GUI-Set-Editor)
+- [Bulk editing and renaming](GUI-Bulk-and-Rename)
 - [Problems](GUI-Problems)
-- [Artist checks](GUI-Artist-Checks)
 - [Review and Export](GUI-Review-and-Export)
-- [Also export](GUI-Also-Export)
-- [Presets](GUI-Presets)
-- [Meshes view](GUI-Meshes)
+
+Meshes
+
+- [Meshes and mod scanning](Mod-Scanning)
 - [Editing a NIF](GUI-NIF-Edit)
 - [NIF animation](GUI-NIF-Animation)
-- [Keyboard](GUI-Keyboard)
 
-Concepts
+Reference and help
 
-- [Texture types](Texture-Types)
-- [Texture packing](Texture-Packing)
-- [Shaders and height maps](Set-Shaders)
-- [Cubemaps](Cubemaps)
-- [Cubemap sources](Cubemap-Sources)
-- [XPMF profiles](XPMF-Profiles)
-- [Mod scanning](Mod-Scanning)
+- [CLI reference](CLI-Reference)
+- [Project config (sdc.toml)](Project-Config)
 - [Validation and output](Validation-and-Output)
-- [Research behind the defaults](Research)
-
-Help
-
-- [Troubleshooting](Troubleshooting)
 - [Diagnostic codes](Diagnostic-Codes)
-- [FAQ](FAQ)
+- [Troubleshooting](Troubleshooting)
+- [Research behind the defaults](Research)

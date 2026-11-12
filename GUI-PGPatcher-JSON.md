@@ -7,7 +7,7 @@ This page is for mod authors making a PBR mod that PGPatcher patches: how to set
 - The set needs the **PBR** shader and the project needs `cs` mode. The JSON is written in `cs` mode only.
 - Open the set and go to the set editor's **Material** tab. Everything below lives there or in the [JSON editor](#the-json-editor), and both edit the same values: a change in one shows in the other at once, and undo is shared.
 
-![The PGPatcher settings of a set.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-PGPatcher-JSON/pgp-material.png?raw=true)
+![The PGPatcher settings of a set.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/gui/GUI-PGPatcher-JSON/pgp-material.png?raw=true)
 
 ## What's on the Material tab
 
@@ -20,8 +20,8 @@ This page is for mod authors making a PBR mod that PGPatcher patches: how to set
 | Emissive, Glint, Fuzz settings | Their own values. Shown while the feature is on. |
 | NiAlphaProperty | The `alphaprop_*` keys ([below](#nialphaproperty)). |
 | Matching | The texture paths the entry matches (`match1` to `match8`). |
-| CS PBR records | Community Shaders' records ([Set materials](GUI-Set-Materials#community-shaders-pbr-records)). |
-| Advanced TruePBR settings | Path contains, Mesh path contains, Rename, UV and cubemap, vertex colours and depth, texture locks. |
+| CS PBR records | Community Shaders' records ([PBR Landscape](PBR-Landscape#cs-pbr-records)). |
+| Advanced TruePBR settings | Path contains, Mesh path contains, [Rename](#rename), UV and cubemap, vertex colours and depth, texture locks. |
 
 Each group's header shows its state, like "Standard", "on", "2 matches" or an amber "matches nothing". Hover a plain-named key ("SSS width") to see its JSON key.
 
@@ -63,6 +63,16 @@ Turn Coat, Emissive, Glint or Fuzz off and its values stay. The group reads "off
 
 Pick one mode: Standard writes `subsurface`, Foliage writes `subsurface_foliage`, Off writes neither. Both modes need an `_s`. Export asks first if you pick Foliage for meshes that aren't Tree Anim, or Standard for meshes that are (that check needs a scan).
 
+## A PBR set with no PBR albedo
+
+A set with PBR maps (a lone `_f`, an `_rmaos`) but no `pbr_albedo` diffuse still gets a JSON entry under Community Shaders, as long as it has a filled slot (a set of only released DDS files gets none). Use it when your mesh keeps a vanilla diffuse and only adds PBR maps. <!-- D:HL5 -->
+
+- **The match key** comes from the first of these that exists: the mapping's base, the mapped record's slot 1, the set's diffuse, the set id's own path.
+- **Slot 1 is written**, as the mapping's slot 1 or else `textures\<that path>.dds`, so the mesh keeps its texture: PGPatcher skips a shape whose slot 1 points at a `textures\pbr` copy that doesn't exist.
+- **Every filled slot names its output path.** An empty slot 2 or 6 takes the mapped path, or else `lock_normal` / `lock_rmaos` is written. A `slotN` or lock you set yourself wins.
+- A vanilla diffuse isn't sRGB, so the mesh can look washed out; the set's info row in [Problems](GUI-Problems) says so. It works with PGPatcher 2.3.1 and Community Shaders (confirmed by the owner). <!-- D:HL7 -->
+- On another target the set stays "PBR, no JSON", and its badge says "PBR set (no JSON on this target)".
+
 ## Matching
 
 The entry applies when any of its paths matches. The set's diffuse path is on by default.
@@ -72,9 +82,12 @@ The entry applies when any of its paths matches. The set's diffuse path is on by
 
 ## Rename
 
-**Rename** (Advanced TruePBR settings) takes a new file name, no folders. Your outputs keep the matched texture's folder under `textures\pbr\` and take the new name. Tessalith writes it as `match_diffuse` + `rename`, because `match_diffuse` is the key PGPatcher renames from. So a renamed set has exactly one match: **+** and **Match on this** are greyed until you clear Rename, and older extra rows say "not written".
+**Rename** (Advanced TruePBR settings) takes a new file name or a whole path. A file name keeps the matched texture's folder under `textures\pbr\`. A path such as `armor\steel\plate` is relative to `Data` (`textures\` is added when it's missing), so the outputs land at `textures\armor\steel\plate.dds`, `plate_n.dds` and so on, wherever your source folder is. The path can't leave `Data` (`..`, a drive) or end in a map suffix. <!-- D:HJ5 -->
 
-If your matches point at different textures and Rename is empty, you get a warning: the output name depends on which match hits first. Point them at the same texture.
+- **One match and a file name:** Tessalith writes `match_diffuse` + `rename`, because `match_diffuse` is the key PGPatcher renames from. <!-- D:HJ4 -->
+- **A path, more matches or a path contains:** PGPatcher's `rename` would land on a wrong path, so the entry keeps its matches and names each renamed file in a slot command (`slot1`, `slot2`, `slot6` …). A slot you set yourself wins, and a locked slot stays unnamed. <!-- D:HJ3 -->
+
+If your matches point at different textures, you get a warning: PGPatcher looks up every slot without a slot command next to whichever match hits first. Point them at the same texture.
 
 ## NiAlphaProperty
 
@@ -90,29 +103,23 @@ These keys set the shape's alpha blending and testing in the NIF. A key that's o
 
 After a complete export, Tessalith writes `<export folder>\PBRNIFPatcher\<name>.json`. `<name>` is the **JSON name:** field in the JSON editor, which defaults to the folder name.
 
-- Only sets that exported fully go in. Advanced skin sets have no entry.
+- Only sets that exported fully go in. Advanced skin sets have no entry ([Skin](Skin)).
+- On a partial or excluding run ([Exporting part of the project](GUI-Review-and-Export#exporting-part-of-the-project)), a set the run left out keeps its entry while its DDS files are in the export folder. One whose files aren't there (never exported, or the folder was emptied) is left out, with a "not exported yet" note in the Files tab. <!-- D:HF12 -->
 - **IMPORTANT** Tessalith never overwrites a JSON it didn't write without asking you first. An identical file is left alone without a prompt.
 
 ## The JSON editor
 
 Open it from **Export to ▾ → PGPatcher JSON editor…**, from the button beside the Material tab, or from the command palette. It shows the whole JSON as one tab, with one entry per PBR set and then your delete sections. **Pop out** gives it its own window.
 
-![The JSON editor.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-PGPatcher-JSON/json-editor.png?raw=true)
+![The JSON editor.](https://github.com/Alistra-za/Tessalith/blob/release/3.0/docs/img/gui/GUI-PGPatcher-JSON/json-editor.png?raw=true)
 
-- Each entry shows its set's keys with the same controls as the Material tab. **Show** jumps to the set.
-- **+ key** adds any schema key. Keys Tessalith doesn't know show in amber and are kept as you wrote them.
-- The **▾** [path picker](GUI-Set-Editor#path-pickers) on a match lists the scanned textures for that slot. Without a scan it lists only your project's paths.
-- **JSON text** shows the file exactly as it would be written now, with **Copy**.
+Each entry has the same controls as the Material tab; **+ key** adds any schema key, and keys Tessalith doesn't know show in amber and are kept as you wrote them.
 
 ### Deleting vanilla shapes
 
 **+ Add a delete section** makes PGPatcher delete the shapes it matches, for example a vanilla glow shape your PBR base shape replaces. Delete sections belong to no set, are saved in `sdc-project.toml` and are written with `delete: true` after the set entries.
 
 If a delete section would hit one of your own sets, that set is struck through and outlined amber, and its set editor warns you too.
-
-### Errors and warnings
-
-The header reads "N errors, M warnings". Errors block Export; warnings are what Export will ask you about. **Next error** (F8) and **Prev** (Shift+F8) jump between them. The search box narrows the entries by set name or any path in them, but the counts always cover everything.
 
 ## Quick Q/A
 
