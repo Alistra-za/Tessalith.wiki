@@ -30,7 +30,7 @@ When the rejected value came from a GUI edit, that edit is the top **Undo** step
 
 ![The Export to menu.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Main-Window/export-to-menu.png?raw=true)
 
-The menu also holds **Open export folder**, the checkable **Also export as Vanilla** and **Also export as Complex material** ([Set shaders and Also export](Set-Shaders#also-export-as-vanilla-and-cm)) and, under `cs`, **PGPatcher JSON editor…** ([PGPatcher settings and the JSON](GUI-PGPatcher-JSON#the-json-editor)). With no project open it is a plain **More ▾**.
+The menu also holds **Open export folder**, the checkable **Also export as Vanilla** and **Also export as Complex material** ([Set shaders and Also export](Set-Shaders#also-export-as-vanilla-and-cm)), the checkable **Re-encode every output** ([Encoding every output again](GUI-Review-and-Export#encoding-every-output-again)) and, under `cs`, **PGPatcher JSON editor…** ([PGPatcher settings and the JSON](GUI-PGPatcher-JSON#the-json-editor)). With no project open it is a plain **More ▾**.
 
 ### Status line and banner
 

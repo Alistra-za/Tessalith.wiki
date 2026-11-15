@@ -96,3 +96,7 @@ The drawer at the right edge holds what isn't per texture or is rarely needed: t
 ### Resize and size floor
 
 **Resize** is `resize` (None, Half, Quarter, Eighth), **Relative to** is `resize_relative_to` (the texture's own size or one of the set's slots) and **Size floor** is `resize_floor`: the longer side a halving never goes below. A resized texture shows a `DIM-RESIZED` note. Values: [Project config](Project-Config#fields).
+
+### BC1/BC3 search
+
+**BC1/BC3 search** is `encoder.bc1_search`. Pick **Fast (preview)** for a quick look: BC1, and the colour of BC3, encode in a fraction of the time and come out a little less exact. **Default** is the full search. The row is locked on any other format ("BC1 and BC3 only"), because no other encoder reads it. The `fast-preview` preset sets it for you.

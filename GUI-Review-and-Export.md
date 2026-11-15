@@ -20,6 +20,19 @@ Export can't write into the folder it reads. With no export folder chosen, Revie
 
 Discarding edits, a crash or a read-only `sdc-project.toml` never makes the next export ask about Tessalith's own JSON. <!-- D:FC11 -->
 
+## Encoding every output again
+
+Export encodes only what changed ([what counts as changed](Validation-and-Output#re-runs-and-if-changed)). After a Tessalith update that changes how a texture type is encoded, or to rebuild a mod from scratch:
+
+1. Open **Export to ▾** in the header and tick **Re-encode every output**. The menu stays open.
+2. Click **Export** (or **Export set** / **Export group**).
+
+- Every output the export folder's manifest records is encoded again.
+- A file there that Tessalith has no record of is still kept and reported as `OUT-UNKNOWN-EXISTING` ([why](Validation-and-Output#re-runs-and-if-changed)).
+- The tick is for one export: it clears itself when that export starts, so the next **Export** encodes only what changed again. It is off each time Tessalith opens and isn't saved. <!-- D:JA11,JA12 -->
+
+When an export keeps outputs instead, its **Notes** in the Files tab say how many of each kind, for example `1 kept at a higher quality target`, and point you to this item.
+
 ## Exporting part of the project
 
 Use these when you're tuning one set and don't want to wait for the whole mod, or when finished sets should stop being rewritten.
