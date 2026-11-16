@@ -14,7 +14,7 @@ It reads **Review n files** while something is undecided, blocked or waiting, an
 4. Opens the [Files tab](#the-files-tab).
 5. Writes the PGPatcher JSON after a complete export ([Where the JSON goes](GUI-PGPatcher-JSON#where-the-json-goes)), then any NIF edits ([Editing a NIF](GUI-NIF-Edit)).
 
-Export can't write into the folder it reads. With no export folder chosen, Review blocks: see [Export to](GUI-Main-Window#export-to). With **Also export** on, Review always opens and its **Export** writes three folders ([Set shaders and Also export](Set-Shaders#also-export-as-vanilla-and-cm)).
+Export can't write into the folder it reads. With no export folder chosen, Review blocks: see [Export to](GUI-Main-Window#export-to). With **Also export** on, Review always opens and its **Export** writes three folders ([Set shaders and Also export](Set-Shaders#also-export-as-vanilla-and-cm)). Review's **Recipe settings…** link opens the recipe in a PBR set's Also export tab ([The recipe](Set-Shaders#the-recipe)).
 
 **IMPORTANT:** files an earlier export wrote that the project no longer produces stay in the export folder. Tessalith never deletes them.
 
@@ -52,7 +52,7 @@ Review opens in the bottom panel, not a dialog, for a blocker, an undecided text
 
 - **Blockers** (red) have **Go to set** or their own button. A missing export folder, a missing preset (**Choose preset…**) and a read-only `sdc.toml` count as blockers. <!-- D:FP8 --> Export stays greyed with the reason ("Fix 2 blockers first").
 - **Undecided** rows carry the same buttons as Problems, and **Accept all suggestions**: [Deciding from the list](GUI-Problems#deciding-from-the-list). Warnings aren't listed here; they are Problems rows and never hold back Export.
-- **What will be written** counts the DDS files and gives each JSON a state. **NIF edits** lists each edited NIF; one that can't be exported is listed in amber with its reason and never holds back the textures. A cancelled export writes no NIF edits.
+- **What will be written** counts the DDS files and gives each JSON a state. A texture that failed to plan isn't counted. With **Also export** on, the count is the PBR folder's and the button reads **Export 20 files + Vanilla folder**: the Vanilla and CM files are planned during the export, so they have no count before it. <!-- D:JF1 --> **NIF edits** lists each edited NIF; one that can't be exported is listed in amber with its reason and never holds back the textures. A cancelled export writes no NIF edits.
 - **Export 20 files (skip 2 undecided)** exports the decided textures and never decides for you. **Close** cancels an export it had queued.
 
 ### Overwrite questions

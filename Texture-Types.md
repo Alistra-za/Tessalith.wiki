@@ -68,7 +68,7 @@ Matched case-insensitively, longest first, so `_msn` wins over `_n` and `_envmas
 | `_e`, or a file under `textures\cubemaps\` | `cubemap`; the face suffixes `_posx` to `_negz` (or `_px` to `_nz`) are cut off first | High |
 
 - **A PBR set** (under `cs`) has a `pbr` folder in its path, or an `_rmaos`, `_rfaos`, `_cnr` or `_f` member, or a raw roughness, glossiness, metallic or AO map.
-- **An Advanced skin set** has or builds an `_rfaos`. Setting the set's shader to Advanced Skin builds one (unless `packing.recipe` says otherwise or only a metallic map exists), and its diffuse is `skin_albedo` either way. A pinned Diffuse slot turns it off ([Advanced skin](PBR-Landscape#advanced-skin)). In such a set a plain `_f` is the skin fuzz mask: greyscale, packed into the `_rfaos` G channel, not converted on its own. A `_f` never makes a set Advanced skin by itself.
+- **An Advanced skin set** has or builds an `_rfaos`. Setting the set's shader to Advanced Skin builds one (unless `packing.recipe` says otherwise or only a metallic map exists), and its diffuse is `skin_albedo` either way. A pinned Diffuse slot turns it off ([Advanced skin](PBR-Landscape#advanced-skin)). In such a set a plain `_f` is the skin fuzz mask: greyscale, packed into the `_rfaos` G channel, not converted on its own. A `_f` never makes a set Advanced skin by itself. This also holds for a set that opened as PBR: the `pbr_albedo` and `pbr_fuzz` types Tessalith recorded on its own switch when you pick Advanced Skin, and come back when you leave it; a type you picked yourself stays. <!-- D:JE1 -->
 - **A name that fits none of the above** is read as a colour map when the set has other files (`rock_nm.png` becomes a diffuse); alone, it [waits for a type](#how-files-form-a-set). Rename it, add an `[inputs]` alias, or set `subtype`.
 
 ### Exporter names
@@ -216,7 +216,7 @@ Throwing away varying alpha by accident is blocked (`LOSS-ALPHA-DATA`), unless y
 
 ## Artist checks
 
-Three checks read the numbers Tessalith already measures while it plans, and warn about maps that will probably look wrong in game. They only warn: none blocks an export, asks you anything or changes "ready", and none reaches Review or the Files rows. The Problems tab lists them with a grey **check** dot and a **Checks** pill ([Problems](GUI-Problems)). Each has a switch in **Advanced → Checks** (all on, saved in `gui.toml`); a switch hides its results at once, with no re-plan.
+Three checks read the numbers Tessalith already measures while it plans, and warn about maps that will probably look wrong in game. They only warn: none blocks an export, asks you anything or changes "ready", and none reaches Review or the Files rows. The Problems tab lists them with a grey **check** dot and a **Checks** pill ([Problems](GUI-Problems)). Each has a switch in the [Settings tab](GUI-Main-Window#settings-tab) under Checks (all on, saved in `gui.toml`); a switch hides its results at once, with no re-plan.
 
 | Check | What it flags | Code |
 |---|---|---|
@@ -228,7 +228,7 @@ The green-direction test is weak on straight ridges: look at the map.
 
 ### Low detail
 
-With **Low detail** on, Export measures each texture it writes and writes it at its planned size; a texture that adds little detail gets the warning in Problems. Nothing is asked and nothing is held back. To write it at half size, set **Advanced → Resize** to *Half* ([`resize`](Project-Config#format-and-size)). Only textures that *Half* would shrink, with no resize set yet, are measured. <!-- D:FM29 -->
+With **Low detail** on, Export measures each texture it writes and writes it at its planned size; a texture that adds little detail gets the warning in Problems. Nothing is asked and nothing is held back. To write it at half size, set the texture's **Resize** (Size group) to *Half* ([`resize`](Project-Config#format-and-size)). Only textures that *Half* would shrink, with no resize set yet, are measured. <!-- D:FM29 -->
 
 ## Height maps
 

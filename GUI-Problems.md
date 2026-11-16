@@ -26,6 +26,7 @@ A row you must act on has its fix as a button.
 | A blocker, for example a set that matches nothing | Its own button, or **Go to set**. |
 | *Failed: …* | None: the texture failed to plan. |
 | *Undecided: …* | The type buttons and **Acknowledge** ([below](#deciding-from-the-list)). |
+| *Undecided: This type isn't available in this mode…* | **Set type…**, or change the mode in **Settings…**. A type with a fallback has **Acknowledge** instead: [Sub-types](Texture-Types#sub-types-what-each-file-becomes). <!-- D:JF3 --> |
 | *Undecided: not a cube source (…)* | **Set type…**: the only answer is a different sub-type. |
 | *Alpha: … — confirm* | The **Alpha type** dropdown and **Confirm**: [Deciding](GUI-Texture-Panel#deciding). |
 | Warnings on a set | **Go to set**. They never hold back Export or open Review. |
@@ -41,8 +42,18 @@ A row you must act on has its fix as a button.
 | *No texture set of the latest scan uses this texture* (grey) | No button: the set still exports. |
 | *Replaces {file} of the target mod in the load order* (an output the target mod already ships) | No button: the set still exports. Rename its outputs to keep the target's file ([Renaming](GUI-Bulk-and-Rename#renaming)). <!-- D:HL6 --> |
 | *Preset {id} was skipped: it clashes with {other} on aliases* | **Remove aliases from {id}**: [Presets and targets](Presets-and-Targets#checking-and-installing). |
+| *{n} saved settings name no file in this mode ({mode})* (grey, on Project; hover lists them) | **Entries ▾** lists each `[files]` entry with its own **Remove**; **Remove all** deletes every one as one undo step. [Before you remove one](#unmatched-files-entries). <!-- D:JI6 --> |
 
 Info rows count in the tab's number but never against "ready".
+
+### Unmatched [files] entries
+
+A `[files]` entry in `sdc.toml` whose key names no file does nothing. That happens when the file was renamed, moved or deleted. Problems lists every such entry in one grey row.
+
+Check the mode in the row before you remove anything. Some files are planned only under `cs`, so an entry that names no file in `vanilla` can still match in `cs`.
+
+- **Remove** and **Remove all** are greyed while the plan runs and while `sdc.toml` is read-only.
+- **Remove all** is also greyed while `sdc.toml` names a different mode from the one in the row. Its hover lists what it deletes.
 
 ## Deciding from the list
 
@@ -65,4 +76,4 @@ When a plan settles, every sub-type taken from a High-confidence suggestion (inc
 
 Click a row's subject to select it in the Textures view. Arriving from a count (**N undecided**, a set's **⚠** badge) opens the list narrowed, with a chip to clear it. The **Checks** pill narrows to check rows.
 
-**Kinds ▾** hides kinds of warning and info row for this project, such as every missing specular. Blocks and questions can't be hidden, and Review still lists every warning before an export.
+**Kinds ▾** hides kinds of warning and info row for this project, such as every missing specular. Blocks and questions can't be hidden. A hidden row still counts in the tab's number and in the ready counts.

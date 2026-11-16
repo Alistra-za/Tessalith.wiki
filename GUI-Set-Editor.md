@@ -4,7 +4,7 @@ For anyone filling a material set's slots, wiring packed channels, or pointing a
 
 ## The set editor
 
-Select a set and the centre column shows its heading row (the input name box, [Bulk editing and renaming](GUI-Bulk-and-Rename#input-name-box); the **Match** box on a TruePBR set; **2D | 3D**, see [Previews](Previews)), then the slot rows, then two tabs. **Material** (**Set** on a vanilla set) holds the PGPatcher settings ([PGPatcher settings and the JSON](GUI-PGPatcher-JSON#whats-on-the-material-tab)) or a material card ([Advanced skin](PBR-Landscape#advanced-skin), [PBR Landscape](PBR-Landscape)). **Advanced** has the same sections as the [Advanced drawer](GUI-Texture-Panel#advanced-drawer).
+Select a set and the centre column shows its heading row (the input name box, [Bulk editing and renaming](GUI-Bulk-and-Rename#input-name-box); the **Match** box on a TruePBR set; **2D | 3D**, see [Previews](Previews)), then the slot rows, then two tabs. **Material** (**Set** on a set with no PGPatcher JSON) holds the PGPatcher settings ([PGPatcher settings and the JSON](GUI-PGPatcher-JSON#whats-on-the-material-tab)) or a material card ([Advanced skin](PBR-Landscape#advanced-skin), [PBR Landscape](PBR-Landscape)). **Also export** holds the Vanilla and CM export settings: [Also export tab](#also-export-tab).
 
 ![The set editor.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Set-Editor/set-editor.png?raw=true)
 
@@ -16,7 +16,11 @@ One row per PGPatcher slot the set's shader uses, in slot order, at most 8. A fi
 - Slot 7 holds the set's `_cnr` or `_f`. With both, the row turns red, lists each with a ✕ to take one out, and export warns "_cnr and _f both use slot 7", because PGPatcher has one slot 7. A `_g` and an `_sk` on slot 3 clash the same way.
 - A `_coat` fills Subsurface, which then reads **Coat colour + strength**.
 - A complex `_m` has no row. Its **Enable parallax** box sits under the rows ([Texture settings](GUI-Texture-Panel#changing-a-setting)).
-- **Match on this** (Diffuse, Normal) makes PGPatcher apply the entry to meshes with that exact texture in that slot ([Matching](GUI-PGPatcher-JSON#matching)). **Opaque** (Diffuse) strips the alpha.
+
+Two controls sit at a row's right end:
+
+- **Match on this** (Diffuse, Normal) makes PGPatcher apply the entry to meshes with that exact texture in that slot ([Matching](GUI-PGPatcher-JSON#matching)).
+- The Diffuse row's alpha dropdown shows the texture's alpha type (**Remove**, **Cutout**, **Blend**, **Cutout + Blend**, **Data**: [Alpha](Texture-Types#alpha)). A pick writes `alpha.policy` as one undo step. **Confirm** sits beside it while the alpha is asked, and **↺** goes back to the inherited type once the texture has its own. <!-- D:JI5 -->
 
 Drop a file from Explorer on a row to fill it. It must be a texture of the open folder and fit the slot; files are never copied, and the row says why if it refuses. The **Shader** dropdown lists the Mode's shaders, **Auto** clears your pick, and how a shader is chosen is on [Set shaders](Set-Shaders#how-the-shader-is-picked).
 
@@ -26,6 +30,7 @@ Right-click a slot row, or a member chip on a card.
 
 - **Clear**, **From this set** and **Path** are one undo step each. On a borrowed slot, From this set and Clear both drop the borrow. <!-- D:HC7 -->
 - **From another set** links the slot to a map of another set. It needs the same slot kind.
+- On an Advanced skin set's empty **Skin wet** or **Skin detail** row, **Assign…** lists that kind of file from the set's own folder, if it's in no set or alone in a set of its own that you haven't changed. A file still waiting for a type is listed as *undecided* and is typed for the slot when you pick it. Pick a file to move it into the set, as one undo step. **From another set** borrows another set's map instead. These two slots have no Path. <!-- D:JD1 -->
 - **Pin this slot (always use this file)** keeps the slot's file as it is. A pinned slot refuses drags and slot commands, bulk edits skip it (*slot locked*), and automatic re-typing leaves it alone. Pinning the diffuse of an Advanced skin set has a side effect: [Texture types](Texture-Types#suffixes). The pin is saved in `sdc-project.toml`, never in the PGPatcher JSON.
 - **Keep the original texture** / **Let PGPatcher replace the texture** toggles the slot's PGPatcher lock (`lock_diffuse`, `lock_normal`, `lock_emissive`, `lock_parallax`, `lock_rmaos`, `lock_cnr`, `lock_subsurface`) on a set that writes a PGPatcher entry. PGPatcher then leaves the mesh's own texture in that slot. The file is still exported, and the card shows a padlock, *kept by PGPatcher*. A `slotN` command on the same slot wins ("slotN overrides the lock"). There is no cubemap lock, because `lock_cubemap` would clear the slot.
 - **Show in Explorer** selects the source file.
@@ -37,6 +42,16 @@ Right-click a slot row, or a member chip on a card.
 ## Packed channel sources
 
 Under a packed output (`_rmaos`, `_rfaos`, `_m`, `_p`), each channel has a **Source** picker: a helper or **Value**. Picking a helper adds the channel to that helper's `helper.fills` and takes it off the others, as one undo step ([Packing PBR maps](Texture-Packing#helper-textures)). **Value** uses the channel's `packing.fill.*` with a **Reset**; it is greyed when the channel's file feeds it by name. The engine still decides: a pick that can't fill the channel shows the helper as not used, with the reason.
+
+## Also export tab
+
+The set editor's second tab holds the [Also export as Vanilla and CM](Set-Shaders#also-export-as-vanilla-and-cm) settings: one switch for this set, then the ones every set shares. <!-- D:JI2 -->
+
+![The Also export tab of a PBR set: the Skip tick, the two Also export as ticks and the recipe numbers.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Set-Editor/also-export-tab.png?raw=true)
+
+- **This set:** **Skip vanilla/CM for this set** keeps a PBR set out of the Vanilla and CM folders. It stays greyed until you turn on one of the two ticks below. A set that isn't PBR reads "Also export reads PBR sets only; this set is not one".
+- **All sets in this project:** **Also export as Vanilla** and **Also export as Complex material** (the same ticks as in **Export to ▾**), then the [recipe](Set-Shaders#the-recipe) numbers. The numbers stay greyed until a tick is on, and they apply to every set. The line under them says so: they're saved in this project's `sdc.toml` and used when **Vanilla** or **Complex material** is ticked. <!-- D:JK1 -->
+- Hover a greyed control for the reason: an export is running, or `sdc.toml` is read-only. Outside the `cs` mode an unticked **Also export as** box is greyed too.
 
 ## Shared helpers
 

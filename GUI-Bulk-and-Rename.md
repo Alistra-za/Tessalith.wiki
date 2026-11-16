@@ -10,7 +10,7 @@ Ctrl+click adds or removes one entry, Shift+click selects the range in the order
 
 With two or more textures selected, the centre shows their settings in one panel. A row only writes when you touch it, and it writes every selected texture that can take the value; the reasons for the others are on hover. **↺** resets a field on all of them, even a locked one. With several sets selected, chips pick which of their maps to edit. **Re-encode n DDS files** does for the selected DDS inputs what **Re-encode this file** does for one ([Texture settings](GUI-Texture-Panel#dds-files-in-the-folder)).
 
-Every bulk edit is one undo step and one plan. A read-only `sdc.toml` takes none. The Advanced drawer edits one texture only.
+Every bulk edit is one undo step and one plan. A read-only `sdc.toml` takes none. When the selected textures' formats read different Effort keys ([Effort](GUI-Texture-Panel#effort)), the Effort row reads "Formats differ: edit one format at a time"; a texture whose format has no search setting doesn't count, and the edit skips it. <!-- D:JI4 -->
 
 ## The right-click menu
 
@@ -18,7 +18,7 @@ Right-clicking a selected tile or set keeps the selection; right-clicking anothe
 
 ![A texture tile's right-click menu.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Bulk-and-Rename/tile-menu.png?raw=true)
 
-- **Copy settings from <texture> to N…** opens a checklist of the last-clicked texture's own settings, all ticked. Untick what you want to keep. Textures only: to copy between sets, use **Select members of kind** first.
+- **Copy settings from <texture> to N…** opens a checklist of the last-clicked texture's own settings, all ticked. Untick what you want to keep. A format a target's type doesn't allow is skipped for it, so a [grey map](GUI-Texture-Panel#how-edits-are-saved) never takes BC7. Textures only: to copy between sets, use **Select members of kind** first.
 - **Reset all settings for N…** removes their `sdc.toml` entries after asking. It keeps your acknowledgements and skips a texture in a pinned slot.
 
 ## Renaming
@@ -36,7 +36,7 @@ Unless you tick *Whole path*, the dialog changes only the base name, the part be
 
 ## Input name box
 
-The set editor's heading shows the path the set's textures are read as, without the diffuse's suffix (`body` for `body_albedo.png`). Type a new one and press Enter, or click away: every member of the set gets an `[inputs]` alias as one undo step, and its TruePBR settings, pins and borrows follow.
+The set editor's heading shows the path the set's textures are read as, without the diffuse's suffix (`body` for `body_albedo.png`). Type a new one and press Enter, or click away: every member of the set gets an `[inputs]` alias as one undo step, and its TruePBR settings, pins and borrows follow. On a TruePBR set the PGPatcher match key follows too, so the entry matches the meshes that use the new name, and the outputs move under `textures\pbr\` with it. <!-- D:JH1 -->
 
 A grey completion follows what you type, drawn from the last scan and this project's diffuse paths. Amber means the name is unknown, which only warns. A red outline means it can't be used, with the reason on hover.
 
