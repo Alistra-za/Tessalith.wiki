@@ -30,7 +30,7 @@ Click a tab to open the panel on it. Click the tab that is showing, or the **▼
 
 ### Messages
 
-Every status-line note and every toast (*Saved*, *Export finished*, *Scan finished*, the *Undid / Redid* note) is also logged in the **Messages** tab, newest first. <!-- D:CD5 --> **Clear** empties it, and it is gone when you close the window. **Ctrl+M** opens the tab, or collapses the panel when it already shows Messages.
+Every status-line note and every toast (*Saved*, *Export finished*, *Scan finished*, the *Undid / Redid* note) is also logged in the **Messages** tab, newest first. <!-- D:CD5 --> **Clear** empties it, and it is gone when you close the window. **Ctrl+M** opens the tab, or collapses the panel when it already shows Messages. At start it also says when Tessalith had to use its built-in fonts ([fonts](Installation#what-you-need)).
 
 Anything that needs a decision is a [dialog](#dialogs), not a toast.
 
@@ -48,6 +48,8 @@ While a text field has the keyboard, only **Ctrl+K**, **Ctrl+S** and **Esc** act
 
 ### All shortcuts
 
+For Ctrl+A in Textures and Sets, see [Selecting several](GUI-Bulk-and-Rename#selecting-several).
+
 | Area | Keys | Action |
 |---|---|---|
 | Global | Ctrl+K | Command palette |
@@ -56,7 +58,7 @@ While a text field has the keyboard, only **Ctrl+K**, **Ctrl+S** and **Esc** act
 | Global | Ctrl+S | Save |
 | Global | Ctrl+Z | Undo |
 | Global | Ctrl+Y or Ctrl+Shift+Z | Redo |
-| Textures grid | Ctrl+A | Select every visible texture (every set when a set is active) |
+| Textures grid | Ctrl+A | Select visible tiles or, from a set, matching sets with their own files outside folded groups |
 | Textures grid | Left | Select the texture to the left |
 | Textures grid | Right | Select the texture to the right |
 | Textures grid | Up | Select the texture above |
@@ -86,12 +88,12 @@ While a text field has the keyboard, only **Ctrl+K**, **Ctrl+S** and **Esc** act
 | JSON editor | F8 | Next error in the PGPatcher JSON editor |
 | JSON editor | Shift+F8 | Previous error in the PGPatcher JSON editor |
 | Problems list | Enter or Space | Accept the focused Problems row's suggestion and go to the next row |
-| Dialogs | Enter | Press the dialog's safe default |
+| [Dialogs](GUI-Guide#dialogs) | Enter | Press the dialog's safe default. In the [set-drop dialog](GUI-Sets-Column#moving-textures-between-sets), an unfocused Enter uses an available remembered answer. A focused answer button takes Enter itself. Replace still needs a click. |
 | Dialogs | Esc | Cancel the dialog |
 
 ## Dialogs
 
 - **Esc**, or a click outside, cancels. The rename dialogs, **Copy settings** and **Fill from names** ignore a click outside, so a stray click can't lose what you typed.
-- **Enter** presses the filled teal button, the safe default, and never saves, deletes or exports. <!-- D:FC5 -->
+- In most dialogs, **Enter** presses the filled teal button, the safe default, and never saves, deletes or exports. <!-- D:FC5 --> In the [set-drop dialog](GUI-Sets-Column#moving-textures-between-sets), an unfocused Enter uses an available remembered answer. A focused answer button takes Enter itself. Replace still needs a click. The documents change when the drop completes. Duplicate creates its copy at that point. If Replace opens, both wait for confirmation. <!-- D:JW6 -->
 
 Where to go next: [Troubleshooting](Troubleshooting) covers crash recovery.

@@ -8,9 +8,9 @@ Each set is made for one Skyrim shader. The shader says which maps the set shoul
 
 | Shader | Required maps | Optional maps | vanilla |
 |---|---|---|---|
-| `pbr` | albedo, `_n`, `_rmaos` | `_g` emissive, `_s` subsurface/coat, `_cnr`, `_f`, `_p` | no |
+| `pbr` | albedo, `_n` (`pbr_normal`, `normal` or `landscape_normal`), `_rmaos` <!-- D:JS4 --> | `_g` emissive, `_s` subsurface/coat, `_cnr`, `_f`, `_p` | no |
 | `pbr_landscape` | albedo (or landscape diffuse), `_n` | `_rmaos`, `_p` | no |
-| `pbr_grass` | albedo, `_n`, `_rmaos` | `_s` | no |
+| `pbr_grass` | albedo, `_n` (`pbr_normal`, `normal` or `landscape_normal`), `_rmaos` | `_s` | no |
 | `advanced_skin` | skin albedo, `_n`/`_msn`, `_rfaos` | `_sk`, `_wet` | no |
 | `default` | diffuse, `_n` | `_b`/`_bl` | yes |
 | `envmap` | diffuse, `_n` | `_m`, `_e` | yes |
@@ -24,7 +24,9 @@ Each set is made for one Skyrim shader. The shader says which maps the set shoul
 | `landscape` | diffuse, `_n` | | yes |
 | `complex_grass` | the complex-grass texture ([layout](PBR-Landscape#complex-grass)) | | yes |
 
-- **A missing required map** gives `SHADER-MISSING-MAP`, and **a member the shader doesn't use** gives `SHADER-EXTRA-MAP`. Both are warnings; extra members still convert. The GUI drops the first when a scanned mesh or texture set record already fills the map beside the set's diffuse.
+- **A missing required map** gives `SHADER-MISSING-MAP`, and **a member the shader doesn't use** gives `SHADER-EXTRA-MAP`. Both are warnings; extra members still convert. The GUI drops the first when a scanned mesh or texture set record already fills the map beside the set's diffuse, or when the set borrows that map from another set and its type is one the shader takes there. <!-- D:HE4,HH8 -->
+
+For roughness inputs, see [Variance and gloss bake](Texture-Packing#variance-and-gloss-bake). For shared specular, see [Keep alpha](GUI-Problems#keep-alpha).
 
 ## How the shader is picked
 
@@ -35,12 +37,14 @@ Pick it yourself in the [set editor](GUI-Set-Editor#the-set-editor). Otherwise t
 3. A complex-grass member: `complex_grass`.
 4. A complex `_m`: `complex_material`.
 5. A `_p`: `parallax`.
-6. In the GUI, after a mesh scan: the shader most of the meshes using the diffuse have (a strict majority).
+6. In the GUI, after a mesh scan: the shader most of the meshes using the diffuse have (a strict majority). Under `cs`, a majority of `default` doesn't count for a set with a `_fuzz` or `_sheen` map. <!-- D:JQ26,JQ34 -->
 7. An `_m` env mask: `envmap`.
 8. `_g`: `glow`. `_i`: `multilayer`. `_sk`: `skin`. `_flow`: `hair`, on both targets, unless the path has a `water` or `landscape` folder.
 9. A `hair` folder in the path: `hair`. An `eyes` folder: `eye`.
 10. Landscape textures: `landscape`.
-11. Otherwise `default`.
+11. Otherwise `default`. Under `cs`, a set with a `_fuzz` or `_sheen` map is `pbr` instead (or `pbr_grass` / `pbr_landscape`, as in rule 2). <!-- D:JQ11,JQ34,JQ39 -->
+
+A `_fuzz` or `_sheen` map picks no shader before rule 11: another map, such as a `_g` (rule 8), still decides. The map is then read as that shader reads it: [Texture types](Texture-Types#exporter-names). <!-- D:JQ1,JQ2 -->
 
 ## What a shader changes in its members
 

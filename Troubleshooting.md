@@ -26,7 +26,7 @@ Raw maps are packed only under the target that reads them. Under `vanilla` only 
 
 ### My opacity map isn't used
 
-The Helpers row says "not used" with the reason, with the reason (`PACK-UNUSED-INPUT`). Each reason and its fix: [Which data wins](Texture-Packing#which-data-wins).
+The Helpers row says "not used" with the reason (`PACK-UNUSED-INPUT`). Each reason and its fix: [Which data wins](Texture-Packing#which-data-wins).
 
 ## The GUI
 
@@ -34,9 +34,9 @@ The Helpers row says "not used" with the reason, with the reason (`PACK-UNUSED-I
 
 `sdc.toml` failed to load or was rejected. The banner names the problem: fix the file in a text editor and press **Reload**. If `sdc-project.toml` failed, only sets and the JSON are read-only; its red Problems row names the line and has **Open in editor** and **Reload**. A save refused because the file has Windows' read-only flag leaves a row with **Clear read-only flag**.
 
-### The GUI won't start
+### Why are the previews off?
 
-It needs the Windows font Segoe UI and says so when it's missing ([what you need](Installation#what-you-need)). The previews need a GPU; without one they're off and everything else works.
+The previews need a GPU; without one they're off and everything else works.
 
 ### The 3D preview shows plain textures, or PBR grass looks different
 
@@ -51,6 +51,8 @@ An "internal error in …" dialog appears and the window keeps running. A failed
 ### After a crash
 
 The error goes to `%LOCALAPPDATA%\sdc\logs\crash-<date>-<time>.log`, and your unsaved edits are written beside their files as `sdc.toml.recovery` and `sdc-project.toml.recovery`. The originals aren't touched. When you open the folder again the edits come back as one Undo step, "Restore crash edits", with a toast. <!-- D:FB5 --> If a file doesn't parse, its `.recovery` stays and the banner says where.
+
+An automatic normal type and its ownership list alone need no recovery. If you also edit a texture setting, recovery keeps both dirty files together so Tessalith still knows which types it can change. The close dialog can name just `sdc.toml` in that case. A failed **Save** leaves the list classified as an automatic edit when you retry. <!-- D:JS5 -->
 
 ### The graphics device was lost
 

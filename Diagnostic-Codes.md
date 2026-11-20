@@ -38,7 +38,7 @@ For anyone who saw a code in the Problems list or a conversion log: what it mean
 | Code | Severity | Meaning | Fix |
 |---|---|---|---|
 | `CHAN-NOT-GRAY` | warning | A grayscale sub-type's or raw map's R, G and B differ by more than 4/255 under the default `r` or `luma`; only the channel `channels.grayscale_source` picks is kept. A `g`, `b` or `a` pick is yours, so it's reported only when that channel holds one value (an `a` pick on a source with no alpha reads 255). The message names the pick and, when the picked channel is flat while another varies, suggests the first varying one. | Pick the channel or the sub-type. |
-| `CHAN-NORMAL-LENGTH` | warning | A normal source is far from unit length, or has no Z. | **Rebuild Z** on its Problems row (sets `channels.reconstruct_z`), or check the sub-type. |
+| `CHAN-NORMAL-LENGTH` | warning | A normal source is far from unit length, or has no Z. | **Rebuild Z** on its Problems row (sets `channels.reconstruct_z`), or check the sub-type. On a file already exported, the row then waits as a queued note until you export again ([Problems](GUI-Problems#rows-and-their-fixes)). |
 
 ## Format and tag
 
@@ -98,8 +98,9 @@ For anyone who saw a code in the Problems list or a conversion log: what it mean
 
 | Code | Severity | Meaning | Fix |
 |---|---|---|---|
-| `SET-MISSING-COMPANION` | info | A PBR set lacks `_n` or a roughness member, an `_msn` lacks `_s`, or a `_flow` lacks `_n`. | Add it, or ignore. |
+| `SET-MISSING-COMPANION` | info | A roughness bake lacks a usable normal, or its normal lacks a roughness companion. A lender skips the missing-roughness Info when its normal supplies a borrower with an eligible roughness member. Also raised for an `_msn` without `_s` (except Eye) or a `_flow` without `_n`. <!-- D:R8,JS2 --> | Add the companion or ignore the Info. See [Variance and gloss bake](Texture-Packing#variance-and-gloss-bake). |
 | `SET-COMPANION-DDS` | warning | The companion exists only as DDS, so there is no bake. | Supply the source, or opt the DDS in. |
+| `SET-BAKE-RATIO` | warning | Tessalith no longer raises it. A size difference from the `_n` does not by itself prevent the variance bake. An `allow` list may still name it, so an older config keeps loading. | Nothing to fix; delete it from the list when you like. |
 | `SET-EDIT-STALE` | info | A set edit or `set:` override names a set or file that doesn't exist. | Fix or remove it. |
 | `SUG-LOW-CONFIDENCE` | blocking | A sub-type or alpha meaning is unconfirmed. | Confirm it; High ones can be accepted in bulk. A lone file with an unknown suffix has no suggestion: [assign a type](Texture-Types#how-files-form-a-set). Acknowledging the code converts nothing that has no suggestion. On the command line: [CLI reference](CLI-Reference#why-you-usually-want---accept-suggestions-high). |
 | `SUG-CONTRADICTION` | warning | The content contradicts the suffix. | Confirm or change the sub-type. |
@@ -138,7 +139,7 @@ The rules and thresholds are on [Validation and output](Validation-and-Output#wh
 | `PACK-SIZE-MISMATCH` | error | Sources of one recipe, or an assigned helper and its target, have different aspect ratios. | Crop or resize the sources to one aspect ratio. |
 | `PACK-SOURCE-RESIZED` | info | Sources of one aspect ratio and different sizes: each smaller one was enlarged to the largest. | Nothing; supply maps of one size for exact control. |
 | `PACK-CONFLICT` | warning | A pre-packed file and raw maps target one output; the pre-packed file wins by default. | Remove one side, or set `packing.prefer`. |
-| `PACK-UNUSED-INPUT` | warning | A raw map is used by no recipe under the target. | Change the target, set a sub-type, or remove it. |
+| `PACK-UNUSED-INPUT` | warning | A packing input isn't used by this set, for example when no recipe under the target reads it, or when the set's own `_f` is its PBR fuzz texture in place of a fuzz map. | Remove it, or change the set's shader, the file's type or the target. |
 | `PACK-RECIPE-CONFLICT` | warning | The `_rfaos` and `_rmaos` keys of one set disagree on `packing.recipe`; the `_rfaos` entry wins. | Keep the recipe on one key. |
 | `PACK-RECIPE-UNBUILDABLE` | warning | An `rfaos` recipe the set can't build; `_rmaos` was built ([recipes](Texture-Packing#packing-loose-maps)). | Add roughness, glossiness or AO, or drop the setting. |
 
@@ -154,7 +155,7 @@ The rules and thresholds are on [Validation and output](Validation-and-Output#wh
 | `GRASS-SHAPE` | error | A `complex_grass` source isn't a power-of-two 1:2 image. | Supply e.g. 2048x4096. |
 | `GRASS-TOP-OPAQUE` | warning | The top half is fully opaque: no cutout. | Check the alpha. |
 | `GRASS-NORMALS` | warning | Under 99% of the bottom half is unit-length normals. | Check the bottom half is a normal map. |
-| `GRASS-DETECT-SOURCE` | warning | The source's bottom-left texel already fails Community Shaders' detection test. | Fix the corner texel. |
+| `GRASS-DETECT-SOURCE` | warning | A complex-grass source's bottom-left normal isn't unit length, so Community Shaders' detection test fails on the source. Tessalith renormalises the written file, so Community Shaders still reads it as grass, unless `mips.normal_base = keep`: then the file is written as it is and isn't read as grass. | Nothing, unless `mips.normal_base = keep`: then fix the corner texel. In the GUI it is a note while Tessalith renormalises the written file. With `keep` it is a problem with no fix button; **Mark as intended** clears it. <!-- D:JO15,JP6 --> |
 | `PBR-GRASS-DETECT` | warning | A PBR grass albedo's bottom-left texel looks like a complex-grass normal, so Community Shaders' grass shadow pass would read it as complex grass and shadows won't match. | Change that texel. |
 
 ## Also export
