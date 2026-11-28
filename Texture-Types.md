@@ -1,6 +1,6 @@
 # Texture types and naming
 
-For anyone naming source files: this page says what each file becomes (set, sub-type, format, colour tag, alpha), how normal maps are read, and what the artist checks are telling you. Packing raw maps is on [Texture packing](Texture-Packing); shaders and the extra exports are on [Set shaders](Set-Shaders).
+For anyone naming source files: this page says what each file becomes (set, type, format, colour tag, alpha), how normal maps are read, and what the artist checks are telling you. Packing raw maps is on [Texture packing](Texture-Packing); shaders and the extra exports are on [Set shaders](Set-Shaders).
 
 ## Which files Tessalith reads
 
@@ -12,7 +12,7 @@ For anyone naming source files: this page says what each file becomes (set, sub-
 | `.kra`, `.ora` | Refused with `IN-DECODE`: export the image as PNG. |
 | `.dds` | Skipped (`IN-DDS-SKIPPED`). Set `reencode = true` on the file to convert it anyway, at a quality cost (`LOSS-REENCODE`). |
 
-Other extensions in a folder (`.xcf`, `.pdn`) are ignored: export to PNG or TGA first. Images over 16384 px on a side fail with `DIM-TOO-LARGE`. Any smaller size is accepted; [Format and size](Project-Config#format-and-size) says what size gets written.
+Other extensions in a folder (`.xcf`, `.pdn`) are ignored: export to PNG or TGA first. Images over 16384 px on a side fail with `DIM-TOO-LARGE`. Any smaller size is accepted; [Format and size](Project-Config-Fields#format-and-size) says what size gets written.
 
 ## How files form a set
 
@@ -27,7 +27,7 @@ textures\armor\iron\
   iron_trim_n.png   set "iron_trim", suffix _n
 ```
 
-A file **waits for a type** instead of becoming a colour map when all three hold: no `[files]` entry or rule gives it a sub-type, its name has an underscore but no known suffix (aliases count), and it is alone in its set. `rock_bump.png` alone waits, because nothing says whether it is a bump map or a colour map. `iron.png` has no underscore, so it stays a colour map, and `iron_ore.png` stays one while `iron_ore_n.png` sits beside it.
+A file **waits for a type** instead of becoming a colour map when all three hold: no `[files]` entry or rule gives it a type, its name has an underscore but no known suffix (aliases count), and it is alone in its set. `rock_bump.png` alone waits, because nothing says whether it is a bump map or a colour map. `iron.png` has no underscore, so it stays a colour map, and `iron_ore.png` stays one while `iron_ore_n.png` sits beside it.
 
 Never waiting: files under `textures\cubemaps`, `landscape`, `sky` and `interface`, a kept `.dds`, and (in the GUI) a file that a scanned mesh or a GRAS model uses as its diffuse, because the mesh says what it is. A set's shader doesn't give the type. <!-- D:GY1 -->
 
@@ -45,7 +45,7 @@ subtype = "diffuse"
 
 Matched case-insensitively, longest first, so `_msn` wins over `_n` and `_envmask` over `_m`.
 
-| Suffix | Suggested sub-type | Confidence |
+| Suffix | Suggested type | Confidence |
 |---|---|---|
 | none, or `_d` | `diffuse`; `pbr_albedo` in a PBR set; `skin_albedo` in an Advanced skin set; `landscape_diffuse` when a folder in the path is named `landscape`; `ui_sky` under `interface` or `sky` folders; `hdr_sky` for a float source under `sky` | High (`hdr_sky` Medium) |
 | `_n` | `normal`, `pbr_normal` in a PBR set, or `landscape_normal` under a `landscape` folder. See [Picking a shader for a normal](Set-Shaders#picking-a-shader-for-a-normal). | High |
@@ -101,58 +101,66 @@ Which way a normal's green points is under [Green direction](#green-direction).
 
 Your own suffixes go in a preset's `suffix_aliases`: see [Suffix aliases](Presets-and-Targets#suffix-aliases).
 
-## Sub-types: what each file becomes
+<a id="sub-types-what-each-file-becomes"></a>
+## Types: what each file becomes
 
-One row per sub-type. **vanilla** says whether the sub-type exists under the Vanilla target; when it doesn't, the file is blocked with `CFG-UNAVAILABLE`, and the GUI's acknowledge button converts it as the fallback named there (on the command line: [CLI reference](CLI-Reference#acknowledging-blocking-codes)). With no fallback, change the sub-type or the target.
+One row per type: the first column is the id `sdc.toml` and the command line use, **In the window** is the name Tessalith's window shows ([the picker](GUI-Texture-Panel#changing-a-setting) adds a description to each). **vanilla** says whether the type exists under the Vanilla target; when it doesn't, the file is blocked with `CFG-UNAVAILABLE`, and the GUI's acknowledge button converts it as the fallback named there (on the command line: [CLI reference](CLI-Reference#acknowledging-blocking-codes)). With no fallback, change the type or the target.
 
-| Sub-type | Category | Default format | Tag (`cs`) | Default alpha | vanilla | Notes |
-|---|---|---|---|---|---|---|
-| `diffuse` | Color | BC7 | UNORM | remove | yes | The mesh decides the alpha. |
-| `landscape_diffuse` | Color | BC7 | UNORM | data | yes | Alpha is the snow/height mask. BC1 refused (`FMT-LANDSCAPE-BC1`). |
-| `pbr_albedo` | Color | BC7 | sRGB | remove | `diffuse` | `cs` only. |
-| `pbr_emissive` | Color | BC6H for a float source above 1.0, else BC7 | n/a or sRGB | remove | `glow` | `cs` only. `FMT-HDR-SOURCE`. |
-| `glow` | Color | BC7 | UNORM | remove | yes | |
-| `pbr_subsurface` | Color | BC7 | sRGB | data | no | `cs` only. Also the coat colour map. |
-| `pbr_fuzz` | Color | BC7 | sRGB | data | no | `cs` only. |
-| `subsurface_tint` | Color | BC7 | UNORM | remove | yes | |
-| `backlight_tint` | Color | BC7 | UNORM | remove | yes | |
-| `ui_sky` | Color | BC7 | UNORM | remove | yes | No mips. |
-| `skin_albedo` | Color | BC7 | UNORM | remove | no | Advanced skin. UNORM because the CS skin shader reads it that way. |
-| `cubemap` | Color | BC7 (BC1 for `vanilla_metal` and `room`) | UNORM | remove | yes | See [Cubemaps](Cubemaps). BC1, BC3, BC7, RGBA8 or RGB8 only. |
-| `normal` | Normal | BC7 | UNORM | data | yes | Alpha often holds specular. See [Variance and gloss bake](Texture-Packing#variance-and-gloss-bake). |
-| `landscape_normal` | Normal | BC7 | UNORM | data | yes | |
-| `pbr_normal` | Normal | BC7 | UNORM | remove | `normal` | `cs` only. The default drops specular alpha silently. Pick **Data** on the Alpha row to keep it. For shared normals, see [Sharing specular alpha](GUI-Sets-Column#sharing-specular-alpha). <!-- D:JS8 --> |
-| `detail_normal` | Normal | BC7 | UNORM | data | yes | A landscape set's detail normal ([Detail names](#detail-names)). |
-| `msn` | Normal | BC7 | UNORM | remove | yes | Model-space normal. Pick the baker with [`channels.msn_source`](Project-Config#channels) (*Baked in* in the GUI). |
-| `coat_normal` | Normal | BC7 | UNORM | data | no | `cs` only. Coat roughness in alpha. |
-| `skin_wet` | Normal | BC7 | UNORM | data | no | A grey source isn't written (`SKIN-WET-GREY`). CS reads only some formats here: see `FMT-CS-SKIN-LOADER`. <!-- D:HB3,HB4 --> |
-| `skin_detail` | Normal | BC5 when the source is opaque, else BC7 | UNORM | data | no | A tangent normal with a strength mask in alpha. BC5 is allowed on it. <!-- D:HB4 --> |
-| `envmask` | Grayscale | BC4 | UNORM | remove, exact opaque | yes | `_m`. |
-| `height` | Grayscale | BC4 | UNORM | remove | yes | `_p`. |
-| `projected_noise` | Grayscale | BC4 | UNORM | remove | yes | `_noise`, for an XPMF profile. |
-| `msn_specular` | Grayscale | BC4 | UNORM | remove | yes | `_s` beside an `_msn`. |
-| `skin_sk` | Grayscale | BC4 | UNORM | remove | no | Red channel only. |
-| `gray` | Grayscale | BC4 | UNORM | remove | yes | A plain grey map you pick on the file. BC4 or R8 only. Reads red unless [`channels.grayscale_source`](Project-Config#channels) says otherwise. <!-- D:FM37 --> |
-| `complex_material` | MixedPacked | BC7 | UNORM | data, exact opaque | yes | Complex `_m`. |
-| `rmaos` | MixedPacked | BC7 | UNORM | data | no | `cs` only. |
-| `skin_rfaos` | MixedPacked | BC7 | UNORM | data | no | |
-| `flow` | MixedPacked | BC5 | UNORM | remove | no | Hair flow. At 32 px or less CS ignores it (`DIM-FLOW-SMALL`). |
-| `generic_two_channel` | MixedPacked | BC5 | UNORM | remove | yes | |
-| `generic_data` | MixedPacked | BC7 | UNORM | data | yes | Any data map Tessalith has no type for. |
-| `complex_grass` | MixedPacked | BC7 only | UNORM only | cutout (when alpha varies) | yes | Own size. Both targets accept it; only CS and ENB read it. See [Complex grass](PBR-Landscape#complex-grass). |
-| `hdr_sky` | Hdr | BC6H | n/a | | no | `cs` only. |
+| Type | In the window | Category | Default format | Tag (`cs`) | Default alpha | vanilla | Notes |
+|---|---|---|---|---|---|---|---|
+| `diffuse` | Diffuse | Color | BC7 | UNORM | remove | yes | The mesh decides the alpha. |
+| `landscape_diffuse` | Landscape diffuse | Color | BC7 | UNORM | data | yes | Alpha is the snow/height mask. BC1 refused (`FMT-LANDSCAPE-BC1`). |
+| `pbr_albedo` | PBR albedo | Color | BC7 | sRGB | remove | `diffuse` | `cs` only. |
+| `pbr_emissive` | PBR emissive | Color | BC6H for a float source above 1.0, else BC7 | n/a or sRGB | remove | `glow` | `cs` only. `FMT-HDR-SOURCE`. |
+| `glow` | Glow | Color | BC7 | UNORM | remove | yes | |
+| `pbr_subsurface` | PBR subsurface or coat colour | Color | BC7 | sRGB | data | no | `cs` only. Also the coat colour map. |
+| `pbr_fuzz` | PBR fuzz | Color | BC7 | sRGB | data | no | `cs` only. |
+| `subsurface_tint` | Subsurface tint | Color | BC7 | UNORM | remove | yes | |
+| `backlight_tint` | Backlight tint | Color | BC7 | UNORM | remove | yes | |
+| `ui_sky` | Interface or sky | Color | BC7 | UNORM | remove | yes | No mips. |
+| `skin_albedo` | Skin albedo | Color | BC7 | UNORM | remove | no | Advanced skin. UNORM because the CS skin shader reads it that way. |
+| `cubemap` | Cubemap | Color | BC7 (BC1 for `vanilla_metal` and `room`) | UNORM | remove | yes | See [Cubemaps](Cubemaps). BC1, BC3, BC7, RGBA8 or RGB8 only. |
+| `normal` | Normal map | Normal | BC7 | UNORM | data | yes | Alpha often holds specular. See [Variance and gloss bake](Texture-Packing#variance-and-gloss-bake). |
+| `landscape_normal` | Landscape normal | Normal | BC7 | UNORM | data | yes | |
+| `pbr_normal` | PBR normal | Normal | BC7 | UNORM | remove | `normal` | `cs` only. The default drops specular alpha silently. Pick **Data** on the Alpha row to keep it. For shared normals, see [Sharing specular alpha](GUI-Sets-Column#sharing-specular-alpha). <!-- D:JS8 --> |
+| `detail_normal` | Detail normal | Normal | BC7 | UNORM | data | yes | A landscape set's detail normal ([Detail names](#detail-names)). |
+| `msn` | Model-space normal | Normal | BC7 | UNORM | remove | yes | Pick the baker with [`channels.msn_source`](Project-Config-Fields#channels) (*Baked in* in the GUI). |
+| `coat_normal` | PBR coat normal | Normal | BC7 | UNORM | data | no | `cs` only. Coat roughness in alpha. |
+| `skin_wet` | Skin wet | Normal | BC7 | UNORM | data | no | A grey source isn't written (`SKIN-WET-GREY`). CS reads only some formats here: see `FMT-CS-SKIN-LOADER`. <!-- D:HB3,HB4 --> |
+| `skin_detail` | Skin detail | Normal | BC5 when the source is opaque, else BC7 | UNORM | data | no | A tangent normal with a strength mask in alpha. BC5 is allowed on it. <!-- D:HB4 --> |
+| `envmask` | Environment mask | Grayscale | BC4 | UNORM | remove, guard A | yes | `_m`. |
+| `height` | Height (parallax) | Grayscale | BC4 | UNORM | remove | yes | `_p`. |
+| `projected_noise` | Projected noise | Grayscale | BC4 | UNORM | remove | yes | `_noise`, for an XPMF profile. |
+| `msn_specular` | Model-space specular | Grayscale | BC4 | UNORM | remove | yes | `_s` beside an `_msn`. |
+| `skin_sk` | Skin subsurface mask | Grayscale | BC4 | UNORM | remove | no | Red channel only. |
+| `gray` | Grey map | Grayscale | BC4 | UNORM | remove | yes | A plain grey map you pick on the file. BC4 or R8 only. Reads red unless [`channels.grayscale_source`](Project-Config-Fields#channels) says otherwise. <!-- D:FM37 --> |
+| `complex_material` | Complex material | MixedPacked | BC7 | UNORM | data, guard A | yes | Complex `_m`. |
+| `rmaos` | PBR RMAOS | MixedPacked | BC7 | UNORM | data | no | `cs` only. |
+| `skin_rfaos` | Skin RFAOS | MixedPacked | BC7 | UNORM | data | no | |
+| `flow` | Hair flow | MixedPacked | BC5 | UNORM | remove | no | At 32 px or less CS ignores it (`DIM-FLOW-SMALL`). |
+| `generic_two_channel` | Two-channel data | MixedPacked | BC5 | UNORM | remove | yes | |
+| `generic_data` | Other data | MixedPacked | BC7 | UNORM | data | yes | Any data map Tessalith has no type for. |
+| `complex_grass` | Complex grass | MixedPacked | BC7 only | UNORM only | cutout (when alpha varies) | yes | Own size. Both targets accept it; only CS and ENB read it. See [Complex grass](PBR-Landscape#complex-grass). |
+| `hdr_sky` | HDR sky | Hdr | BC6H | n/a | | no | `cs` only. |
 
 - **Default alpha is a start.** Analysis decides: no alpha channel resolves to `remove`; alpha is opaque when its minimum is 251 or more, or when fewer than 0.1 % of texels are below 251 and no connected group of them is larger than 16 texels (stray noise from a re-encode). <!-- D:FM34 --> A colour map whose alpha really varies is undecided unless scanned meshes answer.
-- **Exact opaque** means opaque alpha decodes as exactly 255 in BC7, not 254. PGPatcher and ENB read the alpha of `_m`, so it is on for those, and turning it off on a BC7 `_m` is blocked (`ALPHA-EXACT-OFF-M`).
+- **Guard A** (`alpha.exact_opaque`, the **A** tick of [Channel guard](GUI-Texture-Panel#channel-guard)) keeps BC7 alpha at exactly 255 on fully opaque blocks and exactly 0 on blocks whose alpha is 0 throughout ([details](Project-Config-Fields#alpha)). PGPatcher and ENB read the alpha of `_m`, so it is on for those, and turning it off on a BC7 `_m` is blocked (`ALPHA-EXACT-OFF-M`). A complex `_m` whose alpha is 0 throughout is encoded with A whatever the setting. <!-- D:LR18 -->
 - **HDR formats** (BC6H, RGBA16F) exist only under `cs`; an emissive becomes BC6H only from a float source above 1.0.
 
 ### sRGB or UNORM
 
 Under `cs`, PBR colour maps (`pbr_albedo`, `pbr_emissive` as BC7, `pbr_subsurface`, `pbr_fuzz`) are tagged `_SRGB` (`TAG-UNORM-PBR` if not) and everything else is UNORM, `diffuse` and `skin_albedo` included (`TAG-SRGB-NONPBR`). Vanilla tags nothing `_SRGB` (`TAG-SRGB-VANILLA`), and neither does anything under a `lod` folder, because LOD shaders reject it (`TAG-SRGB-LOD`). A wrong tag makes the texture look too dark or washed out.
 
+### BC7 per-type settings
+
+Packed data and normal maps hold flat values that BC7 should keep, so `sdc-base` sets two encoder keys for them ([what each does](Project-Config-Fields#encoder)): <!-- D:LR8 -->
+- `rmaos`, `skin_rfaos` and `complex_material` guard G, their metal or mask channel, and take `encoder.bc7_flat_tolerance = "data"`.
+- Every [normal type](#normal-maps) takes `data` alone.
+- Every other type sets neither, and other formats ignore both.
+
 ## Normal maps
 
-Everything Tessalith does with a normal map: which way its green points, model-space normals, detail normals, formats and mips. Each normal sub-type (`normal`, `landscape_normal`, `pbr_normal`, `detail_normal`, `msn`, `coat_normal`, `skin_wet`, `skin_detail`) has its row in [the sub-type table](#sub-types-what-each-file-becomes).
+Everything Tessalith does with a normal map: which way its green points, model-space normals, detail normals, formats and mips. Each normal type (`normal`, `landscape_normal`, `pbr_normal`, `detail_normal`, `msn`, `coat_normal`, `skin_wet`, `skin_detail`) has its row in [the type table](#types-what-each-file-becomes).
 
 ### Green direction
 
@@ -161,7 +169,7 @@ Skyrim reads DirectX normals. A file named only `_normal`, `_nrm` or `_norm` doe
 ### Formats and mips
 
 - **Use XYZ storage for a base normal.** Skyrim reads Z from blue. BC5, RG8, BC4 and R8 discard Z and alpha, so `FMT-BC5-NORMAL` blocks conversion until acknowledged. The Advanced Skin loader accepts BC5 for [`skin_detail`](#detail-names).
-- **Normal mips default to unit length.** For deliberately short normals, see [Normal length by output](Project-Config#normal-length-by-output). A set can bake the spread of normal directions into its [roughness mips](Texture-Packing#variance-and-gloss-bake).
+- **Normal mips default to unit length.** For deliberately short normals, see [Normal length by output](Project-Config-Fields#normal-length-by-output). A set can bake the spread of normal directions into its [roughness mips](Texture-Packing#variance-and-gloss-bake).
 
 ### Model-space normals (MSN)
 
@@ -175,7 +183,7 @@ An `_msn` stores each normal in the model's own frame instead of relative to the
 
 #### Baking an MSN for Skyrim
 
-Tell Tessalith which baker made the map and it makes the change when it encodes. The **Baked in** row appears on an `_msn` file and is saved per file (key `channels.msn_source`, see [Project config](Project-Config#channels)). Unset means the map is already Skyrim MSN and is stored as it is, the list is non exhaustive, I do not have access to every baking program, these are the ones I've looked at. <!-- D:IA2 -->
+Tell Tessalith which baker made the map and it makes the change when it encodes. The **Baked in** row appears on an `_msn` file and is saved per file (key `channels.msn_source`, see [Project config](Project-Config-Fields#channels)). Unset means the map is already Skyrim MSN and is stored as it is, the list is non exhaustive, I do not have access to every baking program, these are the ones I've looked at. <!-- D:IA2 -->
 
 | Source | Change to reach Skyrim MSN | **Baked in** |
 |---|---|---|
@@ -197,7 +205,7 @@ The three detail spellings all mean the set's detail normal. What the file becom
 | Advanced skin (`cs` only) | `skin_detail` |
 
 - **The output keeps your spelling:** `iron_detailnorm.png` writes `iron_detailnorm.dds`, because the shader or [XPMF profile](PBR-Landscape#projected-noise-and-detail-normal) looks for that name.
-- **Any other set** leaves `iron_detail.png` and `iron_detailnorm.png` as undecided members of set `iron`: pick a sub-type on the file. `iron_detail_n.png` there keeps its own set stem, as a normal in set `iron_detail`.
+- **Any other set** leaves `iron_detail.png` and `iron_detailnorm.png` as undecided members of set `iron`: pick a type on the file. `iron_detail_n.png` there keeps its own set stem, as a normal in set `iron_detail`.
 
 ## Alpha
 
@@ -230,7 +238,7 @@ The green-direction test is weak on straight ridges: look at the map.
 
 ### Low detail
 
-With **Low detail** on, Export measures each texture it writes and writes it at its planned size; a texture that adds little detail gets the warning in Problems. Nothing is asked and nothing is held back. To write it at half size, set the texture's **Resize** (Size group) to *Half* ([`resize`](Project-Config#format-and-size)). Only textures that *Half* would shrink, with no resize set yet, are measured. <!-- D:FM29 -->
+With **Low detail** on, Export measures each texture it writes and writes it at its planned size; a texture that adds little detail gets the warning in Problems. Nothing is asked and nothing is held back. To write it at half size, set the texture's **Resize** (Size group) to *Half* ([`resize`](Project-Config-Fields#format-and-size)). Only textures that *Half* would shrink, with no resize set yet, are measured. <!-- D:FM29 -->
 
 ## Height maps
 

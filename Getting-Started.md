@@ -18,7 +18,7 @@ C:\Work\IronPlate\
 
 Notice:
 
-- The game path starts at the last `textures` folder, so `ironplate.png` is `textures/pbr/armor/ironplate/ironplate.png`. Rules and sub-type detection read that path.
+- The game path starts at the last `textures` folder, so `ironplate.png` is `textures/pbr/armor/ironplate/ironplate.png`. Rules and type detection read that path.
 - The five files share the base name `ironplate`, so they're one set.
 - Under `cs` the three raw maps pack into one `ironplate_rmaos.dds` (R roughness, G metallic, B AO, A specular). What makes a set PBR is on [Texture types](Texture-Types#suffixes).
 - The output mirrors the input tree, with `.dds` extensions.
@@ -27,7 +27,7 @@ Notice:
 
 ### Open the folder
 
-Start `tessalith.exe`, click **Open folder…** and pick `C:\Work\IronPlate`, or drag the folder onto the window. Nothing is written yet. Click **Settings…** in the header: **Mode** should read `cs`.
+Start `tessalith.exe`, click **Open folder…** and pick `C:\Work\IronPlate`, or drag the folder onto the window. Nothing is written yet. Click **Settings…** in the header: **Mode** should read **Community Shaders (cs)**.
 
 ![The start screen with two recent folders.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Main-Window/start-screen.png?raw=true)
 
@@ -35,7 +35,7 @@ Start `tessalith.exe`, click **Open folder…** and pick `C:\Work\IronPlate`, or
 
 A tile with an amber border is undecided: Tessalith won't guess what it is. The **Undecided** pill above the tiles shows only those. Click a tile, and the centre column lists its settings and where each value came from. **(auto)** means Tessalith picked it; hover it for why.
 
-Answer what the centre column asks: a sub-type dropdown and **Confirm**, the alpha dropdown and **Confirm**, **Treat as OpenGL (flip green)** for a normal map's green channel, or **Acknowledge for this texture** for a blocking warning. Each answer is written to `sdc.toml` as a `[files]` entry. The three raw maps are rows in the **Helpers** group under the tiles, showing → ironplate_rmaos. They feed the `_rmaos` and need no answer.
+Answer what the centre column asks: a type dropdown, likely-type buttons and **Confirm**, the alpha dropdown and **Confirm**, **Treat as OpenGL (flip green)** for a normal map's green channel, or **Acknowledge for this texture** for a blocking warning. Each answer is written to `sdc.toml` as a `[files]` entry. The three raw maps are rows in the **Helpers** group under the tiles, showing → ironplate_rmaos. They feed the `_rmaos` and need no answer.
 
 ![The texture settings of a fern texture in the demo project.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Texture-Panel/texture-panel.png?raw=true)
 
@@ -73,7 +73,7 @@ Tessalith's validation (always on for complex `_m` and complex grass; for the re
 - **PBR colour brightness.** Compare albedo, `_g` and `_f` with linear lighting on and off. Washed out means a `color.tag = "unorm"` override: `TAG-UNORM-PBR`. [sRGB or UNORM](Texture-Types#srgb-or-unorm) has the rule.
 - **Ordinary diffuse brightness.** Too dark under Community Shaders means an `_SRGB` override: `TAG-SRGB-NONPBR`.
 - **Complex `_m` maps.** Check parallax and complex shading at a distance. `VAL-M-COMPLEX-MARGIN` warns when the smallest mip's alpha nears the point where Community Shaders turns complex material off ([the rule](Validation-and-Output#what-is-checked)).
-- **Plain `_m` maps and PGPatcher.** PGPatcher treats a plain `_m` as complex when half or more of its alpha is non-white. Tessalith keeps `_m` alpha exactly opaque by default (`exact_opaque`) and warns with `VAL-PGPATCHER-50`.
+- **Plain `_m` maps and PGPatcher.** PGPatcher treats a plain `_m` as complex when half or more of its alpha is non-white. Tessalith keeps opaque `_m` alpha at exactly 255 by default (channel guard A, `alpha.exact_opaque`) and warns with `VAL-PGPATCHER-50`.
 - **Cutouts at a distance.** Foliage and fences that thin out or thicken point at `alpha.threshold`, and `VAL-COVERAGE`.
 - **TruePBR sets.** After PGPatcher, check the material lands on the intended meshes and no others. Watch for delete sections that hit your own sets.
 

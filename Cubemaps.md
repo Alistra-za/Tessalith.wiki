@@ -31,7 +31,7 @@ Skyrim's world has X pointing east, Y north and Z up. Each face is named after t
 
 A file named `_e` (`chrome_e.png`) or under a `cubemaps` folder gets the `cubemap` type suggested with High confidence.
 
-Only a crisp shape is a cube source: 4:3, 3:4, 6:1 or 1:6. A square or 2:1 image typed as a cube is Unresolved and skipped ("not a cube source: {w}x{h} is not six faces, a cross or a strip. Change this file's sub-type."). A panorama, mirror ball, angular map or photo has to become six faces, a cross or a strip first.
+Only a crisp shape is a cube source: 4:3, 3:4, 6:1 or 1:6. A square or 2:1 image typed as a cube is Unresolved and skipped ("not a cube source: {w}x{h} is not six faces, a cross or a strip. Change this file's type."). A panorama, mirror ball, angular map or photo has to become six faces, a cross or a strip first.
 
 The shape settles the layout. `cubemap.layout` is for trusting a 4:3 or 3:4 image whose empty cells aren't flat (refused otherwise), or for `faces`:
 
@@ -122,11 +122,11 @@ They work on every layout, six separate files included. Faces exported by a cube
 
 ## Settings
 
-Every `cubemap.*` key (ranges and defaults on [Project config](Project-Config#cubemap)) works in `[defaults]`, `[subtypes.cubemap]`, a rule and a `[files]` entry.
+Every `cubemap.*` key (ranges and defaults on [Project config](Project-Config-Fields#cubemap)) works in `[defaults]`, `[subtypes.cubemap]`, a rule and a `[files]` entry.
 
 ### Styles
 
-`cubemap.style` is a starting point for size, format and blur. The values each style sets are on its [key row](Project-Config#cubemap); any of them can be overridden by its own key.
+`cubemap.style` is a starting point for size, format and blur. The values each style sets are on its [key row](Project-Config-Fields#cubemap); any of them can be overridden by its own key.
 
 | Style | Use it for |
 |---|---|
@@ -154,11 +154,11 @@ An `.hdr` or `.exr` face whose brightest value is above 1 and that has no `cubem
 
 ### Face size
 
-The default is one source cell rounded to a power of two, at most 4096 ([`cubemap.face_size`](Project-Config#cubemap)). A 1536×1152 cross has 384-pixel cells and becomes 256. Larger values scale up. Tessalith notes `DIM-RESIZED` when the face differs from the cell, and never `DIM-NPOT` on a cube.
+The default is one source cell rounded to a power of two, at most 4096 ([`cubemap.face_size`](Project-Config-Fields#cubemap)). A 1536×1152 cross has 384-pixel cells and becomes 256. Larger values scale up. Tessalith notes `DIM-RESIZED` when the face differs from the cell, and never `DIM-NPOT` on a cube.
 
 ## The cube panel in the GUI
 
-A texture whose sub-type is **Cubemap** (under *Other* in the sub-type dropdown) gets a **Cubemap** section in its settings panel with the **Source**, **Orientation**, **Colour grade** and **Look** groups. Everything it writes goes to `sdc.toml` as the matching `cubemap.*` key.
+A texture whose type is **Cubemap** (under *Other* in the type picker) gets a **Cubemap** group in its settings panel, which holds the **Source**, **Orientation**, **Colour grade** and **Look** settings. Everything it writes goes to `sdc.toml` as the matching `cubemap.*` key.
 
 ![The panel of a six-face cubemap.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/Cubemaps/cube-panel.png?raw=true)
 
