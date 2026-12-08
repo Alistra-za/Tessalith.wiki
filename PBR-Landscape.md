@@ -16,14 +16,14 @@ Under the `cs` target, a PBR set gets the **PBR Landscape** shader on its own wh
 
 ## CS PBR records
 
-A set can write Community Shaders' own runtime files: a **PBR texture set** (`<export>\PBRTextureSets\<EDID>.json`) and a **PBR material object** (`<export>\PBRMaterialObjects\<EDID>.json`). On a landscape set they're on the card above; on any other set, open **CS PBR records** in the Material tab and add either block.
+A set can write Community Shaders' own runtime files: a **PBR texture set** (`<export>\PBRTextureSets\<EDID>.json`) and a **PBR material object** (`<export>\PBRMaterialObjects\<EDID>.json`). On a landscape set they're on the card above; on any other set, open **CS PBR records** in the Material tab and add either block. Ticking a field writes Community Shaders' default, shown beside it, except subsurface colour and opacity, which start at 1, and fuzz colour and weight, which start at 0.08 grey and 1: at the default 0 those effects don't show. The glint tick turns glint on; its values come from the PGPatcher entry while the texture-set file mirrors it (see the texture-set bullet below, which covers a missing scan), else from Community Shaders, and an unset glint box shows the value the file will carry. <!-- D:NA3 -->
 
 - **Template** fills a block from the built-in library: PBR landscape template values by Faultier (https://www.nexusmods.com/profile/Faultierfan?gameId=1704), from Faultier's PBR landscape modders resource. It never removes EDIDs you added.
 - **EDIDs** are the records the file is for, and the file name is the EDID exactly, case included, because Community Shaders matches the exact case. After a plugin scan, texture-set EDIDs are suggested from the texture sets that use the diffuse, and material objects can be picked from the scanned records. An amber line flags an EDID that isn't in the scan; a material object that isn't single-pass is ignored by Community Shaders. An EDID that can't be a file name, or that two sets bind, isn't written.
-- A texture set also drives the set's PGPatcher entry (roughness, specular, displacement, subsurface, coat and glint come from the block, so the two files can't drift). With no scan the entry isn't written. After a scan it's written whether or not a mesh (not LOD) uses the diffuse yet, and an info row says when none does; **PGPatcher entry for statics** forces it on or off.
-- **IMPORTANT** A file you edited outside Tessalith is never overwritten: the export report says so, and you delete it to let Tessalith write it again. A file Tessalith wrote for an EDID no set binds any more is reported, not deleted.
+- A texture set also drives the set's PGPatcher entry (roughness, specular, displacement, subsurface, coat and glint come from the block, so the two files can't drift). While the entry is written, a value the block leaves out goes into both files as the entry has it, its default included, and the row says so. <!-- D:NA7 --> With no scan the entry isn't written, but the texture-set file still takes the values the entry would have. After a scan it's written whether or not a mesh (not LOD) uses the diffuse yet, and an info row says when none does; **PGPatcher entry for statics** forces it on or off.
+- **IMPORTANT** Every JSON Tessalith writes here (the CS PBR file, the PGPatcher entry, `.csskin.json`, XPMF profiles) follows [one rule](Validation-and-Output#files-tessalith-didnt-write): a file you edited outside Tessalith is kept and listed under [Not written](GUI-Review-and-Export#not-written), where you can overwrite it. A file Tessalith wrote for an EDID no set binds any more is reported, not deleted.
 - **Material object layer** in the 3D preview draws the snow or ash layer the game puts on statics that use the object, from the block's values and the record's DATA in your load order. Coverage goes on most non-skinned shapes; the block's material values (colour scale, roughness, specular, glint) change PBR shapes only. <!-- D:GI10,GZ1,GZ3 -->
-- When the set has an [XPMF profile](#xpmf-profiles), the layer takes the profile's four texture paths, `falloffScale`, `falloffBias` and `noiseUVScale` in place of the load order's. <!-- D:GI17 -->
+- When the set has an [XPMF profile](#xpmf-profiles), the layer takes the profile's four texture paths, `falloffScale`, `falloffBias` and `noiseUVScale` in place of the load order's. Its `materialUVScale` and `detailUVScale`, when set, replace the fixed tiling. <!-- D:GI17 -->
 
 ## Advanced skin
 
@@ -45,7 +45,7 @@ Every export writes `<diffuse>.csskin.json` beside the set's exported diffuse: t
 - **A texture a slot doesn't export is left out** of the file, with an amber row.
 - **A grey `_wet` isn't exported.** Community Shaders doesn't read grey height _wet maps anymore; use a normal with a mask in alpha. The set's other files still write (`SKIN-WET-GREY`). <!-- D:HB3 -->
 - **A borrowed `_n` isn't named in the file.** The game reads the normal the mesh names, so point the mesh at the host's `_n`. An eligible `_rfaos` uses the host's `_n` for its [variance bake](Texture-Packing#variance-and-gloss-bake). <!-- D:HC7 -->
-- **IMPORTANT** An edited `.csskin.json` is always kept, and Export says so. Delete it to let Tessalith write it again. A file no skin set writes any more is left in place and listed in the export notes.
+- A file no skin set writes any more is left in place and listed in the export notes.
 
 ### Sharing maps between skin variants
 
@@ -65,7 +65,7 @@ Export writes one file per set that has an XPMF block: `SKSE\Plugins\XPMF\tessal
 
 - `<name>` is the last `/` part of the set id, lower-cased, with every character outside `a-z`, `0-9`, `_` and `-` replaced by `_`.
 - Tessalith never writes `snow.json` or `ash.json`: they are XPMF's own profiles, and in MO2 a file of that name would hide them. Two sets whose ids give one name refuse both.
-- The file is written after a clean export, with the same guard as the CS PBR files: a file Tessalith didn't write is kept and never replaced, and a profile no set writes any more is reported, not deleted. <!-- D:GI8 -->
+- The file is written after a clean export, under the rule in [CS PBR records](#cs-pbr-records); a profile no set writes any more is reported, not deleted. <!-- D:GI8 -->
 - A profile that can't be written (no EDIDs, not a landscape set, a value the schema refuses, a texture of this project that wasn't exported) is skipped, and the card's amber line says why. <!-- D:GI3,GI8 -->
 - **Also export with Vanilla ticked** writes a PBR Landscape set's Projected noise and Detail normal maps to the Vanilla folder as well, plus a copy of the profile with `pbr` set to false and the Vanilla folder's texture paths. A set left out of Also, or with a DDS file (which Also doesn't re-encode), gets none. <!-- D:GI27 -->
 
@@ -81,7 +81,7 @@ The block lives in `sdc-project.toml` as `[sets.xpmf]`. A key the block doesn't 
 | `diffuseTexture`, `normalTexture` | The set's albedo (or diffuse) and normal outputs, as Data-relative paths. <!-- D:GI5 --> | Two of the four projected textures. |
 | `noiseTexture`, `detailNormalTexture` | The outputs of the [Projected noise and Detail normal](#projected-noise-and-detail-normal) slots when filled; otherwise left out, so XPMF keeps the game's texture. <!-- D:GI5 --> | The other two. |
 | `falloffScale`, `falloffBias` | Nothing. | The projection's coverage falloff. No bounds. |
-| `noiseUVScale` | Nothing. | Above 0. |
+| `noiseUVScale`, `materialUVScale`, `detailUVScale` | Nothing. | Each above 0, in world units per tile of the coverage noise, the projected diffuse and normal, and the detail normal (unset: the game's ratio to the noise). Override starts the two tile sizes at 5 and 1.25 times the noise scale in effect, so the preview doesn't change. |
 | `maxAngle` | Nothing. | 0 to 180. |
 | `lodIdentifier`, `lodMaterial`, `lodMaterialHD` | Nothing. | Text that DynDOLOD reads; Tessalith passes it through. <!-- D:GI6 --> |
 | `neutralizeVertexColors`, `neutralizeVertexAlpha` and their `Skip` lists | Nothing. | Neutralise vertex colour or alpha at runtime, except on the EDIDs in the `Skip` list. |

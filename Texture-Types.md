@@ -7,7 +7,7 @@ For anyone naming source files: this page says what each file becomes (set, type
 | Extension | How it is read |
 |---|---|
 | `.png`, `.tga`, `.tif`, `.tiff`, `.bmp`, `.jpg`, `.jpeg`, `.webp` | As stored. |
-| `.exr`, `.hdr` | Float. A TruePBR emissive needs one (peaking above 1.0) to become BC6H; `hdr_sky` is BC6H whatever the source. An `.exr` alpha is read as premultiplied. For straight alpha set `alpha.exr_straight = true` (GUI: the Problems row's **Straight alpha**, or the tick box in the texture's Alpha group). |
+| `.exr`, `.hdr` | Float. A TruePBR emissive becomes BC6H on its own only from a float source whose RGB peaks above 1.0 (an explicit format or `cs-max` can pick BC6H for other sources); `hdr_sky` is BC6H whatever the source. An `.exr` alpha is read as premultiplied. For straight alpha set `alpha.exr_straight = true` (GUI: the Problems row's **Straight alpha**, or the tick box in the texture's Alpha group). With straight alpha an emissive becomes BC6H on its own only when its stored colour goes above 1.0, and `LOSS-CLAMP-HDR` reports the stored range when any type but a cubemap goes to a non-HDR format. <!-- D:NC16 --> |
 | `.psd`, `.psb` | The merged image only, never layers. RGB or Grayscale, 8, 16 or 32 bits. Save with Maximize Compatibility on, or the file is refused. Colour Photoshop matted against white is un-matted. |
 | `.kra`, `.ora` | Refused with `IN-DECODE`: export the image as PNG. |
 | `.dds` | Skipped (`IN-DDS-SKIPPED`). Set `reencode = true` on the file to convert it anyway, at a quality cost (`LOSS-REENCODE`). |
@@ -109,12 +109,12 @@ One row per type: the first column is the id `sdc.toml` and the command line use
 | Type | In the window | Category | Default format | Tag (`cs`) | Default alpha | vanilla | Notes |
 |---|---|---|---|---|---|---|---|
 | `diffuse` | Diffuse | Color | BC7 | UNORM | remove | yes | The mesh decides the alpha. |
-| `landscape_diffuse` | Landscape diffuse | Color | BC7 | UNORM | data | yes | Alpha is the snow/height mask. BC1 refused (`FMT-LANDSCAPE-BC1`). |
+| `landscape_diffuse` | Landscape diffuse | Color | BC7 | UNORM | data | yes | Alpha is the snow/height mask. Direct BC1 is refused. A BC3 request with removed alpha can store BC1 ([format settings](Project-Config-Fields#format-and-size)). |
 | `pbr_albedo` | PBR albedo | Color | BC7 | sRGB | remove | `diffuse` | `cs` only. |
-| `pbr_emissive` | PBR emissive | Color | BC6H for a float source above 1.0, else BC7 | n/a or sRGB | remove | `glow` | `cs` only. `FMT-HDR-SOURCE`. |
+| `pbr_emissive` | PBR emissive | Color | BC6H for a float source above 1.0, else BC7 | n/a or sRGB | remove | `glow` | `cs` only. `FMT-HDR-SOURCE`. A 16-bit source can take BC6H by choice: [When to use BC6H for colour](#when-to-use-bc6h-for-colour). |
 | `glow` | Glow | Color | BC7 | UNORM | remove | yes | |
-| `pbr_subsurface` | PBR subsurface or coat colour | Color | BC7 | sRGB | data | no | `cs` only. Also the coat colour map. |
-| `pbr_fuzz` | PBR fuzz | Color | BC7 | sRGB | data | no | `cs` only. |
+| `pbr_subsurface` | PBR subsurface or coat colour | Color | BC7 | sRGB | data, guard A | no | `cs` only. Also the coat colour map. |
+| `pbr_fuzz` | PBR fuzz | Color | BC7 | sRGB | data, guard A | no | `cs` only. |
 | `subsurface_tint` | Subsurface tint | Color | BC7 | UNORM | remove | yes | |
 | `backlight_tint` | Backlight tint | Color | BC7 | UNORM | remove | yes | |
 | `ui_sky` | Interface or sky | Color | BC7 | UNORM | remove | yes | No mips. |
@@ -122,7 +122,7 @@ One row per type: the first column is the id `sdc.toml` and the command line use
 | `cubemap` | Cubemap | Color | BC7 (BC1 for `vanilla_metal` and `room`) | UNORM | remove | yes | See [Cubemaps](Cubemaps). BC1, BC3, BC7, RGBA8 or RGB8 only. |
 | `normal` | Normal map | Normal | BC7 | UNORM | data | yes | Alpha often holds specular. See [Variance and gloss bake](Texture-Packing#variance-and-gloss-bake). |
 | `landscape_normal` | Landscape normal | Normal | BC7 | UNORM | data | yes | |
-| `pbr_normal` | PBR normal | Normal | BC7 | UNORM | remove | `normal` | `cs` only. The default drops specular alpha silently. Pick **Data** on the Alpha row to keep it. For shared normals, see [Sharing specular alpha](GUI-Sets-Column#sharing-specular-alpha). <!-- D:JS8 --> |
+| `pbr_normal` | PBR normal | Normal | BC7 | UNORM | remove | `normal` | `cs` only. The default drops specular alpha silently. Pick **Data** on the Alpha row to keep it; with BC5 it is blocked when the source alpha varies ([`LOSS-ALPHA-DATA`](Diagnostic-Codes)). For shared normals, see [Sharing specular alpha](GUI-Sets-Column#sharing-specular-alpha). <!-- D:JS8 --> |
 | `detail_normal` | Detail normal | Normal | BC7 | UNORM | data | yes | A landscape set's detail normal ([Detail names](#detail-names)). |
 | `msn` | Model-space normal | Normal | BC7 | UNORM | remove | yes | Pick the baker with [`channels.msn_source`](Project-Config-Fields#channels) (*Baked in* in the GUI). |
 | `coat_normal` | PBR coat normal | Normal | BC7 | UNORM | data | no | `cs` only. Coat roughness in alpha. |
@@ -145,11 +145,38 @@ One row per type: the first column is the id `sdc.toml` and the command line use
 
 - **Default alpha is a start.** Analysis decides: no alpha channel resolves to `remove`; alpha is opaque when its minimum is 251 or more, or when fewer than 0.1 % of texels are below 251 and no connected group of them is larger than 16 texels (stray noise from a re-encode). <!-- D:FM34 --> A colour map whose alpha really varies is undecided unless scanned meshes answer.
 - **Guard A** (`alpha.exact_opaque`, the **A** tick of [Channel guard](GUI-Texture-Panel#channel-guard)) keeps BC7 alpha at exactly 255 on fully opaque blocks and exactly 0 on blocks whose alpha is 0 throughout ([details](Project-Config-Fields#alpha)). PGPatcher and ENB read the alpha of `_m`, so it is on for those, and turning it off on a BC7 `_m` is blocked (`ALPHA-EXACT-OFF-M`). A complex `_m` whose alpha is 0 throughout is encoded with A whatever the setting. <!-- D:LR18 -->
-- **HDR formats** (BC6H, RGBA16F) exist only under `cs`; an emissive becomes BC6H only from a float source above 1.0.
+- **HDR formats** (BC6H, RGBA16F) exist only under `cs`. An emissive picks BC6H on its own only from a float source above 1.0; any other colour type except the cubemap can take BC6H by choice, from a source that passes the rule in [When to use BC6H for colour](#when-to-use-bc6h-for-colour).
 
 ### sRGB or UNORM
 
 Under `cs`, PBR colour maps (`pbr_albedo`, `pbr_emissive` as BC7, `pbr_subsurface`, `pbr_fuzz`) are tagged `_SRGB` (`TAG-UNORM-PBR` if not) and everything else is UNORM, `diffuse` and `skin_albedo` included (`TAG-SRGB-NONPBR`). Vanilla tags nothing `_SRGB` (`TAG-SRGB-VANILLA`), and neither does anything under a `lod` folder, because LOD shaders reject it (`TAG-SRGB-LOD`). A wrong tag makes the texture look too dark or washed out.
+
+A BC6H or RGBA16F colour map has no tag (`n/a`), so what it stores decides how bright CS shows it. <!-- D:NC3 -->
+- PBR colour stores linear values.
+- Every other colour type, with the default `color.content = "srgb"`, stores sRGB-encoded values, as BC7 UNORM does.
+- An explicit `color.content = "linear"` stores the raw values, as its BC7 form does.
+- Mips are filtered in linear light in every case.
+
+### When to use BC6H for colour
+
+Set **Format** to BC6H (or `format = "bc6h_uf16"`) on a smooth 16-bit colour bake such as skin, cloth or clay, stored sRGB-encoded (non-PBR colour with the default `color.content = "srgb"`) and in range (no value above 1.0): it lands closer to the source than BC7 at the same file size. The `cs-max` preset picks BC6H on its own for 16-bit colour, with stricter alpha rules for `_s`, `_f` and landscape diffuse maps: see its row in [Presets and targets](Presets-and-Targets#built-in-presets). <!-- D:NC4 -->
+
+**What it needs.** This is the one rule for the picker, `sdc.toml` and the command line. A colour type other than the cubemap takes BC6H when both of these hold:
+- The target is Community Shaders (`cs`). Under Vanilla BC6H is refused with `CFG-UNAVAILABLE`, which acknowledging doesn't lift.
+- The source is a float, or a non-float source of 16 bits per channel or more without varying alpha. Alpha counts as none when it is at or near 255 everywhere, or 255 apart from isolated specks ([the stray-noise rule](#types-what-each-file-becomes)). BC6H stores no alpha, so picking it by hand drops those specks; `cs-max` keeps `_s`, `_f` and landscape diffuse maps on BC7 then ([its row](Presets-and-Targets#built-in-presets)). <!-- D:NC2,NC14 -->
+
+A source that fails the second test greys BC6H in the picker and blocks it with `FMT-BC6H-SOURCE`; `--allow FMT-BC6H-SOURCE` lets that file through. The cubemap refuses BC6H outright.
+
+**When it helps.** Smooth bakes of non-PBR colour with encoded storage. On 15 16-bit skin bakes, BC6H at Default scores 63.4 dB RGB and 66.5 dB luma, where BC7 at Default scores 56.9 and 59.1: 6.4 dB and 7.4 dB closer to the source. These figures cover encoded storage only; they say nothing about PBR colour or an explicit `color.content = "linear"`, which store other values.
+
+**When it doesn't.**
+- Detailed textures are close to a toss-up: on 100 blurred photos BC6H beat BC7 on 54, tied on 1 and lost on 45.
+- An 8-bit source is not offered BC6H.
+- Normals and packed maps are not offered BC6H either: it is for colour types only.
+
+**What it costs.** The same file size as BC7, and no alpha channel in the file.
+
+**How it was measured.** Per-image PSNR against the source on the sRGB 0 to 255 scale, using Default's stored-value search for BC6H and level 5 for BC7. [Encoder settings](Project-Config-Fields#encoder) <!-- D:NC10 -->
 
 ### BC7 per-type settings
 
@@ -157,6 +184,8 @@ Packed data and normal maps hold flat values that BC7 should keep, so `sdc-base`
 - `rmaos`, `skin_rfaos` and `complex_material` guard G, their metal or mask channel, and take `encoder.bc7_flat_tolerance = "data"`.
 - Every [normal type](#normal-maps) takes `data` alone.
 - Every other type sets neither, and other formats ignore both.
+
+`pbr_subsurface` and `pbr_fuzz` turn on guard A instead: their alpha is a weight, so in BC7 a block whose alpha is 0 or 255 throughout keeps it exactly. <!-- D:NC7 -->
 
 ## Normal maps
 
@@ -168,7 +197,7 @@ Skyrim reads DirectX normals. A file named only `_normal`, `_nrm` or `_norm` doe
 
 ### Formats and mips
 
-- **Use XYZ storage for a base normal.** Skyrim reads Z from blue. BC5, RG8, BC4 and R8 discard Z and alpha, so `FMT-BC5-NORMAL` blocks conversion until acknowledged. The Advanced Skin loader accepts BC5 for [`skin_detail`](#detail-names).
+- **Use XYZ storage for a base normal.** Skyrim reads Z from blue. BC5, RG8, BC4 and R8 discard Z and alpha, so `FMT-BC5-NORMAL` blocks conversion until acknowledged. The Advanced Skin loader accepts BC5 for [`skin_detail`](#detail-names). Under `cs` a PBR set's `pbr_normal` may be BC5, which only Community Shaders builds with PR 3385 (its `dev` branch from 2026-12-07) read; older CS renders it dark. The presets keep BC7. <!-- D:IP1 -->
 - **Normal mips default to unit length.** For deliberately short normals, see [Normal length by output](Project-Config-Fields#normal-length-by-output). A set can bake the spread of normal directions into its [roughness mips](Texture-Packing#variance-and-gloss-bake).
 
 ### Model-space normals (MSN)
@@ -217,7 +246,7 @@ The three detail spellings all mean the set's detail normal. What the file becom
 | `cutout_blend` | Both. | Coverage preserved. |
 | `data` | Alpha is data (specular, height, a mask). | A plain channel. |
 
-Throwing away varying alpha by accident is blocked (`LOSS-ALPHA-DATA`), unless you chose `remove` yourself or the file is a `pbr_normal`.
+Throwing away varying alpha by accident is blocked (`LOSS-ALPHA-DATA`), unless you chose `remove` yourself or the file is a `pbr_normal` (a BC5 `pbr_normal` set to **Data** with varying alpha is blocked: [`LOSS-ALPHA-DATA`](Diagnostic-Codes)).
 
 ### BC1 and 1-bit alpha
 

@@ -21,7 +21,7 @@ This page is for mod authors making a PBR mod that PGPatcher patches: how to set
 | NiAlphaProperty | The `alphaprop_*` keys ([below](#nialphaproperty)). |
 | Matching | The texture paths the entry matches (`match1` to `match8`). |
 | CS PBR records | Community Shaders' records ([PBR Landscape](PBR-Landscape#cs-pbr-records)). |
-| Advanced TruePBR settings | Path contains, Mesh path contains, [Rename](#rename), UV and cubemap, vertex colours and depth, texture locks. |
+| Advanced TruePBR settings | Path contains, Mesh path contains, [Rename](#rename), UV, vertex colours and depth, texture locks. |
 
 A feature's state shows once. Coat, Emissive, Glint and Fuzz have no on or off word of their own in their header: the **Features** tick says it. Subsurface shows its mode, like "Standard", in its header while the group is closed. A feature that is on but blocked gives the reason in amber, like "on, blocked by hair". <!-- D:JR6 --> Matching shows its count, like "2 matches", or an amber "matches nothing". Hover a plain-named key ("SSS width") to see its JSON key.
 
@@ -58,7 +58,9 @@ Turn Coat, Emissive, Glint or Fuzz off and its values stay. While it has values 
 ## Numbers and colours
 
 - Numbers can't go below 0, and strengths, weights and opacities stay within 0–1. A value outside that is clamped, and the box tells you.
-- Colour swatches take a `#RRGGBB` (the `#` is optional). Beside each TruePBR colour are three boxes, one per channel, from 0 to 10. <!-- D:AG133 --> Values above 1.0 are real: a fuzz colour of 1.25 is common, and opening the swatch won't clamp a stored 1.25.
+- Colour swatches take a `#RRGGBB` (the `#` is optional). Beside each TruePBR colour (unless it uses the mesh's) are three boxes, one per channel, from 0 to 10. <!-- D:AG133 --> Values above 1.0 are real: a fuzz colour of 1.25 is common, and opening the swatch won't clamp a stored 1.25.
+- While Subsurface or Multilayer is on, a subsurface or coat colour, opacity, strength or roughness you haven't set is written as white or 1, and coat specular level as 0.04; the card shows it greyed. Left out, PGPatcher would take the mesh's specular colour, soft lighting and multilayer values, which the mesh stores for other jobs. <!-- D:NA5 -->
+- While Emissive is on, an emissive colour or scale you haven't set is written as white (with alpha 1) and 1. PBR emissive works differently from vanilla, and many meshes store a black emissive colour because their vanilla shader can't use one. **Use the mesh's** beside either leaves that key out of the JSON so PGPatcher keeps the mesh's value; the row then reads "the mesh's own colour", and ↺ brings the default back. <!-- D:NA6 --> Picking a **Subsurface** mode or ticking **Emissive** also stores those defaults where the value is zero. A number with no default of its own that you haven't set reads "not set" and moves from its start value. <!-- D:NA2,NA4 --> A number added from **+ key** starts where it does something, not at 0: **Emissive scale**, **Subsurface opacity**, **Coat strength**, **Coat roughness**, **UV scale**, **Inner UV scale** and **Auto UV** at 1, **Coat specular level** at 0.04, **Smooth angle** at 75. <!-- D:NA1 -->
 - ↺ resets one field. There's no whole-set reset. The defaults themselves are fixed ([why](#quick-qa)).
 
 ## Subsurface
@@ -107,7 +109,7 @@ After a complete export, Tessalith writes `<export folder>\PBRNIFPatcher\<name>.
 
 - Only sets that exported fully go in. Advanced skin sets have no entry ([Advanced skin](PBR-Landscape#advanced-skin)).
 - On a partial or excluding run ([Exporting part of the project](GUI-Review-and-Export#exporting-part-of-the-project)), a set the run left out keeps its entry while its DDS files are in the export folder. One whose files aren't there (never exported, or the folder was emptied) is left out, with a "not exported yet" note in the Files tab. <!-- D:HF12 -->
-- **IMPORTANT** Tessalith never overwrites a JSON it didn't write without asking you first. An identical file is left alone without a prompt.
+- **IMPORTANT** A JSON there that isn't the one Tessalith wrote, edited by you or by another tool, is never overwritten unless you tick it in the [Not written](GUI-Review-and-Export#not-written) list. An identical file is left as it is.
 
 ## The JSON editor
 

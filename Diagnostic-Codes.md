@@ -29,7 +29,7 @@ For anyone who saw a code in the Problems list or a conversion log: what it mean
 
 | Code | Severity | Meaning | Fix |
 |---|---|---|---|
-| `LOSS-ALPHA-DATA` | blocking | Varying alpha would be discarded by `remove` or a format without alpha. Not raised for a `pbr_normal` or an explicit `alpha.policy = "remove"`. | Keep the alpha, choose `remove` explicitly, or acknowledge. |
+| `LOSS-ALPHA-DATA` | blocking | Varying alpha would be discarded by `remove` or a format without alpha. Not raised for an explicit `alpha.policy = "remove"`, nor for a `pbr_normal` unless it is BC5 with `alpha.policy = "data"` and the source has varying alpha. | Keep the alpha, choose `remove` explicitly, or acknowledge. |
 | `LOSS-CLAMP-HDR` | warning | Float values outside 0 to 1 written to an LDR format are clamped. | Use an HDR format under `cs`, or accept. |
 | `LOSS-REENCODE` | warning | A compressed DDS is being re-encoded. | Use the source image. |
 
@@ -44,11 +44,13 @@ For anyone who saw a code in the Problems list or a conversion log: what it mean
 
 | Code | Severity | Meaning | Fix |
 |---|---|---|---|
-| `FMT-BC5-NORMAL` | blocking | BC4, BC5, R8 or RG8 on a normal map ([why](Texture-Types#types-what-each-file-becomes)). | Use BC7. |
-| `FMT-LANDSCAPE-BC1` | blocking | BC1 on `landscape_diffuse` destroys the snow mask. | Use BC7 or BC3. |
+| `FMT-BC5-NORMAL` | blocking | BC4, BC5, R8 or RG8 on a normal map, except BC5 on `skin_detail` and BC5 on a `pbr_normal` in a PBR set under `cs` ([why](Texture-Types#formats-and-mips)). | Use BC7. |
+| `FMT-LANDSCAPE-BC1` | blocking | A direct BC1 request on `landscape_diffuse` would discard the snow mask. | Use BC7 or BC3. | <!-- D:NH2 -->
+| `FMT-BC3-AS-BC1` | info | BC3 with removed alpha is stored as BC1, halving the payload. | — | <!-- D:NH5 -->
 | `FMT-CS-SKIN-LOADER` | blocking | Community Shaders' loader reads only RGBA8, BGRA8, BC1, BC2, BC3 and BC7 on a skin map (BC5 on `skin_detail`); any other format loads as nothing. Acknowledging it doesn't lift it. | Pick a format the loader reads. |
 | `FMT-BC1-ALPHA` | blocking | BC1 with alpha kept, without `encoder.bc1_alpha` or with `data` alpha that isn't empty ([BC1 alpha](Texture-Types#alpha)). | Turn on `encoder.bc1_alpha`, use BC7 or BC3, or `remove`. |
 | `FMT-RGB8-ALPHA` | blocking | RGB8 with alpha kept. | Use BC7 or RGBA8, or `remove` the alpha. |
+| `FMT-BC6H-SOURCE` | blocking | BC6H on a colour map from an 8-bit source, or one whose alpha varies ([the rule](Texture-Types#when-to-use-bc6h-for-colour)). | Use BC7, or a 16-bit source without varying alpha. |
 | `FMT-PERCEPTUAL-DATA` | error | Perceptual encoding on a data map. | Turn `encoder.perceptual` off. |
 | `FMT-HDR-SOURCE` | info | Why a `pbr_emissive` is BC6H (float source above 1.0) or BC7 sRGB. | Set `format` on the file to choose. |
 | `TAG-SRGB-VANILLA` | error | `_SRGB` under `vanilla`. | UNORM ([rule](Texture-Types#srgb-or-unorm)). |
@@ -70,9 +72,10 @@ For anyone who saw a code in the Problems list or a conversion log: what it mean
 | Code | Severity | Meaning | Fix |
 |---|---|---|---|
 | `CFG-UNAVAILABLE` | blocking | The type or format isn't available under the target. | Accept the fallback, or change the type or target. |
-| `CFG-INVALID` | error | A value is outside its range or settings conflict (legacy header on BC7 or `_SRGB`, bad swizzle or filter scope). A config, preset or rule with an invalid value is refused. After layering, only the affected file fails. On `normal`, `landscape_normal` or `pbr_normal`, `mips.normal_base = "keep"` conflicts with BC5, RG8, BC4 or R8 even if you acknowledge `FMT-BC5-NORMAL`. <!-- D:LA1 --> | Fix the invalid value. For Keep, choose XYZ storage such as BC7, or set `mips.normal_base = "renormalize"`. |
+| `CFG-INVALID` | error | A value is outside its range or settings conflict (legacy header on BC7 or `_SRGB`, bad swizzle or filter scope). A config, preset or rule with an invalid value is refused. After layering, only the affected file fails. On `normal`, `landscape_normal` or `pbr_normal`, `mips.normal_base = "keep"` conflicts with BC5, RG8, BC4 or R8, even where the format is allowed (BC5 on a `pbr_normal`) or `FMT-BC5-NORMAL` is acknowledged. <!-- D:LA1 --> | Fix the invalid value. For Keep, choose XYZ storage such as BC7, or set `mips.normal_base = "renormalize"`. |
 | `CFG-FILE-UNMATCHED` | info | A `[files]` key matches no file. | Fix or remove the entry. |
 | `CFG-FILTER-IGNORED` | info | An unscoped [`mips.filter`](Project-Config-Fields#mipmaps) this texture can't use; it uses box. | Scope the filter to colour maps, or ignore. |
+| `CFG-FILTER-RANGE` | info | Kaiser on a BC6H or RGBA16F colour output whose source has a colour value above 1 (or a NaN or infinite one); it uses tent. The message gives the peak. | Ignore, or pick tent for that file. |
 | `CFG-PRESET-SKIPPED` | warning | A user preset file failed to load ([presets](Presets-and-Targets#checking-and-installing)). | Fix the file. When another preset already declares its suffix aliases, the Problems row has **Remove aliases from {id}**. |
 | `CFG-GREEN-CONFLICT` | warning | An explicit `flip_green` contradicts the [green convention](Project-Config-Fields#channels). | Remove one. |
 
@@ -121,15 +124,17 @@ The rules and thresholds are on [Validation and output](Validation-and-Output#wh
 | `VAL-M-GRAYSCALE` | warning | A complex `_m`'s smallest mip is grey, so it reads as a plain env mask. | Check the channels. |
 | `VAL-M-HEIGHT-CLIP` | warning | Large `_m` alpha areas with no parallax. | Remap the height. |
 | `VAL-PGPATCHER-50` | warning | A plain `_m` with alpha is 50% or more non-white; PGPatcher would treat it as complex. | Use BC4, or turn channel guard A (`alpha.exact_opaque`) on. |
-| `VAL-BC6H-PEAK` | warning | A BC6H texture's peak ratio is below 0.8. | Remove the `encoder.effort` set for that texture ([the BC6H default](Project-Config-Fields#encoder)). |
-| `VAL-GRASS-DETECT` | error | The encoded complex-grass corner texel still fails detection after a slowest re-encode. The file is written. | Fix the source corner. |
+| `VAL-BC6H-PEAK` | warning | A BC6H texture's peak ratio is below 0.8. | Choose **Default** or **Max** for [BC6H peak preservation](Project-Config-Fields#encoder). |
+| `VAL-GRASS-DETECT` | error | The decoded bottom-left texel fails the complex-grass corner check. During conversion, a failed BC7 corner gets a level 6 retry before validation. | Fix the source corner. |
 
 ## Encoders and output
 
 | Code | Severity | Meaning | Fix |
 |---|---|---|---|
 | `ENC-WEIGHTS-IGNORED` | warning | `encoder.bc7_weights` has no effect: the format isn't BC7, or `encoder.perceptual` is on. | Remove `encoder.bc7_weights`, or turn perceptual off. |
-| `OUT-UNKNOWN-EXISTING` | warning | An existing output with no manifest record was kept ([re-runs](Validation-and-Output#re-runs-and-if-changed)). | Replace it from the command line: [CLI reference](CLI-Reference#re-runs-and-if-changed). |
+| `ENC-BC1-WEIGHTS-IGNORED` | warning | `encoder.bc1_weights = "channel"` has no effect: the format isn't BC1 or BC3, `encoder.bc1_alpha` is on (BC1), or `encoder.perceptual` is on. The message names the first of these. Only `channel` raises it. The file is encoded without it. | Set `encoder.bc1_weights = "linear"` on the file, or turn off what the message names. |
+| `OUT-UNKNOWN-EXISTING` | warning | An existing output with no manifest record was kept ([why](Validation-and-Output#files-tessalith-didnt-write)). | Overwrite it from the **Not written** list ([GUI](GUI-Review-and-Export#not-written)) or with `--overwrite-foreign` ([CLI](CLI-Reference#not-written)). |
+| `OUT-CHANGED-EXISTING` | warning | An output with a manifest record was kept: its bytes are not the ones Tessalith recorded writing, it could not be read, or its record is older than the hash and does not hold the file's current size and date. The message gives the reason, such as "changed since Tessalith wrote it". <!-- D:LY6 --> | Overwrite it from the **Not written** list ([GUI](GUI-Review-and-Export#not-written)) or with `--overwrite-foreign` ([CLI](CLI-Reference#not-written)). If the reason is that it could not be read, restore read access and run again: Overwrite cannot write it. |
 | `OUT-KEPT-OLDER-ENCODE` | info | Outputs written by an older encode version were kept. One line per run, with counts per format and texture type. | Add `--ev` to re-encode them, or `--ev --property <words>` for only some: [CLI reference](CLI-Reference#re-runs-and-if-changed). |
 | `OUT-KEPT-LOWER-TARGET` | info | Outputs encoded at a higher quality target than the settings now ask for were kept. One line per run. | Nothing to do. `--on-existing overwrite` encodes them again at the lower target. |
 
