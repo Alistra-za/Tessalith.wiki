@@ -57,7 +57,7 @@ Review opens in the bottom panel. Even with **Export without review** on, blocke
 
 You can edit the project with Review open and its lists update. Deciding the last texture doesn't start the export. Enter does nothing here. Click **Export** to write, or **Close** to leave. <!-- D:CA19 -->
 
-![The Review tab.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Review-and-Export/review-tab.png?raw=true)
+![The Review tab.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/GUI-Review-and-Export/review-tab.png?raw=true)
 
 - **Blockers** (red) carry the buttons of [Rows and their fixes](GUI-Problems#rows-and-their-fixes). A missing export folder, a missing preset (**Choose preset…**) and a read-only `sdc.toml` count as blockers. <!-- D:FP8 --> Export stays greyed with the reason ("Fix 2 blockers first").
 - **Undecided** rows carry the same buttons as Problems, and **Accept all suggestions**: [Deciding from the list](GUI-Problems#deciding-from-the-list). Warnings aren't listed here: they never hold back Export ([Problems](GUI-Problems#rows-and-their-fixes)).
@@ -91,7 +91,7 @@ Read the result in **Files** or **Messages**. Written, up-to-date, failed, kept,
 
 When an export leaves files alone because they aren't Tessalith's ([the rule](Validation-and-Output#files-tessalith-didnt-write)), the **Files** tab shows a **Not written (n)** section above **Export details**, and the export's toast counts "n not written". Each row is a file and its reason; hover the reason for the whole line. <!-- D:LY8 -->
 
-![The Files tab's Not written (4) section: Select all, four files with a box, the path and the reason (one ticked, one unreadable with its box off), then Overwrite 1 selected file and Keep these 4 files.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Review-and-Export/files-not-written.png?raw=true)
+![The Files tab's Not written (4) section: Select all, four files with a box, the path and the reason (one ticked, one unreadable with its box off), then Overwrite 1 selected file and Keep these 4 files.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/GUI-Review-and-Export/files-not-written.png?raw=true)
 
 1. Tick the files to replace, or **Select all**.
 2. Click **Overwrite n selected files**. The same export runs again, for the same sets, and opens Review if it would anyway. (If you ticked only a `_sdc\generated.json` that couldn't be read as JSON, that file is rewritten at once and no export runs.) Each ticked file is written only while it still holds the bytes its row showed.
@@ -113,7 +113,7 @@ Or click **Keep these n files**: the list clears and the files stay as they are.
 3. Click **Pack**. Enter and Space don't start it, because Pack writes files. The dialog counts the files as they go in.
 4. Read the result: each archive with its size and file count, the plugins written, the files removed, warnings, and every loose file Pack scanned, with its reason. **Open folder** opens the destination. The result stays until you click **Close**, even if another dialog hid it: **Pack…** shows it again.
 
-![The Pack textures into BSAs dialog with its folder, name, destination and size fields.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Review-and-Export/pack-dialog.png?raw=true)
+![The Pack textures into BSAs dialog with its folder, name, destination and size fields.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/GUI-Review-and-Export/pack-dialog.png?raw=true)
 
 - Files Pack can't store stay loose, and so does everything that isn't a `.dds` under `textures\` ([what stays loose, and how the archives are named](CLI-Reference#sdc-pack)). Large textures are stored so the Faster Archives mod can unpack them in parallel, and the game reads them with or without it ([how](CLI-Reference#sdc-pack)).
 - Pack replaces or removes only files it wrote into that destination. If a file it didn't write is at one of its names when it checks, before it puts anything in place, it stops and names that file in red: no archive or plugin was published or removed ([the ownership rule](CLI-Reference#sdc-pack)). Pack recognises its own files by content, so a byte-identical copy of a file Pack recorded counts as Pack's. <!-- D:IK5 -->

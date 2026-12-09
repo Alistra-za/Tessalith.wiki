@@ -7,7 +7,7 @@ This page is for mod authors making a PBR mod that PGPatcher patches: how to set
 - The set needs the **PBR** shader and the project needs `cs` mode. The JSON is written in `cs` mode only.
 - Open the set and go to the set editor's **Material** tab. Everything below lives there or in the [JSON editor](#the-json-editor), and both edit the same values: a change in one shows in the other at once, and undo is shared.
 
-![The PGPatcher settings of a set.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-PGPatcher-JSON/pgp-material.png?raw=true)
+![The PGPatcher settings of a set.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/GUI-PGPatcher-JSON/pgp-material.png?raw=true)
 
 ## What's on the Material tab
 
@@ -115,7 +115,7 @@ After a complete export, Tessalith writes `<export folder>\PBRNIFPatcher\<name>.
 
 Open it from **Tools ▾** → **PGPatcher JSON editor…**, from the button beside the Material tab, or from the command palette. The editor shows the whole JSON in one tab. Only set entries that will be written get a row and a **Show** button. Click **Show** to open that set in the main window. Your delete sections follow the set entries. **Pop out** gives it its own window.
 
-![The JSON editor.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-PGPatcher-JSON/json-editor.png?raw=true)
+![The JSON editor.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/GUI-PGPatcher-JSON/json-editor.png?raw=true)
 
 Each entry has the same controls as the Material tab; **+ key** adds any schema key, and keys Tessalith doesn't know show in amber and are kept as you wrote them.
 

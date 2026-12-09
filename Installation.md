@@ -41,7 +41,7 @@ The exes aren't code-signed, so SmartScreen warns on the first run. Click **More
    wine ./tessalith.exe
    ```
 
-On Mesa's software Vulkan driver, the GUI opened a two-set project and drew its textures on the 3D preview sphere. Of 352 renderer tests, 349 passed. The run didn't cover a physical GPU on Linux or an export from a real project. [Wine test results](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/render3d-backends.md#what-wine-did-on-linux)
+On Mesa's software Vulkan driver, the GUI opened a two-set project and drew its textures on the 3D preview sphere. Of 352 renderer tests, 349 passed. The run didn't cover a physical GPU on Linux or an export from a real project. [Wine test results](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/research/render3d-backends.md#what-wine-did-on-linux)
 
 ## Where Tessalith keeps its files
 

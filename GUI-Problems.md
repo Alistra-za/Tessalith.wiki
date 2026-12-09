@@ -6,7 +6,7 @@ Before export, open **Problems** in the bottom panel for issues and their fixes.
 
 Rows come blockers first, then undecided textures, then warnings, then checks. Notes that have a button come last ([Problems and Notes](#problems-and-notes)). <!-- D:JO3 -->
 
-![The Problems tab.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Problems/problems-tab.png?raw=true)
+![The Problems tab.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/GUI-Problems/problems-tab.png?raw=true)
 
 | Dot | Meaning |
 |---|---|

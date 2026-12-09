@@ -6,9 +6,9 @@ For checking textures before you export: the 2D preview puts a texture's source 
 
 Double-click a tile (or a set member), or select it and press **Enter** or **Space**. **Esc** or a double-click in a viewport closes it. The other preview keys are in the [GUI guide](GUI-Guide). The texture's settings sit in a panel on the right of the preview; in a narrow window it starts as a **Settings** strip you click to open.
 
-![The preview of an encoded texture.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/Previews/preview-encoded.png?raw=true)
+![The preview of an encoded texture.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/Previews/preview-encoded.png?raw=true)
 
-![The preview of a normal map.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/Previews/preview-normal.png?raw=true)
+![The preview of a normal map.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/Previews/preview-normal.png?raw=true)
 
 - **What you see is what you get.** Each previewed mip is byte-identical to the same mip of the DDS Export writes.
 - **Seams:** **Tile 3×3** (**T**) repeats the picture to check seams.

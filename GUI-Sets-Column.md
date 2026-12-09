@@ -24,7 +24,7 @@ A slot linked from another set ([From another set](GUI-Set-Editor#slot-menus)) h
 
 A set whose files are all DDS inputs Tessalith doesn't re-encode, such as a released mod's, is listed as vanilla and writes no JSON entry. <!-- D:JW1 --> **Re-encode this file** on its diffuse makes it a full set.
 
-![A set card's right-click menu.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Sets-Column/set-card-menu.png?raw=true)
+![A set card's right-click menu.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/GUI-Sets-Column/set-card-menu.png?raw=true)
 
 The card's right-click menu holds **Export set** ([Exporting part of the project](GUI-Review-and-Export#exporting-part-of-the-project); with two or more sets selected it reads **Export n sets**), **Rename**, **Edit match…** (opens the set editor at [Matching](GUI-PGPatcher-JSON#matching); off on a set with no PGPatcher JSON settings), the three **JSON settings** copy entries ([Bulk edits](GUI-Bulk-and-Rename#the-right-click-menu)), **Remove member**, **Delete set**, **Move to group** ([Groups](#groups)), **Move up**, **Move down**, **Move to…**, and **Map to target…** ([Set editor](GUI-Set-Editor#mapping-to-a-target)). Right-clicking a member that fills a slot opens that slot's menu instead: [Slot menus](GUI-Set-Editor#slot-menus). The **Rename** submenu is [Renaming](GUI-Bulk-and-Rename#renaming). <!-- D:LJ2 -->
 

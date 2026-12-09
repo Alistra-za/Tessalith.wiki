@@ -6,7 +6,7 @@ For anyone opening a first folder: how it opens, what the header and the Setting
 
 A launch without a project opens the **Textures** start screen. Click **Open folder…**, choose **Open** → **Open folder…**, pick one from **Recent** (the last 10), or drag a folder onto the window; a dropped file opens its folder. Tessalith reads it recursively and plans the conversion; nothing is written to your textures.
 
-![The start screen with two recent folders.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Main-Window/start-screen.png?raw=true)
+![The start screen with two recent folders.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/GUI-Main-Window/start-screen.png?raw=true)
 
 Reopening a project restores the saved view and column widths. `tessalith.exe <folder>` opens that folder in place of the last project. If Tessalith can't read it, the start screen stays open and the status line gives the path and reason. With no project, the header hides **Undo**, **Redo**, **Save** and the export button, and the bottom tabs stay hidden. In **Meshes** you can browse the MO2 list and open a texture folder from the banner. Pending NIF edits bring back **Undo**, **Redo**, **Review** and the bottom tabs so you can export the edits on their own. <!-- D:JY10 -->
 
@@ -34,13 +34,13 @@ As the header narrows, **Export to ▾** first cuts the export folder in the mid
 
 **Export to ▾** holds the export folder, saved per project in `sdc-project.toml`. With none chosen it reads **Export to: not chosen ▾** and Review blocks the export: a project never takes over the folder you picked for another mod. <!-- D:FB1 -->
 
-![The Export to menu.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Main-Window/export-to-menu.png?raw=true)
+![The Export to menu.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/GUI-Main-Window/export-to-menu.png?raw=true)
 
 **Choose export folder…** sets the destination. The picker starts in the first folder that exists among this project's destination, your last accepted export folder and the project folder (the most recent project's parent with no project open). The pickers for Also folders, target mod and saving a report start at the project folder or that parent. <!-- D:JY14 --> **Open export folder** opens it in Explorer; when it is grey, the reason appears beside its name. The two ticks here are **Also export as Vanilla** and **Also export as Complex material**. [What each folder holds](Set-Shaders#also-export-as-vanilla-and-cm).
 
 With a project open, **Tools ▾** holds **PGPatcher JSON editor…**, **Make marker cube…**, **Re-encode every output** and **About Tessalith…**. The JSON editor needs `cs` mode and a loaded sets document. With no project open, **Make marker cube…** and **About Tessalith…** are under **More ▾**. <!-- D:JY12 -->
 
-![Tools menu with the JSON editor, marker cube, one-export re-encode switch and About.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Main-Window/tools-menu.png?raw=true)
+![Tools menu with the JSON editor, marker cube, one-export re-encode switch and About.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/GUI-Main-Window/tools-menu.png?raw=true)
 
 **About Tessalith…** shows the copyright, the no-warranty line, the GPL-3.0-or-later licence link and the **Third-party licences** of the BC7 and BC6H forks. The last line links this build's source: **Source for this release** (the tag) or **Source for this build** (the commit); with no revision recorded it reads **Source revision unavailable** as plain text. **Close** and Esc close it, and so does Enter, unless a link has focus: then Enter opens that link. <!-- D:NM7 -->
 
@@ -52,7 +52,7 @@ Read `57 files → 68 textures (11 packed or generated) · 7 sets` as files foun
 
 **Settings…** opens in the current view (from Archives, in the Textures or Meshes view under it), even with no folder open. In **Meshes**, docked Settings, Presets and the JSON editor cover the mesh list; **Back to meshes**, **Close** or **Pop out** reveals it. <!-- D:JY15 --> [Which edit Undo reverses over Meshes](GUI-NIF-Edit#pending-edits-undo-and-source-changes). The top section belongs to the open folder, the lower one to every project. <!-- D:JI1 -->
 
-![The Settings tab: the project's Mode, Preset and export folder, then the Preview, Checks, Export, Cache and Columns groups.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Main-Window/settings-tab.png?raw=true)
+![The Settings tab: the project's Mode, Preset and export folder, then the Preview, Checks, Export, Cache and Columns groups.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/GUI-Main-Window/settings-tab.png?raw=true)
 
 ### This project
 
@@ -96,20 +96,20 @@ The pills *Undecided*, *Warnings*, *Failed* and *Not in a set* show how many tex
 
 **Archives**, the third header tab, opens a Skyrim SE archive (`.bsa`, version 105) to see what a mod ships and extract files (**Browse and extract**), and packs your mod folder into archives (**Create**). Browsing leaves the archive and project untouched. <!-- D:IL4 -->
 
-![Archives with nothing open.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Main-Window/archives-empty.png?raw=true)
+![Archives with nothing open.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/GUI-Main-Window/archives-empty.png?raw=true)
 
 1. Click **Open archive…**, one of the last five listed, or drop a `.bsa` on the window. <!-- D:IN14 -->
 2. The facts line: name, files, size, **LZ4** or **not compressed**; hover **Details** for flags. <!-- D:IN9 -->
 3. Click a tree folder to list its files and below, or filter by part of a path; the footer counts the files shown. Click a row to select it (**Ctrl** adds, **Shift** a range); the footer adds the size. **Ctrl+A**, the arrows (**Shift** extends), **Home**, **End**, **Esc** and **Enter** (enters a folder) work. Click a heading to sort, again to reverse; double-click a **Folder** cell to enter it. <!-- D:IN10,IN11 -->
 4. Click **Extract**; it says what it writes: **Extract 2 files** (selected), **Extract 14 shown** (the filter), **Extract scripts (62 files)** (the clicked folder), else **Extract all 116 files**. **Enter** never writes; it says "Click to run". <!-- D:IN13 -->
 
-![The Archives view with two files selected.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Main-Window/archives-view.png?raw=true)
+![The Archives view with two files selected.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/GUI-Main-Window/archives-view.png?raw=true)
 
 The files go to the path after **to**: `<archive name> extracted` beside the archive, or a folder you pick there; **Open folder when done** opens it. With no file shown, **Extract** is grey and says why. <!-- D:IL4,IN8 -->
 
 ### Reading the result
 
-![An extract's result: six files written, one not written.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Main-Window/archives-result.png?raw=true)
+![An extract's result: six files written, one not written.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/GUI-Main-Window/archives-result.png?raw=true)
 
 The result is a band in the row under **Extract**: a dot (green, amber with files left out, red failed or cancelled), a sentence (**already there**, **not written**), **Open folder**, a details toggle (**Show 1 file**), an **x**. A job shows a progress bar there; **Cancel** stops before the next [batch](CLI-Reference#sdc-bsa-extract), written files stay. <!-- D:IN7 -->
 
@@ -125,7 +125,7 @@ A next job replaces the result; files listed for **Overwrite** hold the next ext
 2. **Output:** **Name** must be ASCII (it names every archive and plugin). **Name** and **Destination** follow the folder until you edit them; a second folder then keeps what you typed and says so. <!-- D:IK2,IM2 --> A line under **Output** (the **Will write** column when wide) shows `<Name>.bsa` in the destination and, past the limit, `<Name> - Textures.bsa`, `<Name>1.bsa` and so on, a plugin per numbered set; the next counts files left out. The tick asks for `<Name>.esp`; one Tessalith did not write is kept with a warning. Click **Create archives**; both tabs show progress and **Cancel**. Closing the window mid-job asks **Stop and close** or **Keep going**. <!-- D:IN15,IN18 -->
 3. **Options**, folded to one line: **Split archives at** in GB (2 at most; a file too big for an **empty** archive stops the run and names a size that fits), **LZ4** or **Not compressed** ([which folders stay uncompressed](CLI-Reference#sdc-bsa-create)), and the pattern boxes. <!-- D:IM6 -->
 
-![The Create tab with a folder and patterns chosen.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Main-Window/archives-create.png?raw=true)
+![The Create tab with a folder and patterns chosen.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/GUI-Main-Window/archives-create.png?raw=true)
 
 A file directly in the folder, or one Create can't store, stays loose ([the rules](CLI-Reference#sdc-bsa-create)).
 
@@ -133,8 +133,8 @@ A file directly in the folder, or one Create can't store, stays loose ([the rule
 
 Create asks first when an archive name is taken: a panel names the folder and gives each archive's size, date, fate and reason. **Replace N archives** approves; **Don't replace** writes nothing, and so does **Esc** while a button has the focus. <!-- D:IL9,IN19 -->
 
-![The replace question: two archives, each with size, date and writer.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Main-Window/archives-replace.png?raw=true)
+![The replace question: two archives, each with size, date and writer.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/GUI-Main-Window/archives-replace.png?raw=true)
 
 The result lists replacements and each archive's size, files and flags; **Open** shows it in **Browse and extract**. For textures only, use [Pack](GUI-Review-and-Export#packing-the-export-into-bsas).
 
-![A Create result: two archives, each with Open.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Main-Window/archives-created.png?raw=true)
+![A Create result: two archives, each with Open.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/GUI-Main-Window/archives-created.png?raw=true)

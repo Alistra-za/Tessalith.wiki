@@ -6,7 +6,7 @@ For anyone filling a material set's slots, wiring packed channels, or pointing a
 
 Select a set to open its editor. The centre column shows [readiness](#is-the-set-ready), the [input name box](GUI-Bulk-and-Rename#input-name-box), **Match** on TruePBR sets, and [**2D | 3D**](Previews). In 2D, [Output files](#output-files) and slot rows precede two tabs. **Material** (**Set** without PGPatcher JSON) holds [PGPatcher settings](GUI-PGPatcher-JSON#whats-on-the-material-tab) or an [Advanced skin](PBR-Landscape#advanced-skin) or [PBR Landscape](PBR-Landscape) card. [**Also export**](#also-export-tab) holds Vanilla and CM settings.
 
-![The set editor.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Set-Editor/set-editor.png?raw=true)
+![The set editor.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/GUI-Set-Editor/set-editor.png?raw=true)
 
 ## Is the set ready?
 
@@ -73,7 +73,7 @@ Right-click a slot row, or a member chip on a card. **Show in Explorer** there s
 
 **Slot commands…** on a row is the same list plus *Pin slot N*.
 
-![The menu of the RMAOS row in the set editor.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Set-Editor/slot-menu.png?raw=true)
+![The menu of the RMAOS row in the set editor.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/GUI-Set-Editor/slot-menu.png?raw=true)
 
 ## Packed channel sources
 
@@ -85,7 +85,7 @@ Under a packed output, each editable channel has a source picker: a helper or **
 
 The set editor's second tab holds the [Also export as Vanilla and CM](Set-Shaders#also-export-as-vanilla-and-cm) settings: one switch for this set, then the ones every set shares. <!-- D:JI2 -->
 
-![The Also export tab of a PBR set: the Skip tick, the two Also export as ticks and the recipe numbers.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Set-Editor/also-export-tab.png?raw=true)
+![The Also export tab of a PBR set: the Skip tick, the two Also export as ticks and the recipe numbers.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/GUI-Set-Editor/also-export-tab.png?raw=true)
 
 - **This set:** **Skip vanilla/CM for this set** keeps a PBR set out of the Vanilla and CM folders. It stays greyed until you turn on one of the two ticks below. A set that isn't PBR reads "Also export reads PBR sets only; this set is not one".
 - **All sets in this project:** **Also export as Vanilla** and **Also export as Complex material** (the same ticks as in **Export to ▾**), then the [recipe](Set-Shaders#the-recipe) numbers. The numbers stay greyed until a tick is on, and they apply to every set. The line under them says so: they're saved in this project's `sdc.toml` and used when **Vanilla** or **Complex material** is ticked. <!-- D:JK1 -->
