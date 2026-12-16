@@ -29,7 +29,7 @@ For anyone who saw a code in the Problems list or a conversion log: what it mean
 
 | Code | Severity | Meaning | Fix |
 |---|---|---|---|
-| `LOSS-ALPHA-DATA` | blocking | Varying alpha would be discarded by `remove` or a format without alpha. Not raised for an explicit `alpha.policy = "remove"`, nor for a `pbr_normal` unless it is BC5 with `alpha.policy = "data"` and the source has varying alpha. | Keep the alpha, choose `remove` explicitly, or acknowledge. |
+| `LOSS-ALPHA-DATA` | blocking | Varying alpha would be discarded by `remove` or a format without alpha. Not raised for an explicit `alpha.policy = "remove"`, nor for a `pbr_normal` unless it is BC5 or RG8 with `alpha.policy = "data"` and the source has varying alpha. | Keep the alpha, choose `remove` explicitly, or acknowledge. |
 | `LOSS-CLAMP-HDR` | warning | Float values outside 0 to 1 written to an LDR format are clamped. | Use an HDR format under `cs`, or accept. |
 | `LOSS-REENCODE` | warning | A compressed DDS is being re-encoded. | Use the source image. |
 
@@ -44,8 +44,8 @@ For anyone who saw a code in the Problems list or a conversion log: what it mean
 
 | Code | Severity | Meaning | Fix |
 |---|---|---|---|
-| `FMT-BC5-NORMAL` | blocking | BC4, BC5, R8 or RG8 on a normal map, except BC5 on `skin_detail` and on a PBR/Advanced Skin `pbr_normal` under `cs`, unless a borrower whose shader reads Z directly shares it ([why](Texture-Types#formats-and-mips)). | Use BC7. | <!-- D:IP2,NP3,IR2 -->
-| `FMT-LANDSCAPE-BC1` | blocking | A direct BC1 request on `landscape_diffuse` would discard the snow mask. | Use BC7 or BC3. | <!-- D:NH2 -->
+| `FMT-BC5-NORMAL` | blocking | BC4, BC5, R8 or RG8 on a normal map, except BC5 on `skin_detail`, and BC5 or RG8 on a PBR/Advanced Skin `pbr_normal` under `cs` that no borrower whose shader reads Z directly shares ([why](Texture-Types#formats-and-mips)). | Use BC7. | <!-- D:IP2,NP3,IR2,NZ1 -->
+| `FMT-LANDSCAPE-BC1` | blocking | A direct BC1 request on `landscape_diffuse` that keeps its alpha would discard the snow mask. A removed alpha (or a source with none) passes. | Set Alpha to Remove, or use BC7 or BC3. | <!-- D:NH2 -->
 | `FMT-BC3-AS-BC1` | info | BC3 with removed alpha is stored as BC1, halving the payload. | — | <!-- D:NH5 -->
 | `FMT-CS-SKIN-LOADER` | blocking | Community Shaders' loader reads only RGBA8, BGRA8, BC1, BC2, BC3 and BC7 on a skin map (BC5 on `skin_detail`); any other format loads as nothing. Acknowledging it doesn't lift it. | Pick a format the loader reads. |
 | `FMT-BC1-ALPHA` | blocking | BC1 with alpha kept, without `encoder.bc1_alpha` or with `data` alpha that isn't empty ([BC1 alpha](Texture-Types#alpha)). | Turn on `encoder.bc1_alpha`, use BC7 or BC3, or `remove`. |
@@ -72,10 +72,13 @@ For anyone who saw a code in the Problems list or a conversion log: what it mean
 | Code | Severity | Meaning | Fix |
 |---|---|---|---|
 | `CFG-UNAVAILABLE` | blocking | The type or format isn't available under the target. | Accept the fallback, or change the type or target. |
-| `CFG-INVALID` | error | A value is outside its range or settings conflict (legacy header on BC7 or `_SRGB`, bad swizzle or filter scope). A config, preset or rule with an invalid value is refused. After layering, only the affected file fails. On `normal`, `landscape_normal` or `pbr_normal`, `mips.normal_base = "keep"` conflicts with BC5, RG8, BC4 or R8, even where the format is allowed (BC5 on a `pbr_normal`) or `FMT-BC5-NORMAL` is acknowledged. <!-- D:LA1 --> | Fix the invalid value. For Keep, choose XYZ storage such as BC7, or set `mips.normal_base = "renormalize"`. |
+| `CFG-INVALID` | error | A value is outside its range or settings conflict (legacy header on BC7 or `_SRGB`, bad swizzle or filter scope). A config, preset or rule with an invalid value is refused. After layering, only the affected file fails. On `normal`, `landscape_normal` or `pbr_normal`, `mips.normal_base = "keep"` conflicts with BC5, RG8, BC4 or R8, even where the format is allowed (BC5 or RG8 on a `pbr_normal`) or `FMT-BC5-NORMAL` is acknowledged. <!-- D:LA1 --> | Fix the invalid value. For Keep, choose XYZ storage such as BC7, or set `mips.normal_base = "renormalize"`. |
 | `CFG-FILE-UNMATCHED` | info | A `[files]` key matches no file. | Fix or remove the entry. |
 | `CFG-FILTER-IGNORED` | info | An unscoped [`mips.filter`](Project-Config-Fields#mipmaps) this texture can't use; it uses box. | Scope the filter to colour maps, or ignore. |
+| `CFG-INHERIT-DROPPED` | info | A derived (Vanilla) texture did not take the `format` or `color.tag` set for its source file, because its own type cannot use it; the preset's value is used. One line per dropped key. | Set the value on the derived texture's own path, or ignore. |
 | `CFG-FILTER-RANGE` | info | Kaiser on a BC6H or RGBA16F colour output whose source has a colour value above 1 (or a NaN or infinite one); it uses tent. The message gives the peak. | Ignore, or pick tent for that file. |
+| `CFG-KEY-IGNORED` | info | `mips.anti_ringing` is set, and ignored: Kaiser mips and resizes are always clamped to their source range, Mitchell's never. Shown once per run; the message names the layers that set it. | Delete the key. |
+| `RDO-NO-LEVEL` | info | [Archive size](Project-Config-Fields#encoder) (`encoder.rdo`) is on, and some textures get no RDO: Perceptual BC7 and BC3 outputs, and a texture type with no measured level. The message names the reasons. Shown once per run; the field's hover names the reason for one texture. | Ignore, or turn `encoder.perceptual` off for those textures. |
 | `CFG-PRESET-SKIPPED` | warning | A user preset file failed to load ([presets](Presets-and-Targets#checking-and-installing)). | Fix the file. When another preset already declares its suffix aliases, the Problems row has **Remove aliases from {id}**. |
 | `CFG-GREEN-CONFLICT` | warning | An explicit `flip_green` contradicts the [green convention](Project-Config-Fields#channels). | Remove one. |
 
@@ -132,7 +135,7 @@ The rules and thresholds are on [Validation and output](Validation-and-Output#wh
 | Code | Severity | Meaning | Fix |
 |---|---|---|---|
 | `ENC-WEIGHTS-IGNORED` | warning | `encoder.bc7_weights` has no effect: the format isn't BC7, or `encoder.perceptual` is on. | Remove `encoder.bc7_weights`, or turn perceptual off. |
-| `ENC-BC1-WEIGHTS-IGNORED` | warning | `encoder.bc1_weights = "channel"` has no effect: the format isn't BC1 or BC3, `encoder.bc1_alpha` is on (BC1), or `encoder.perceptual` is on. The message names the first of these. Only `channel` raises it. The file is encoded without it. | Set `encoder.bc1_weights = "linear"` on the file, or turn off what the message names. |
+| `ENC-BC1-WEIGHTS-IGNORED` | warning | `encoder.bc1_weights = "channel"` has no effect: the texture isn't a packed map of three or more channels (`_rmaos`, `_rfaos`, complex `_m`, generic data), the format isn't BC1 or BC3, `encoder.bc1_alpha` is on (BC1), or `encoder.perceptual` is on. The message names the first of these. Only `channel` raises it. The file is encoded without it. | Set `encoder.bc1_weights = "linear"` on the file, or turn off what the message names. |
 | `OUT-UNKNOWN-EXISTING` | warning | An existing output with no manifest record was kept ([why](Validation-and-Output#files-tessalith-didnt-write)). | Overwrite it from the **Not written** list ([GUI](GUI-Review-and-Export#not-written)) or with `--overwrite-foreign` ([CLI](CLI-Reference#not-written)). |
 | `OUT-CHANGED-EXISTING` | warning | An output with a manifest record was kept: its bytes are not the ones Tessalith recorded writing, it could not be read, or its record is older than the hash and does not hold the file's current size and date. The message gives the reason, such as "changed since Tessalith wrote it". <!-- D:LY6 --> | Overwrite it from the **Not written** list ([GUI](GUI-Review-and-Export#not-written)) or with `--overwrite-foreign` ([CLI](CLI-Reference#not-written)). If the reason is that it could not be read, restore read access and run again: Overwrite cannot write it. |
 | `OUT-KEPT-OLDER-ENCODE` | info | Outputs written by an older encode version were kept. One line per run, with counts per format and texture type. | Add `--ev` to re-encode them, or `--ev --property <words>` for only some: [CLI reference](CLI-Reference#re-runs-and-if-changed). |
@@ -145,6 +148,7 @@ The rules and thresholds are on [Validation and output](Validation-and-Output#wh
 | `PACK-DEFAULTED` | warning | A packed channel has no source and uses the neutral default. | Supply the map, set a fill, or accept. |
 | `PACK-SIZE-MISMATCH` | error | Sources of one recipe, or an assigned helper and its target, have different aspect ratios. | Crop or resize the sources to one aspect ratio. |
 | `PACK-SOURCE-RESIZED` | info | Sources of one aspect ratio and different sizes: each smaller one was enlarged to the largest. | Nothing; supply maps of one size for exact control. |
+| `FILL-COLOUR-UPSCALED` | warning | A helper you assigned is larger than its colour map, so the colour map is enlarged to match. It gains no detail and the file grows. <!-- D:NS18 --> | Use a helper of the colour map's size. |
 | `PACK-CONFLICT` | warning | A pre-packed file and raw maps target one output; the pre-packed file wins by default. | Remove one side, or set `packing.prefer`. |
 | `PACK-UNUSED-INPUT` | warning | A packing input isn't used by this set, for example when no recipe under the target reads it, or when the set's own `_f` is its PBR fuzz texture in place of a fuzz map. | Remove it, or change the set's shader, the file's type or the target. |
 | `PACK-RECIPE-CONFLICT` | warning | The `_rfaos` and `_rmaos` keys of one set disagree on `packing.recipe`; the `_rfaos` entry wins. | Keep the recipe on one key. |

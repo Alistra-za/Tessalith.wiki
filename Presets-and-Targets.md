@@ -31,7 +31,7 @@ What a target changes lives with the thing it changes:
 | `cs-quality` | `cs` | The default. Community Shaders including TruePBR; BC6H for HDR emissive. Adds nothing to the base defaults. |
 | `cs-compact` | `cs` | Smaller files: BC1 for opaque colour maps at full size, other maps at half size, BC4/BC5 search radius `fast`. |
 | `cs-standard` | `cs` | Between `cs-quality` and `cs-compact`. An opaque PBR albedo is perceptual BC1; opaque means what it means in `cs-compact` (no alpha, alpha at or near 255, or varying alpha that its meshes, or a file-level `alpha.policy = "remove"`, drop). An `_rmaos` with no alpha channel, or alpha 255 on every texel, is channel-weighted BC1; any other `_rmaos` stays BC7 and keeps its alpha as specular. `_rmaos`, `_s`, `_f` and `_cnr` shrink to half the albedo's size, but not below 512 on the larger side, and a smaller map is never enlarged. Every other map is as in `cs-quality`. <!-- D:NC8 --> |
-| `cs-max` | `cs` | The highest [encoder searches](Project-Config-Fields#encoder). A colour map from a 16-bit or float source with no alpha (no alpha channel, or alpha at or near 255) is BC6H. `_s`, `_f` and a landscape diffuse keep their alpha as data, so they go BC6H only with no alpha channel or alpha 255 on every texel. Cubemaps and 8-bit maps keep the format `cs-quality` gives them. Mips use Kaiser wherever a map allows it, box elsewhere, and tent on a BC6H map whose float source goes above 1.0. <!-- D:NC9 --> |
+| `cs-max` | `cs` | The highest [encoder searches](Project-Config-Fields#encoder). A colour map from a 16-bit or float source with no alpha (no alpha channel, or alpha at or near 255) is BC6H. `_s`, `_f` and a landscape diffuse keep their alpha as data, so they go BC6H only with no alpha channel or alpha 255 on every texel. Cubemaps and 8-bit maps keep the format `cs-quality` gives them. Mips use Kaiser wherever a map allows it, alpha-tested and blended colour included, box elsewhere, and tent on a BC6H map whose float source goes above 1.0. <!-- D:NC9 --> |
 | `vanilla-quality` | `vanilla` | Bethesda shaders. No `_SRGB`, no BC6H. `diffuse` and `glow` use perceptual encoding in BC1, BC3 and BC7. <!-- D:FM43 --> |
 | `vanilla-compact` | `vanilla` | The vanilla version of `cs-compact`, with perceptual BC1. |
 | `fast-preview` | none (uses the batch target) | Fast on all three [encoder settings](Project-Config-Fields#encoder), with PSNR validation on the smallest mip only. <!-- D:HY17 --> |
@@ -50,10 +50,10 @@ Every built-in preset inherits the `interface` and `sky` mip exclusions: any fil
 
 **Presets…** (the last entry of the header's **Preset** menu) opens the creator in the current view on the project's preset or the target default. If you already have a draft, it stays open. <!-- D:JY15,JY16 --> It edits the files in `%APPDATA%\sdc\presets\`, so you never write TOML by hand unless you want to. **TOML preview** shows exactly what **Save preset** writes.
 
-![The Presets tab.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/Presets-and-Targets/presets-tab.png?raw=true)
+![The Presets tab.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/Presets-and-Targets/presets-tab.png?raw=true)
 
 - **Built-in presets are read-only.** **Duplicate** makes an editable copy.
-- **One row per type**, in two families: **PBR / Community Shaders** and **Vanilla**. Open a row for its Compression, Resize & mips, Alpha, Channel remap and Packing fills. Each field hints the base's value; **↺** drops your change. When an unscoped `[defaults]` mip filter can't apply to a type, its **Mip filter** row names the filter with its fallback, so under `cs-max` it reads "Kaiser (uses Box)" (a Tent row would read "Tent (uses Box)"), and the hover gives the reason (`CFG-FILTER-IGNORED`). Where a rule of the preset may reach the type and set the mip filter itself, or another format, colour or alpha (whatever else it matches on: a path, set, alpha or bit depth, such as `cs-max`'s BC6H rules), it reads "Kaiser (Box unless a rule applies)": the files that rule matches may keep Kaiser or use the rule's filter. Compression has the texture panel's [BC1/BC3 weighting](GUI-Texture-Panel#bc7-weighting-against-bc3) dropdown on a BC1 or BC3 type and a **Perceptual** tick on BC7. <!-- D:NF4 -->
+- **One row per type**, in two families: **PBR / Community Shaders** and **Vanilla**. Open a row for its Compression, Resize & mips, Alpha, Channel remap and Packing fills. Each field hints the base's value; **↺** drops your change. When an unscoped `[defaults]` mip filter can't apply to a type, its **Mip filter** row names the filter with its fallback, so under `cs-max` it reads "Kaiser (uses Box)" (a Tent row would read "Tent (uses Box)"), and the hover gives the reason (`CFG-FILTER-IGNORED`). Where a rule of the preset may reach the type and set the mip filter itself, or another format, colour or alpha (whatever else it matches on: a path, set, alpha or bit depth, such as `cs-max`'s BC6H rules), it reads "Kaiser (Box unless a rule applies)": the files that rule matches may keep Kaiser or use the rule's filter. Compression has the texture panel's [BC1/BC3 weighting](GUI-Texture-Panel#bc7-weighting-against-bc3) dropdown on a BC1 or BC3 type and a **Perceptual** tick on BC7. <!-- D:NF4 --> **DDS tag** sits under **Format**; while the preset sets the Format here, the Format's **↺** resets both. <!-- D:NS11 -->
 - **A format a type can't use is fixed when the preset opens.** A user preset that gives `skin_sk` BC7 opens with BC4 set and a note in the editor saying so; **Save preset** writes the fix. Grey maps are BC4 or R8 in the GUI: [texture panel](GUI-Texture-Panel).
 - **A preset that wouldn't load is never written.** The creator loads it through the same loader as the presets folder before saving, edits your file in place (comments kept), and re-reads the folder, so the preset appears in the **Preset** menu without a restart.
 - **A preset that `sdc.toml` names but is gone** blocks the export: Problems shows "Preset <id> is not installed" with **Choose preset…**. On the command line that is an error: [CLI reference](CLI-Reference#target-and-preset-from-the-command-line).
@@ -96,6 +96,22 @@ overrides = { alpha = { policy = "blend" } }
 [suffix_aliases]
 rmaosultrahigh = "rmaos"
 ```
+
+To use tent on alpha-tested cutouts and keep `cs-max`'s Kaiser elsewhere, set `mips.alpha_filter`:
+
+```toml
+schema_version = 1
+id = "my-max"
+version = "1.0.0"
+base = "cs-max"
+target = "cs"
+description = "CS Max with tent on alpha-tested cutouts."
+
+[defaults]
+mips = { alpha_filter = { cutout = "tent" } }
+```
+
+Notice: blended and hair textures keep cs-max's Kaiser.
 
 | Key | Required | Meaning |
 |---|---|---|

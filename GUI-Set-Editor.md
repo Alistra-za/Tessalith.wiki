@@ -6,7 +6,7 @@ For anyone filling a material set's slots, wiring packed channels, or pointing a
 
 Select a set to open its editor. The centre column shows [readiness](#is-the-set-ready), the [input name box](GUI-Bulk-and-Rename#input-name-box), **Match** on TruePBR sets, and [**2D | 3D**](Previews). In 2D, [Output files](#output-files) and slot rows precede two tabs. **Material** (**Set** without PGPatcher JSON) holds [PGPatcher settings](GUI-PGPatcher-JSON#whats-on-the-material-tab) or an [Advanced skin](PBR-Landscape#advanced-skin) or [PBR Landscape](PBR-Landscape) card. [**Also export**](#also-export-tab) holds Vanilla and CM settings.
 
-![The set editor.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/GUI-Set-Editor/set-editor.png?raw=true)
+![The set editor.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Set-Editor/set-editor.png?raw=true)
 
 ## Is the set ready?
 
@@ -19,7 +19,7 @@ Readiness stays above the slot rows as you scroll. See [what counts against Read
 
 Click a reason to go to its fix:
 
-- **A missing map** reads "no {slot} (Assign…)". The editor switches to 2D if it shows 3D, then scrolls to that slot row and outlines it, as [Go to set](GUI-Problems#go-to-set) does, and puts the keyboard on its **Assign…**. A slot named with its own brackets reads "no Emissive / Skin, slot 3 (Assign…)". <!-- D:JO7 -->
+- **A missing map** reads "no {slot} (Assign…)". The editor switches to 2D if it shows 3D, then scrolls to that slot row and outlines it, as [Go to set](GUI-Problems#go-to-set) does, and puts the keyboard on its **Assign…**. A slot named with its own brackets reads "no Emissive, slot 3 (Assign…)". <!-- D:JO7 -->
 - **Any other reason** unhides its kind and opens its row. Focus can land on an action, the row, or neither. [Keyboard focus in Problems](GUI-Problems#narrowing-the-list). <!-- D:JO7 -->
 - **+k more in Problems** shows the hidden kinds among this set's reasons again, then opens the [ordinary set filter](GUI-Problems#narrowing-the-list). <!-- D:JO7 -->
 
@@ -29,11 +29,13 @@ In 2D, **Output files** lists planned DDS files from this set’s slots and memb
 
 ## Slot rows
 
-One row per PGPatcher slot the set's shader uses, in slot order, at most 8. A filled slot the shader can't use stays, amber, with the reason on hover. The cubemap has no row: set it with a slot command.
+One row per PGPatcher slot the set's shader uses, in slot order, at most 8. A filled slot the shader can't use stays, amber, with the reason on hover. The cubemap has no row: set it with a slot command. A stored link or cleared slot that no row shows gets a line below the rows, with **Unlink** or **Restore**. <!-- D:NS14 -->
 
-A heading line names the columns ("Slot", "File", "Format") while a row has a format dropdown, and "Alpha" while the Diffuse row has one. A format value cut short in a narrow window shows in full on hover. <!-- D:JR4 -->
+A heading line names the columns ("Slot", "File", "Size", "Format") while a row has a format dropdown, and "Alpha" while the Diffuse row has one. A value cut short in a narrow window shows in full on hover. <!-- D:JR4,NZ3 -->
 
-When you borrow the **Normal** slot, [your roughness bake uses the highest-priority normal](Texture-Packing#variance-and-gloss-bake) your shader accepts from the lending set. The slot can show a different file. Even if the lending set shows a borrowed normal, it can lend you its own.
+**Size** is the size written; its list shows what each [**Resize**](GUI-Texture-Panel#resize-and-size-floor) value gives, and **↺** restores the inherited value. **Format** lists [what fits this texture](GUI-Texture-Panel#which-formats-are-listed). Change a linked or borrowed texture in its own set. <!-- D:NZ4 -->
+
+When you borrow the **Normal** slot, [your roughness bake uses the highest-priority normal](Texture-Packing#variance-and-gloss-bake) your shader accepts from the lending set. The slot can show a different file.
 
 When a PGPatcher entry or skin material uses a borrowed slot, **Problems** warns if no entry or material uses your own DDS. Export still writes it, and the warning can name a pack missing from **Output files**. The row names the lender and, when known, each shared pack input's owning set. <!-- D:LB -->
 
@@ -41,10 +43,11 @@ Remove the share or the own file, or drop the borrow. If a mesh or another mod u
 
 - Landscape sets add **Projected noise** and **Detail normal**. They aren't PGPatcher slots: [PBR Landscape](PBR-Landscape).
 - Slot 7 holds the set's `_cnr` or `_f`. With both, the row turns red, lists each with a ✕ to take one out, and export warns "_cnr and _f both use slot 7", because PGPatcher has one slot 7. A `_g` and an `_sk` on slot 3 clash the same way.
-- A `_coat` fills Subsurface, which then reads **Coat colour + strength**.
+- An empty slot 3 reads **Emissive** in a PBR set and **Skin** in an Advanced Skin set; either kind can be dropped on it. <!-- D:NZ5 -->
+- Slot 8 of a PBR set reads **Subsurface / Coat diffuse**. A `_coat` in it reads **Coat colour + strength**. <!-- D:NZ6 -->
 - A complex `_m` has no row. Its **Enable parallax** box sits under the rows ([Texture settings](GUI-Texture-Panel#changing-a-setting)).
 
-On an own or borrowed Diffuse or Normal row, **Match on this** is the link mark in the Flags column while the JSON panel shows. It matches meshes with that exact texture. For a linked row use [Matching](GUI-PGPatcher-JSON#matching) on the Material tab. <!-- D:JR1,JR4 -->
+On an own or borrowed Diffuse or Normal row, **Match on this** is the link mark right of the slot's name while the JSON panel shows. It matches meshes with that exact texture. For a linked row use [Matching](GUI-PGPatcher-JSON#matching) on the Material tab. <!-- D:JR1,NZ3 -->
 
 Drop a file from Explorer on a row to fill it. It must be a texture of the open folder and fit the slot; files are never copied, and the row says why if it refuses. The **Shader** dropdown lists the Mode's shaders, **Auto** clears your pick, and how a shader is chosen is on [Set shaders](Set-Shaders#how-the-shader-is-picked).
 
@@ -59,21 +62,21 @@ Picking **Auto** or a shader outside the PBR family takes back what that pick wr
 
 ## Alpha
 
-The Diffuse row's alpha dropdown shows the texture's alpha type (**Remove**, **Cutout**, **Blend**, **Cutout + Blend**, **Data**: [Alpha](Texture-Types#alpha)). Picking another type writes `alpha.policy` as one undo step. **Confirm** sits beside it while the alpha is asked, and **↺** goes back to the inherited type once the texture has its own. <!-- D:JI5 -->
+The Diffuse row's alpha dropdown shows the texture's alpha type (**Remove**, **Cutout**, **Blend**, **Cutout + Blend**, **Data**: [Alpha](Texture-Types#alpha)). Picking another type writes `alpha.policy` as one undo step. **Confirm** sits under it while the alpha is asked, and **↺** goes back to the inherited type once the texture has its own. <!-- D:JI5 -->
 
 ## Slot menus
 
 Right-click a slot row, or a member chip on a card. **Show in Explorer** there selects the source file.
 
 - **Clear**, **From this set** and **Path** each take one Undo step. Clear and From this set drop a share on a borrowed slot. <!-- D:HC7 --> On a set that writes a JSON entry, a cleared row reads “Left out of the JSON: you cleared this slot.” **Use this file** removes the clear and uses the file underneath, including a shared file. <!-- D:JR1 -->
-- **From another set** links slots 1 to 8 to a map for the same game slot. Slot 7 offers Coat and Fuzz, slot 3 Emissive and Skin. Click the source set to open it. An external **Path** reads “set by path”. **Unlink** removes the slot command and keeps any share underneath. Both Unlink and Use this file are off on a pinned slot. <!-- D:JR1 --> A link to a local map can turn on [automatic feature settings](GUI-PGPatcher-JSON#your-textures-turn-features-on).
+- **From another set** links slots 1 to 8 to a map for the same game slot. Slot 7 offers Coat and Fuzz. Click the source set to open it. An external **Path** reads “set by path”. **Unlink** removes the slot command and keeps any share underneath. Both Unlink and Use this file are off on a pinned slot. <!-- D:JR1 --> A link to a local map can turn on [automatic feature settings](GUI-PGPatcher-JSON#your-textures-turn-features-on).
 - On an Advanced skin set's empty **Skin wet** or **Skin detail** row, **Assign…** lists that kind of file from the set's own folder, if it's in no set or alone in a set of its own that you haven't changed. A file still waiting for a type is listed as *undecided* and is typed for the slot when you pick it. Pick a file to move it into the set, as one undo step. **From another set** borrows another set's map instead. These two slots have no Path. <!-- D:JD1 -->
 - **Pin this slot (always use this file)** keeps the slot's file as it is. A pinned slot refuses drags and slot commands, bulk edits skip it (*slot locked*), and automatic re-typing leaves it alone. Pinning the diffuse of an Advanced skin set has a side effect: [Texture types](Texture-Types#suffixes). The pin never goes into the PGPatcher JSON ([where it's saved](GUI-Sets-Column#where-set-edits-are-saved)).
 - **Keep the original texture** / **Let PGPatcher replace the texture** toggles the slot's PGPatcher lock (`lock_diffuse`, `lock_normal`, `lock_emissive`, `lock_parallax`, `lock_rmaos`, `lock_cnr`, `lock_subsurface`) on a set that writes a PGPatcher entry. PGPatcher then leaves the mesh's own texture in that slot. The file is still exported, and the card shows a padlock, *kept by PGPatcher*. A `slotN` command on the same slot wins ("slotN overrides the lock"). There is no slot 5 lock: PGPatcher always clears that slot unless a `slot5` command sets it.
 
 **Slot commands…** on a row is the same list plus *Pin slot N*.
 
-![The menu of the RMAOS row in the set editor.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/GUI-Set-Editor/slot-menu.png?raw=true)
+![The menu of the RMAOS row in the set editor.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Set-Editor/slot-menu.png?raw=true)
 
 ## Packed channel sources
 
@@ -85,7 +88,7 @@ Under a packed output, each editable channel has a source picker: a helper or **
 
 The set editor's second tab holds the [Also export as Vanilla and CM](Set-Shaders#also-export-as-vanilla-and-cm) settings: one switch for this set, then the ones every set shares. <!-- D:JI2 -->
 
-![The Also export tab of a PBR set: the Skip tick, the two Also export as ticks and the recipe numbers.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/GUI-Set-Editor/also-export-tab.png?raw=true)
+![The Also export tab of a PBR set: the Skip tick, the two Also export as ticks and the recipe numbers.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Set-Editor/also-export-tab.png?raw=true)
 
 - **This set:** **Skip vanilla/CM for this set** keeps a PBR set out of the Vanilla and CM folders. It stays greyed until you turn on one of the two ticks below. A set that isn't PBR reads "Also export reads PBR sets only; this set is not one".
 - **All sets in this project:** **Also export as Vanilla** and **Also export as Complex material** (the same ticks as in **Export to ▾**), then the [recipe](Set-Shaders#the-recipe) numbers. The numbers stay greyed until a tick is on, and they apply to every set. The line under them says so: they're saved in this project's `sdc.toml` and used when **Vanilla** or **Complex material** is ticked. <!-- D:JK1 -->

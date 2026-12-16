@@ -8,7 +8,7 @@ The top shows the name, type, output format and size, the meshes that use it, an
 
 Each value says where it came from ("from sdc.toml", "suggested", "from the meshes that use this texture"). A line under Format gives the output format, size, mip count and VRAM; a greyed option gives its reason on hover.
 
-![The settings of a fern texture.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/GUI-Texture-Panel/texture-panel.png?raw=true)
+![The settings of a fern texture.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-Texture-Panel/texture-panel.png?raw=true)
 
 ## Changing a setting
 
@@ -37,21 +37,30 @@ Every row writes keys of the texture's `[files]` entry; their values are in [Pro
 - With the set's [roughness bake](Texture-Packing#variance-and-gloss-bake) on, the normal's **Normal handling** reads *decided by the texture set*, or where an explicit `renormalize_bake` came from.
 - The **Texture type** picker is also what Problems' **Set type…** opens. Each type shows its one-line description under its name, and its hover the file ending that gives it. **Search types** matches name, description and id, ignoring case. Every type, with the name the window shows: [Texture types](Texture-Types#types-what-each-file-becomes). <!-- D:LM1 -->
 - An emissive's reason for BC6H or BC7 sRGB shows under Compression (`FMT-HDR-SOURCE`).
-- On a colour map, **Format** greys BC6H when the source can't take it ([the rule](Texture-Types#when-to-use-bc6h-for-colour)); the hover gives the source's depth or alpha, or says Tessalith hasn't read the file yet (`FMT-BC6H-SOURCE`). <!-- D:NC5 -->
+- On a colour map, **Format** greys BC6H when the source can't take it ([the rule](Texture-Types#when-to-use-bc6h-for-colour)); the hover gives the source's depth or alpha, or says Tessalith hasn't read the file yet (`FMT-BC6H-SOURCE`). <!-- D:NC5 --> On a landscape diffuse it greys BC1 while the alpha is kept, and also for a `data` alpha that is exactly 255 everywhere, which validation accepts: set Alpha to Remove first. <!-- D:NR5 -->
 
 When you set BC3 and remove alpha, **Format** shows **BC1 (from BC3)**. The picker keeps BC3 selected, and switching alpha to **Blend** uses BC3 again. The 1-bit alpha control is hidden while the texture stores BC3’s colour blocks as BC1. <!-- D:NH6 -->
 
+### Which formats are listed
+
+**Format** here and on the [set editor's rows](GUI-Set-Editor#slot-rows) lists what the texture's type takes ([formats and mips](Texture-Types#formats-and-mips)), less what doesn't fit this texture. The format it has now always stays listed. The open list shows each format's bits per pixel on the right; BC3 reads 4 bpp while the alpha is removed, because it is stored as BC1. <!-- D:NZ7 -->
+
+- **RGB8 or RGBA8, whichever fits.** RGB8 when the alpha is dropped or empty: the same picture in three quarters of the size. RGBA8 when the alpha is kept (one filled by a swizzle or a helper counts), the source isn't read yet, or the file is tagged sRGB or has a DX10 header, which RGB8 can't store. The one the texture already has stays listed beside it. <!-- D:NZ2 -->
+- **BC5 and RG8 on a *Normal map*.** Listed in a PBR or Advanced Skin set; picking one also changes the type to *PBR normal*, in the same undo step. Not listed while the normal keeps an alpha that varies or that a swizzle or a helper fills (neither stores it), while its **Normal base level** as a *PBR normal* is Keep, while a set whose shader reads Z directly shares it (that shader would read it wrong), or while its `[files]` entry also covers another texture (that one would change type too). Greyed while a plan runs, and after one failed until the next finishes. Both need [Community Shaders' `dev` build](Texture-Types#formats-and-mips). <!-- D:NZ1 -->
+
+Bulk edits and Presets list every format the type takes, and never change the type.
+
 ### BC7 weighting against BC3
 
-*BC7 weighting* (BC7) weighs alpha against colour; *BC1/BC3 weighting* has **Channel weighted** instead of alpha weights, for packed maps (`_rmaos`, [trade-off](Project-Config-Fields#encoder)). Switching away from BC1/BC3 clears the texture's own `encoder.bc1_weights` (Channel weighted or a Linear override), so an inherited Channel weighted comes back on a return to BC1/BC3; turning on 1-bit alpha keeps **Channel weighted** shown, with a Note that it is ignored. <!-- D:NF4 -->
+*BC7 weighting* (BC7) weighs alpha against colour; *BC1/BC3 weighting* has **Channel weighted** instead of alpha weights, for packed maps of three or more channels (`_rmaos`, `_rfaos`, complex `_m`, generic data; greyed on any other texture; [trade-off](Project-Config-Fields#encoder)). Switching away from BC1/BC3 clears the texture's own `encoder.bc1_weights` (Channel weighted or a Linear override), so an inherited Channel weighted comes back on a return to BC1/BC3; turning on 1-bit alpha keeps **Channel weighted** shown, with a Note that it is ignored. <!-- D:NF4 -->
 
 | Option | Use | Writes |
 |---|---|---|
-| **Linear** (default) | Every channel weighs the same. The exception is a `pbr_normal`, `coat_normal` or `normal` with its alpha removed, at Fast, Default or Max under Community Shaders: BC7 weighs each block's RGB by its [normal directions](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/research/bc7e-tuning.md#direction-aware-weights-for-normal-maps-a1-2026-12-06-note-nl), whatever you pick here. Files under `textures/terrain/` and a `Landscape` or `PbrLandscape` shader pick keep stock BC7. <!-- D:NL1,NL2 --> | Clears `encoder.perceptual` and `encoder.bc7_weights`; over an inherited value it writes `perceptual = false` and `bc7_weights = "linear"`. |
+| **Linear** (default) | Every channel weighs the same. The exception is a `pbr_normal`, `coat_normal` or `normal` with its alpha removed, at Fast, Default or Max, on either target: BC7 weighs each block's RGB by its [normal directions](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/bc7e-tuning.md#direction-aware-weights-for-normal-maps-a1-2026-12-06-note-nl), whatever you pick here. Files under `textures/terrain/`, a `normal` under `textures/landscape/` and outputs where [Archive size](Project-Config-Fields#encoder) takes effect keep stock BC7. <!-- D:NL1,NL2,NR3b,NR12 --> | Clears `encoder.perceptual` and `encoder.bc7_weights`; over an inherited value it writes `perceptual = false` and `bc7_weights = "linear"`. |
 | **Perceptual** | bc7e's own weights. Greyed on anything but colour without data alpha. | `perceptual = true` |
 | **Alpha ×2**, **×4**, **×8**, **×16**, **×32**, **×64** | Alpha error counts 2, 4, 8, 16, 32 or 64 times. On those normal-map routes the RGB weights still follow the block's directions, and this sets the alpha weight. | `bc7_weights` |
 
-I'd reach for ×8 as the alternative to BC3 on delicate alpha, because it keeps more RGB than BC3 does. ×16 suits a `_n` with specular in its alpha. ×32 and ×64 trade more colour for a little more alpha: on colour with smooth alpha they gain +0.45 and +0.75 dB of alpha over ×16, for 0.45 and 0.8 dB of RGB ([measurements](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/research/bc7e-tuning.md#x16-on-colour-and-the-alpha-weights-again-2026-11-24-note-lr)).
+I'd reach for ×8 as the alternative to BC3 on delicate alpha, because it keeps more RGB than BC3 does. ×16 suits a `_n` with specular in its alpha. ×32 and ×64 trade more colour for a little more alpha: on colour with smooth alpha they gain +0.45 and +0.75 dB of alpha over ×16, for 0.45 and 0.8 dB of RGB ([measurements](https://github.com/Alistra-za/Tessalith/blob/main/docs/research/bc7e-tuning.md#x16-on-colour-and-the-alpha-weights-again-2026-11-24-note-lr)).
 
 ### Channel guard
 
@@ -90,8 +99,8 @@ An **amber border** means the texture still needs an answer (a Medium or Low typ
 |---|---|
 | What kind of texture is this? | Likely-type buttons, a type dropdown and **Confirm** ([below](#picking-the-type)). |
 | What does the alpha channel mean? | An **Alpha** row with its dropdown set to the proposal, which the rows below already follow, and **Confirm**. Pick another, or Confirm the proposal. <!-- D:FM35 --> |
-| "IN-GREEN-UNSTATED" on a plain `_normal` | The map converts as DirectX. **Treat as OpenGL (flip green)** for an OpenGL map; **Treat as DirectX** undoes it. |
-| A blocking warning | **Acknowledge for this texture**, or **Drop the alpha anyway** when the format discards a varying alpha you confirmed: the export writes it without alpha. |
+| "IN-GREEN-UNSTATED" on a plain `_normal` | The map converts as DirectX. **Treat as OpenGL (flip green)** for an OpenGL map; **Treat as DirectX** then writes DirectX, which also wins over a preset or rule. A DirectX you set reads "Green: DirectX (set here)" with **Clear**. <!-- D:NS8 --> |
+| A blocking warning | **Acknowledge for this texture**, or **Drop the alpha anyway** when the format discards a varying alpha you confirmed: the export writes it without alpha. When a setting fixes it, **Go to {setting}** opens that row, and its group has a red dot. <!-- D:NS7 --> |
 | A type the mode doesn't have | A type dropdown and **Confirm**. No **Acknowledge**: it couldn't lift this one. <!-- D:JF3 --> |
 
 Each answer is a field value or an `allow` code on the file's `[files]` entry, and always wins over a suggestion. A field the target or the type fixes is greyed with the reason (a field lock, not a pin or a PGPatcher lock).
@@ -108,7 +117,7 @@ A button shows only a type the mode offers for this texture. A button, like the 
 
 ### When a choice makes a new set
 
-When a type you choose (a button or **Confirm** on one texture, **Apply** on several) makes its own set for a lone file, **Messages** gets one Info line once the plan settles, and the status line reads "New set {id}: see Messages." or "{k} new sets: see Messages." The line reads "{file} is now {type}. New set {id} (1 texture)." (or "({n} textures)."), or for several "2 new sets: {a} and {b}.", "3 new sets: {a}, {b} and {c}." or "{k} new sets: {a}, {b}, {c} and {m} more." Its **Show** selects the first set's card, clearing a Sets filter that hides it and unfolding its group; in another project or once the set is gone it is off with "That set is no longer listed". A partial plan says nothing; Undo, redo, an open, a cancelled open and a failed plan drop a waiting line. <!-- D:LM6 -->
+When a type you choose (a button or **Confirm** on one texture, **Apply** on several) makes its own set for a lone file, **Messages** gets one Info line once the plan settles, and the status line reads "New set {id}: see Messages." or "{k} new sets: see Messages." The line reads "{file} is now {type}. New set {id} (1 texture)." (or "({n} textures)."), or for several "{k} new sets: {a}, {b}, {c} and {m} more." Its **Show** selects the first set's card, clearing a Sets filter that hides it and unfolding its group; in another project or once the set is gone it is off with "That set is no longer listed". <!-- D:LM6 -->
 
 ### Alpha from the meshes
 
@@ -161,6 +170,6 @@ Each edit becomes a `[files."<path>"]` entry in `sdc.toml`, keyed by the path re
 
 Unsaved edits put a dot in the window title until **Save** (**Ctrl+S**); Export saves first. If `sdc.toml` changed on disk while you have unsaved edits, saving asks for **Reload from disk** or **Overwrite with my changes**.
 
-**Encoding follows type.** A format or tag the texture's type doesn't allow never stays: on a type change, an open, an undo, in a pinned slot too. Your format is reset so the type's default applies; if that default isn't allowed either (a preset or rule gives it), the best format the type allows is set, usually BC7. An Info row in Problems says which, with **Undo this change** when your edit caused it. A project that needed it opens unsaved, so **Save** writes the fix.
+**Encoding follows type.** A format or tag the texture's type doesn't allow is fixed on a type change and on an open, in a pinned slot too. Your format is reset so the type's default applies; if that default isn't allowed either (a preset or rule gives it), the best format the type allows is set, usually BC7. An Info row in Problems says which, with **Undo this change** when your edit caused it. A project that needed it opens unsaved, so **Save** writes the fix. Ctrl+Z takes such a fix back, and it stays undone until you change the texture's type, format or DDS tag, or open the project again. <!-- D:NS12 -->
 
 **Grey maps are BC4 or R8.** Every Grayscale map (envmask, height, model-space specular, skin `_sk`, projected noise, gray) is offered and kept as BC4 or R8 only: in the Format row, the slot combo, bulk edits, Copy settings and the Presets tab. The CLI still writes what `sdc.toml` says.

@@ -48,7 +48,7 @@ Matched case-insensitively, longest first, so `_msn` wins over `_n` and `_envmas
 | Suffix | Suggested type | Confidence |
 |---|---|---|
 | none, or `_d` | `diffuse`; `pbr_albedo` in a PBR set; `skin_albedo` in an Advanced skin set; `landscape_diffuse` when a folder in the path is named `landscape`; `ui_sky` under `interface` or `sky` folders; `hdr_sky` for a float source under `sky` | High (`hdr_sky` Medium) |
-| `_n` | `normal`, `pbr_normal` in a PBR set, or `landscape_normal` under a `landscape` folder. See [Picking a shader for a normal](Set-Shaders#picking-a-shader-for-a-normal). | High |
+| `_n` | `normal`, `pbr_normal` in a PBR set (a PBR Landscape set too), or `landscape_normal` under a `landscape` folder. See [Picking a shader for a normal](Set-Shaders#picking-a-shader-for-a-normal). | High |
 | `_msn` | `msn` (model-space normal) | High |
 | `_s` | `msn_specular` when the set has `_msn`; `pbr_subsurface` in a PBR set; otherwise `subsurface_tint` | High, High, Low |
 | `_m`, `_em`, `_envmask` | `envmask`; `complex_material` when the alpha minimum is below 251 | High for both |
@@ -109,7 +109,7 @@ One row per type: the first column is the id `sdc.toml` and the command line use
 | Type | In the window | Category | Default format | Tag (`cs`) | Default alpha | vanilla | Notes |
 |---|---|---|---|---|---|---|---|
 | `diffuse` | Diffuse | Color | BC7 | UNORM | remove | yes | The mesh decides the alpha. |
-| `landscape_diffuse` | Landscape diffuse | Color | BC7 | UNORM | data | yes | Alpha is the snow/height mask. Direct BC1 is refused. A BC3 request with removed alpha can store BC1 ([format settings](Project-Config-Fields#format-and-size)). |
+| `landscape_diffuse` | Landscape diffuse | Color | BC7 | UNORM | data | yes | Alpha is the snow/height mask. BC1 is accepted once its alpha is removed (or the source has none, or alpha 255 everywhere; the picker greys the last case, so remove the alpha first), and with `encoder.bc1_alpha` off it writes four-colour blocks only; with the mask kept, a direct BC1 request is refused. A BC3 request with removed alpha stores BC1 too ([format settings](Project-Config-Fields#format-and-size)). <!-- D:NR5 --> |
 | `pbr_albedo` | PBR albedo | Color | BC7 | sRGB | remove | `diffuse` | `cs` only. |
 | `pbr_emissive` | PBR emissive | Color | BC6H for a float source above 1.0, else BC7 | n/a or sRGB | remove | `glow` | `cs` only. `FMT-HDR-SOURCE`. A 16-bit source can take BC6H by choice: [When to use BC6H for colour](#when-to-use-bc6h-for-colour). |
 | `glow` | Glow | Color | BC7 | UNORM | remove | yes | |
@@ -122,7 +122,7 @@ One row per type: the first column is the id `sdc.toml` and the command line use
 | `cubemap` | Cubemap | Color | BC7 (BC1 for `vanilla_metal` and `room`) | UNORM | remove | yes | See [Cubemaps](Cubemaps). BC1, BC3, BC7, RGBA8 or RGB8 only. |
 | `normal` | Normal map | Normal | BC7 | UNORM | data | yes | Alpha often holds specular. See [Variance and gloss bake](Texture-Packing#variance-and-gloss-bake). |
 | `landscape_normal` | Landscape normal | Normal | BC7 | UNORM | data | yes | |
-| `pbr_normal` | PBR normal | Normal | BC7 | UNORM | remove | `normal` | `cs` only. The default drops specular alpha silently. Pick **Data** on the Alpha row to keep it; with BC5 it is blocked when the source alpha varies ([`LOSS-ALPHA-DATA`](Diagnostic-Codes)). For shared normals, see [Sharing specular alpha](GUI-Sets-Column#sharing-specular-alpha). <!-- D:JS8 --> |
+| `pbr_normal` | PBR normal | Normal | BC7 | UNORM | remove | `normal` | `cs` only. The default drops specular alpha silently. Pick **Data** on the Alpha row to keep it; with BC5 or RG8 it is blocked when the source alpha varies ([`LOSS-ALPHA-DATA`](Diagnostic-Codes)). For shared normals, see [Sharing specular alpha](GUI-Sets-Column#sharing-specular-alpha). <!-- D:JS8 --> |
 | `detail_normal` | Detail normal | Normal | BC7 | UNORM | data | yes | A landscape set's detail normal ([Detail names](#detail-names)). |
 | `msn` | Model-space normal | Normal | BC7 | UNORM | remove | yes | Pick the baker with [`channels.msn_source`](Project-Config-Fields#channels) (*Baked in* in the GUI). |
 | `coat_normal` | PBR coat normal | Normal | BC7 | UNORM | data | no | `cs` only. Coat roughness in alpha. |
@@ -197,7 +197,7 @@ Skyrim reads DirectX normals. A file named only `_normal`, `_nrm` or `_norm` doe
 
 ### Formats and mips
 
-- **Use XYZ storage for a base normal.** Skyrim reads Z from blue. BC5, RG8, BC4 and R8 discard Z and alpha, so `FMT-BC5-NORMAL` blocks conversion until acknowledged. The Advanced Skin loader accepts BC5 for [`skin_detail`](#detail-names). Under `cs` BC5 works for a `pbr_normal` in a PBR set (CS PR 3385) or an Advanced Skin set (PR 3404), in CS's `dev` build only; older CS renders it dark. The presets keep BC7. <!-- D:IP1,IR2 -->
+- **Use XYZ storage for a base normal.** Skyrim reads Z from blue. BC5, RG8, BC4 and R8 discard Z and alpha, so `FMT-BC5-NORMAL` blocks conversion until acknowledged. The Advanced Skin loader accepts BC5 for [`skin_detail`](#detail-names). Under `cs` BC5 and RG8 work for a `pbr_normal` in a PBR set (CS PR 3385) or an Advanced Skin set (PR 3404), in CS's `dev` build only; older CS renders them dark. The presets keep BC7. <!-- D:IP1,IR2,NZ1 -->
 - **Normal mips default to unit length.** For deliberately short normals, see [Normal length by output](Project-Config-Fields#normal-length-by-output). A set can bake the spread of normal directions into its [roughness mips](Texture-Packing#variance-and-gloss-bake).
 
 ### Model-space normals (MSN)
@@ -246,7 +246,7 @@ The three detail spellings all mean the set's detail normal. What the file becom
 | `cutout_blend` | Both. | Coverage preserved. |
 | `data` | Alpha is data (specular, height, a mask). | A plain channel. |
 
-Throwing away varying alpha by accident is blocked (`LOSS-ALPHA-DATA`), unless you chose `remove` yourself or the file is a `pbr_normal` (a BC5 `pbr_normal` set to **Data** with varying alpha is blocked: [`LOSS-ALPHA-DATA`](Diagnostic-Codes)).
+Throwing away varying alpha by accident is blocked (`LOSS-ALPHA-DATA`), unless you chose `remove` yourself or the file is a `pbr_normal` (a BC5 or RG8 `pbr_normal` set to **Data** with varying alpha is blocked: [`LOSS-ALPHA-DATA`](Diagnostic-Codes)).
 
 ### BC1 and 1-bit alpha
 

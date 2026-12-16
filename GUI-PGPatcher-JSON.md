@@ -7,7 +7,7 @@ This page is for mod authors making a PBR mod that PGPatcher patches: how to set
 - The set needs the **PBR** shader and the project needs `cs` mode. The JSON is written in `cs` mode only.
 - Open the set and go to the set editor's **Material** tab. Everything below lives there or in the [JSON editor](#the-json-editor), and both edit the same values: a change in one shows in the other at once, and undo is shared.
 
-![The PGPatcher settings of a set.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/GUI-PGPatcher-JSON/pgp-material.png?raw=true)
+![The PGPatcher settings of a set.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-PGPatcher-JSON/pgp-material.png?raw=true)
 
 ## What's on the Material tab
 
@@ -60,7 +60,7 @@ Turn Coat, Emissive, Glint or Fuzz off and its values stay. While it has values 
 - Numbers can't go below 0, and strengths, weights and opacities stay within 0–1. A value outside that is clamped, and the box tells you.
 - Colour swatches take a `#RRGGBB` (the `#` is optional). Beside each TruePBR colour (unless it uses the mesh's) are three boxes, one per channel, from 0 to 10. <!-- D:AG133 --> Values above 1.0 are real: a fuzz colour of 1.25 is common, and opening the swatch won't clamp a stored 1.25.
 - While Subsurface or Multilayer is on, a subsurface or coat colour, opacity, strength or roughness you haven't set is written as white or 1, and coat specular level as 0.04; the card shows it greyed. Left out, PGPatcher would take the mesh's specular colour, soft lighting and multilayer values, which the mesh stores for other jobs. <!-- D:NA5 -->
-- While Emissive is on, an emissive colour or scale you haven't set is written as white (with alpha 1) and 1. PBR emissive works differently from vanilla, and many meshes store a black emissive colour because their vanilla shader can't use one. **Use the mesh's** beside either leaves that key out of the JSON so PGPatcher keeps the mesh's value; the row then reads "the mesh's own colour", and ↺ brings the default back. <!-- D:NA6 --> Picking a **Subsurface** mode or ticking **Emissive** also stores those defaults where the value is zero. A number with no default of its own that you haven't set reads "not set" and moves from its start value. <!-- D:NA2,NA4 --> A number added from **+ key** starts where it does something, not at 0: **Emissive scale**, **Subsurface opacity**, **Coat strength**, **Coat roughness**, **UV scale**, **Inner UV scale** and **Auto UV** at 1, **Coat specular level** at 0.04, **Smooth angle** at 75. <!-- D:NA1 -->
+- While Emissive is on, an emissive colour or scale you haven't set is written as white (with alpha 1) and 1. PBR emissive works differently from vanilla, and many meshes store a black emissive colour because their vanilla shader can't use one. **Use the mesh's** beside either leaves that key out of the JSON so PGPatcher keeps the mesh's value; the row then reads "the mesh's own colour", and ↺ brings the default back. <!-- D:NA6 --> Picking a **Subsurface** mode, or ticking **Emissive** or **Multilayer**, also stores those defaults where the value is unset or zero; a coat roughness or coat specular level of 0 stays. <!-- D:NS13 --> A number with no default of its own that you haven't set reads "not set" and moves from its start value. <!-- D:NA2,NA4 --> A number added from **+ key** starts where it does something, not at 0: **Emissive scale**, **Subsurface opacity**, **Coat strength**, **Coat roughness**, **UV scale**, **Inner UV scale** and **Auto UV** at 1, **Coat specular level** at 0.04, **Smooth angle** at 75. <!-- D:NA1 -->
 - ↺ resets one field. There's no whole-set reset. The defaults themselves are fixed ([why](#quick-qa)).
 
 ## Subsurface
@@ -115,7 +115,7 @@ After a complete export, Tessalith writes `<export folder>\PBRNIFPatcher\<name>.
 
 Open it from **Tools ▾** → **PGPatcher JSON editor…**, from the button beside the Material tab, or from the command palette. The editor shows the whole JSON in one tab. Only set entries that will be written get a row and a **Show** button. Click **Show** to open that set in the main window. Your delete sections follow the set entries. **Pop out** gives it its own window.
 
-![The JSON editor.](https://github.com/Alistra-za/Tessalith/blob/v3.4.1/docs/img/gui/GUI-PGPatcher-JSON/json-editor.png?raw=true)
+![The JSON editor.](https://github.com/Alistra-za/Tessalith/blob/main/docs/img/gui/GUI-PGPatcher-JSON/json-editor.png?raw=true)
 
 Each entry has the same controls as the Material tab; **+ key** adds any schema key, and keys Tessalith doesn't know show in amber and are kept as you wrote them.
 
